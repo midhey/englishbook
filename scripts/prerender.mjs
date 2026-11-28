@@ -1,5 +1,6 @@
 // После vite build: статические страницы справочника грамматики (/grammar/…), sitemap.xml и robots.txt.
 // Контент читается прямо из content/*.ts (Node 22 убирает типы сам).
+import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -234,4 +235,47 @@ write(
     .join('\n')}\n</urlset>\n`,
 );
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+/* ---------- Service worker: офлайн для оболочки, всех уроков (они в JS-чанках) и открытых страниц ---------- */
+const assets = readdirSync(join(DIST, 'assets'))
+  .filter(f => /\.(js|css)$/.test(f) || /(latin|cyrillic)-(400|500|600|700)-normal-[^.]+\.woff2$/.test(f))
+  .filter(f => !/-ext-/.test(f))
+  .map(f => `/assets/${f}`);
+const precache = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icon-192.png', '/grammar/', ...assets];
+const version = createHash('sha1').update(precache.join('|')).digest('hex').slice(0, 10);
+write(
+  'sw.js',
+  `// Сгенерировано scripts/prerender.mjs
+const CACHE = 'englishbook-${version}';
+const PRECACHE = ${JSON.stringify(precache)};
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/assets/')) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    })));
+    return;
+  }
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req).then(hit => hit || (url.pathname.startsWith('/grammar/') ? caches.match('/grammar/') : caches.match('/index.html')))));
+    return;
+  }
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+});
+`,
+);
+console.log(`prerender: sw.js (${precache.length} precached files, ${version})`);
 console.log(`prerender: ${articles.length} grammar pages, sitemap (${urls.length} urls), robots.txt`);
