@@ -396,77 +396,389 @@ const outline: LevelOutline[] = [
  {
   "level": "A2",
   "title": "A2 — Элементарный",
-  "description": "Рассказываем о том, что происходит сейчас и что было вчера, ходим по магазинам, сравниваем вещи и строим планы на будущее. Маленькие шаги, много практики.",
+  "description": "12 юнитов: настоящее и прошлое, покупки и еда, сравнения, планы, первый опыт с Present Perfect, здоровье, путешествия, технологии и правила. Учимся говорить о повседневной жизни уверенно.",
   "units": [
    {
     "id": "a2-u1",
-    "title": "Right now and yesterday",
-    "description": "Что происходит сейчас, что происходит обычно и что случилось вчера.",
+    "title": "Now and usually. Сейчас и обычно",
+    "description": "Учимся различать «обычно» и «прямо сейчас», разбираем глаголы состояния и рассказываем о своей работе.",
     "file": "a2/a2-u01",
     "lessons": [
      {
       "id": "a2-u1-l1",
-      "title": "Now or every day?",
-      "topic": "Present Continuous vs Present Simple",
+      "title": "Usually or right now?",
+      "topic": "Present Simple vs Present Continuous",
       "grammarRef": "present-continuous",
-      "exercises": 9,
-      "words": 8
+      "exercises": 13,
+      "words": 12
      },
      {
       "id": "a2-u1-l2",
-      "title": "What did you do yesterday?",
-      "topic": "Past Simple",
-      "grammarRef": "past-simple",
-      "exercises": 10,
-      "words": 9
+      "title": "I know, I want, I like",
+      "topic": "Stative verbs",
+      "grammarRef": "stative-verbs",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a2-u1-l3",
+      "title": "What do you do?",
+      "topic": "Jobs and work",
+      "grammarRef": "present-continuous",
+      "exercises": 13,
+      "words": 12
      }
     ]
    },
    {
     "id": "a2-u2",
-    "title": "Shopping and food",
-    "description": "Считаем продукты, просим «немного» и «много», сравниваем товары и цены.",
+    "title": "Life stories. Истории жизни",
+    "description": "Задаём вопросы о прошлом, вспоминаем, как было раньше, и рассказываем биографии.",
     "file": "a2/a2-u02",
     "lessons": [
      {
       "id": "a2-u2-l1",
-      "title": "Some, any, much, many",
-      "topic": "Countable and uncountable nouns",
-      "grammarRef": "countable-uncountable",
-      "exercises": 9,
-      "words": 8
+      "title": "Did you have a good day?",
+      "topic": "Past Simple: questions and negatives",
+      "grammarRef": "past-simple",
+      "exercises": 14,
+      "words": 12
      },
      {
       "id": "a2-u2-l2",
-      "title": "Cheaper, bigger, the best",
-      "topic": "Comparatives and superlatives",
-      "grammarRef": "comparatives",
-      "exercises": 10,
-      "words": 8
+      "title": "I used to…",
+      "topic": "used to",
+      "grammarRef": "used-to",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a2-u2-l3",
+      "title": "A life in a few lines",
+      "topic": "Life events and biographies",
+      "grammarRef": "past-simple",
+      "exercises": 14,
+      "words": 12
      }
     ]
    },
    {
     "id": "a2-u3",
-    "title": "Plans",
-    "description": "Говорим о планах, договорённостях и поездках.",
+    "title": "Food and shopping. Еда и покупки",
+    "description": "Считаем продукты, говорим «много», «мало» и «слишком», покупаем в супермаркете и читаем рецепты.",
     "file": "a2/a2-u03",
     "lessons": [
      {
       "id": "a2-u3-l1",
-      "title": "Going to, will or now-plans?",
-      "topic": "Future forms",
-      "grammarRef": "future-forms",
-      "exercises": 9,
-      "words": 8
+      "title": "Some, any, much, many",
+      "topic": "Countable and uncountable nouns",
+      "grammarRef": "countable-uncountable",
+      "exercises": 14,
+      "words": 12
      },
      {
       "id": "a2-u3-l2",
-      "title": "Ready for the trip",
-      "topic": "Travel vocabulary and plans",
+      "title": "A little salt, a few eggs",
+      "topic": "Quantifiers: a few, a little, too much, enough",
+      "grammarRef": "quantifiers",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u3-l3",
+      "title": "At the supermarket",
+      "topic": "Containers, recipes and shopping",
+      "grammarRef": "countable-uncountable",
+      "exercises": 14,
+      "words": 14
+     }
+    ]
+   },
+   {
+    "id": "a2-u4",
+    "title": "Comparing. Сравниваем",
+    "description": "Сравниваем вещи, места и людей: «больше», «самый большой» и «такой же, как».",
+    "file": "a2/a2-u04",
+    "lessons": [
+     {
+      "id": "a2-u4-l1",
+      "title": "Cheaper, bigger, more comfortable",
+      "topic": "Comparatives",
+      "grammarRef": "comparatives",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "a2-u4-l2",
+      "title": "The best in the world",
+      "topic": "Superlatives",
+      "grammarRef": "comparatives",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "a2-u4-l3",
+      "title": "As big as the capital?",
+      "topic": "as … as; comparing cities",
+      "grammarRef": "comparatives",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a2-u5",
+    "title": "The future. Будущее",
+    "description": "Учимся говорить о планах, договорённостях и прогнозах, а ещё приглашать и вежливо отказываться.",
+    "file": "a2/a2-u05",
+    "lessons": [
+     {
+      "id": "a2-u5-l1",
+      "title": "Going to or will?",
+      "topic": "be going to vs will",
       "grammarRef": "future-forms",
-      "exercises": 10,
-      "words": 9
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a2-u5-l2",
+      "title": "I'm meeting Sofia at six",
+      "topic": "Present Continuous для договорённостей",
+      "grammarRef": "future-forms",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a2-u5-l3",
+      "title": "Would you like to come?",
+      "topic": "Приглашения: принять и отказаться",
+      "grammarRef": "future-forms",
+      "exercises": 13,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a2-u6",
+    "title": "Experiences. Опыт и впечатления",
+    "description": "Рассказываем о жизненном опыте, недавних делах и поездках с помощью Present Perfect: ever, never, just, already, yet.",
+    "file": "a2/a2-u06",
+    "lessons": [
+     {
+      "id": "a2-u6-l1",
+      "title": "Have you ever…?",
+      "topic": "Present Perfect: ever, never",
+      "grammarRef": "present-perfect",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "a2-u6-l2",
+      "title": "Just, already, yet",
+      "topic": "Present Perfect: just, already, yet",
+      "grammarRef": "present-perfect",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u6-l3",
+      "title": "How was your trip?",
+      "topic": "Путешествия и впечатления",
+      "grammarRef": "present-perfect",
+      "exercises": 13,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a2-u7",
+    "title": "Health. Здоровье",
+    "description": "Даём советы с should, говорим об обязанностях с have to и учимся объясняться у врача.",
+    "file": "a2/a2-u07",
+    "lessons": [
+     {
+      "id": "a2-u7-l1",
+      "title": "You should rest",
+      "topic": "should / shouldn't",
+      "grammarRef": "modal-verbs",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "a2-u7-l2",
+      "title": "Do I have to?",
+      "topic": "have to / don't have to",
+      "grammarRef": "have-to",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u7-l3",
+      "title": "At the doctor's",
+      "topic": "Тело и у врача",
+      "grammarRef": "modal-verbs",
+      "exercises": 13,
+      "words": 14
+     }
+    ]
+   },
+   {
+    "id": "a2-u8",
+    "title": "Travel. Путешествия",
+    "description": "Называем страны, моря и горы с правильными артиклями, объясняем дорогу и уверенно проходим аэропорт и гостиницу.",
+    "file": "a2/a2-u08",
+    "lessons": [
+     {
+      "id": "a2-u8-l1",
+      "title": "The Alps or Mount Elbrus?",
+      "topic": "Артикли с географическими названиями",
+      "grammarRef": "articles",
+      "exercises": 15,
+      "words": 13
+     },
+     {
+      "id": "a2-u8-l2",
+      "title": "Across, through, along",
+      "topic": "Предлоги движения",
+      "grammarRef": "prepositions-of-movement",
+      "exercises": 14,
+      "words": 14
+     },
+     {
+      "id": "a2-u8-l3",
+      "title": "At the airport and the hotel",
+      "topic": "Аэропорт и гостиница",
+      "grammarRef": "prepositions-of-movement",
+      "exercises": 14,
+      "words": 14
+     }
+    ]
+   },
+   {
+    "id": "a2-u9",
+    "title": "Describing things. Описываем мир",
+    "description": "Учимся говорить, как что-то происходит, различать bored и boring и делиться мнением о фильмах и книгах.",
+    "file": "a2/a2-u09",
+    "lessons": [
+     {
+      "id": "a2-u9-l1",
+      "title": "Slowly, carefully, well",
+      "topic": "Adverbs of manner",
+      "grammarRef": "adverbs-of-manner",
+      "exercises": 14,
+      "words": 10
+     },
+     {
+      "id": "a2-u9-l2",
+      "title": "Bored or boring?",
+      "topic": "-ed / -ing adjectives",
+      "grammarRef": "ed-ing-adjectives",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a2-u9-l3",
+      "title": "What did you think of it?",
+      "topic": "Films and books: giving opinions",
+      "grammarRef": "ed-ing-adjectives",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "a2-u10",
+    "title": "Technology. Технологии",
+    "description": "Глаголы с to и -ing, слова mine, yours, whose и живые фразы про телефон, сообщения и интернет.",
+    "file": "a2/a2-u10",
+    "lessons": [
+     {
+      "id": "a2-u10-l1",
+      "title": "I enjoy chatting online",
+      "topic": "Verb + to / verb + -ing",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 15,
+      "words": 13
+     },
+     {
+      "id": "a2-u10-l2",
+      "title": "Whose phone is this?",
+      "topic": "Possessive pronouns: mine, yours, whose",
+      "grammarRef": "possessives",
+      "exercises": 15,
+      "words": 13
+     },
+     {
+      "id": "a2-u10-l3",
+      "title": "Texts, calls and posts",
+      "topic": "Phones, messages and the internet",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a2-u11",
+    "title": "Rules and conditions. Правила и условия",
+    "description": "Говорим о правилах с must, mustn't и can't, строим условные предложения с if и читаем таблички в общественных местах.",
+    "file": "a2/a2-u11",
+    "lessons": [
+     {
+      "id": "a2-u11-l1",
+      "title": "You mustn't park here",
+      "topic": "must / mustn't / can't",
+      "grammarRef": "modal-verbs",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a2-u11-l2",
+      "title": "If you heat ice, it melts",
+      "topic": "Zero and first conditional",
+      "grammarRef": "conditionals",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "a2-u11-l3",
+      "title": "Signs and rules in public places",
+      "topic": "Public signs and rules",
+      "grammarRef": "modal-verbs",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a2-u12",
+    "title": "Nature and the world. Природа и мир",
+    "description": "Учимся уточнять с помощью who, which, that, задавать вопросы к подлежащему и говорить о животных, природе и погоде.",
+    "file": "a2/a2-u12",
+    "lessons": [
+     {
+      "id": "a2-u12-l1",
+      "title": "An animal that lives in the ocean",
+      "topic": "Relative clauses: who, which, that",
+      "grammarRef": "relative-clauses",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u12-l2",
+      "title": "Who discovered it?",
+      "topic": "Subject questions",
+      "grammarRef": "subject-questions",
+      "exercises": 15,
+      "words": 13
+     },
+     {
+      "id": "a2-u12-l3",
+      "title": "Animals, nature and weather",
+      "topic": "Nature and weather",
+      "grammarRef": "relative-clauses",
+      "exercises": 14,
+      "words": 13
      }
     ]
    }

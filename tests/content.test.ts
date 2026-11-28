@@ -10,7 +10,7 @@ function issues(result: { success: boolean; error?: { issues: { path: PropertyKe
 }
 
 /** Уровни, уже переписанные под полный курс: к ним применяются строгие требования к объёму и составу уроков */
-const FULL_LEVELS = new Set<string>(['A1']);
+const FULL_LEVELS = new Set<string>(['A1', 'A2']);
 
 describe('placement bank', () => {
   it('every question matches the schema', () => {
