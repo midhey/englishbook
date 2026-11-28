@@ -1177,77 +1177,390 @@ const outline: LevelOutline[] = [
  },
  {
   "level": "B2",
-  "title": "B2 — Уверенный средний уровень",
-  "description": "Рассказываем истории в прошедшем времени, пересказываем чужие слова, уточняем мысль придаточными и говорим о привычках и выборе, не путаясь в формах глаголов.",
+  "title": "B2 — Выше среднего",
+  "description": "12 юнитов: повествовательные и будущие времена, передача чужих слов, сожаления, выводы о прошлом, каузатив, связки для эссе, словообразование и формальное письмо. Свободная речь без ошибок в формах.",
   "units": [
    {
     "id": "b2-u1",
-    "title": "Stories",
-    "description": "Past Perfect, повествовательные времена и слова-связки, чтобы твой рассказ звучал живо и логично.",
+    "title": "Narratives. Рассказываем истории",
+    "description": "Past Perfect, Past Perfect Continuous и все повествовательные времена вместе — чтобы рассказывать истории ясно и живо.",
     "file": "b2/b2-u01",
     "lessons": [
      {
       "id": "b2-u1-l1",
-      "title": "Before it happened: Past Perfect",
+      "title": "It had already happened: Past Perfect",
       "topic": "Past Perfect",
       "grammarRef": "past-perfect",
-      "exercises": 9,
-      "words": 8
+      "exercises": 13,
+      "words": 11
      },
      {
       "id": "b2-u1-l2",
-      "title": "Telling a story: narrative tenses and linking words",
-      "topic": "Narrative tenses and linking words",
-      "grammarRef": "past-continuous",
-      "exercises": 9,
-      "words": 8
+      "title": "How long had it been going on? Past Perfect Continuous",
+      "topic": "Past Perfect Continuous",
+      "grammarRef": "past-perfect",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "b2-u1-l3",
+      "title": "Telling a story: narrative tenses",
+      "topic": "Повествовательные времена",
+      "grammarRef": "past-perfect",
+      "exercises": 14,
+      "words": 12
      }
     ]
    },
    {
     "id": "b2-u2",
-    "title": "What people say",
-    "description": "Косвенная речь и придаточные определительные: пересказываем чужие слова и уточняем, о ком или о чём речь.",
+    "title": "Looking ahead. Взгляд в будущее",
+    "description": "Future Continuous и Future Perfect: что ты будешь делать в определённый момент, что успеешь к сроку и как делать прогнозы о технологиях.",
     "file": "b2/b2-u02",
     "lessons": [
      {
       "id": "b2-u2-l1",
-      "title": "Reporting what was said",
-      "topic": "Reported speech",
-      "grammarRef": "reported-speech",
-      "exercises": 9,
-      "words": 8
+      "title": "This time tomorrow: Future Continuous",
+      "topic": "Future Continuous",
+      "grammarRef": "future-continuous-perfect",
+      "exercises": 13,
+      "words": 11
      },
      {
       "id": "b2-u2-l2",
-      "title": "Who, which, whose: relative clauses",
-      "topic": "Relative clauses",
-      "grammarRef": "relative-clauses",
-      "exercises": 9,
-      "words": 8
+      "title": "By then it will be done: Future Perfect",
+      "topic": "Future Perfect",
+      "grammarRef": "future-continuous-perfect",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "b2-u2-l3",
+      "title": "Tomorrow's world: making predictions",
+      "topic": "Прогнозы о будущем",
+      "grammarRef": "future-continuous-perfect",
+      "exercises": 13,
+      "words": 12
      }
     ]
    },
    {
     "id": "b2-u3",
-    "title": "Habits and choices",
-    "description": "Герундий и инфинитив, устойчивые сочетания и фразовые глаголы — всё, что делает речь о планах и привычках естественной.",
+    "title": "Reporting. Пересказываем чужие слова",
+    "description": "Глаголы передачи речи, косвенные вопросы и просьбы, язык новостей и интервью — чтобы пересказывать точно и не только через said.",
     "file": "b2/b2-u03",
     "lessons": [
      {
       "id": "b2-u3-l1",
-      "title": "Gerund or infinitive?",
-      "topic": "Gerund and infinitive",
-      "grammarRef": "gerund-infinitive",
-      "exercises": 9,
-      "words": 8
+      "title": "Not just «said»: reporting verbs",
+      "topic": "Глаголы передачи речи",
+      "grammarRef": "reported-speech",
+      "exercises": 15,
+      "words": 12
      },
      {
       "id": "b2-u3-l2",
-      "title": "Words that go together: collocations and phrasal verbs",
-      "topic": "Collocations and phrasal verbs",
-      "exercises": 9,
-      "words": 8
+      "title": "She asked me if…: reported questions and requests",
+      "topic": "Косвенные вопросы и просьбы",
+      "grammarRef": "reported-speech",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "b2-u3-l3",
+      "title": "In the news: interviews and reports",
+      "topic": "Язык новостей и интервью",
+      "grammarRef": "reported-speech",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b2-u4",
+    "title": "Adding information. Добавляем подробности",
+    "description": "Неопределительные придаточные и причастные обороты — чтобы описывать людей, места и города подробно, в одном красивом предложении.",
+    "file": "b2/b2-u04",
+    "lessons": [
+     {
+      "id": "b2-u4-l1",
+      "title": "By the way: non-defining relative clauses",
+      "topic": "Неопределительные придаточные",
+      "grammarRef": "relative-clauses",
+      "exercises": 14,
+      "words": 11
+     },
+     {
+      "id": "b2-u4-l2",
+      "title": "Painted by hand: participle clauses",
+      "topic": "Причастные обороты",
+      "grammarRef": "participle-clauses",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "b2-u4-l3",
+      "title": "Cities and culture: describing places",
+      "topic": "Описание городов",
+      "grammarRef": "participle-clauses",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b2-u5",
+    "title": "Regrets. Сожаления",
+    "description": "Третий тип условных, wish и if only: учимся говорить о том, что могло сложиться иначе, и о главных решениях в жизни.",
+    "file": "b2/b2-u05",
+    "lessons": [
+     {
+      "id": "b2-u5-l1",
+      "title": "If I had known: third conditional",
+      "topic": "Third conditional",
+      "grammarRef": "conditionals",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "b2-u5-l2",
+      "title": "I wish I had…: wish and if only",
+      "topic": "wish / if only",
+      "grammarRef": "wishes",
+      "exercises": 13,
+      "words": 10
+     },
+     {
+      "id": "b2-u5-l3",
+      "title": "Crossroads: life choices",
+      "topic": "Жизненный выбор: wish, regret, third conditional",
+      "grammarRef": "wishes",
+      "exercises": 12,
+      "words": 11
+     }
+    ]
+   },
+   {
+    "id": "b2-u6",
+    "title": "Deduction about the past. Догадки о прошлом",
+    "description": "Модальные глаголы с have + V3: делаем выводы о прошлом, оцениваем свои ошибки и упущенные шансы, раскрываем загадки.",
+    "file": "b2/b2-u06",
+    "lessons": [
+     {
+      "id": "b2-u6-l1",
+      "title": "It must have rained: must have, might have, can't have",
+      "topic": "Modal perfects: deduction",
+      "grammarRef": "modal-perfects",
+      "exercises": 13,
+      "words": 10
+     },
+     {
+      "id": "b2-u6-l2",
+      "title": "I should have known: should have, needn't have, could have",
+      "topic": "should have / needn't have / could have",
+      "grammarRef": "modal-perfects",
+      "exercises": 13,
+      "words": 10
+     },
+     {
+      "id": "b2-u6-l3",
+      "title": "Whodunit: mysteries and detectives",
+      "topic": "Modal perfects в расследовании",
+      "grammarRef": "modal-perfects",
+      "exercises": 13,
+      "words": 11
+     }
+    ]
+   },
+   {
+    "id": "b2-u7",
+    "title": "Passive and causative. Пассив и каузатив",
+    "description": "Безличный пассив (It is said that…, He is believed to…), конструкция have / get something done и язык услуг и науки.",
+    "file": "b2/b2-u07",
+    "lessons": [
+     {
+      "id": "b2-u7-l1",
+      "title": "It is said that…: impersonal passive",
+      "topic": "Impersonal passive",
+      "grammarRef": "passive-voice",
+      "exercises": 12,
+      "words": 10
+     },
+     {
+      "id": "b2-u7-l2",
+      "title": "I had my hair cut: have / get something done",
+      "topic": "have / get something done",
+      "grammarRef": "causative",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "b2-u7-l3",
+      "title": "Services and science: who does the work",
+      "topic": "Каузатив и пассив в услугах и науке",
+      "grammarRef": "causative",
+      "exercises": 12,
+      "words": 11
+     }
+    ]
+   },
+   {
+    "id": "b2-u8",
+    "title": "Verb patterns. Модели управления глаголов",
+    "description": "Глаголы, которые меняют смысл с -ing и с to, конструкции want someone to, make и let, а также коллокации и фразовые глаголы.",
+    "file": "b2/b2-u08",
+    "lessons": [
+     {
+      "id": "b2-u8-l1",
+      "title": "Remember to or remember -ing? Verbs that change meaning",
+      "topic": "remember / stop / try + -ing или to",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 13,
+      "words": 10
+     },
+     {
+      "id": "b2-u8-l2",
+      "title": "She made me laugh: want someone to, make, let",
+      "topic": "want / ask / tell someone to, make, let",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 13,
+      "words": 10
+     },
+     {
+      "id": "b2-u8-l3",
+      "title": "Make or do? Collocations and phrasal verbs",
+      "topic": "Коллокации и фразовые глаголы",
+      "grammarRef": "phrasal-verbs",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b2-u9",
+    "title": "Linking ideas. Связываем мысли",
+    "description": "Учимся противопоставлять, объяснять цель и результат с помощью although, despite, however, so that, therefore и обсуждаем образование.",
+    "file": "b2/b2-u09",
+    "lessons": [
+     {
+      "id": "b2-u9-l1",
+      "title": "Although, despite, however: контраст",
+      "topic": "although, despite, however",
+      "grammarRef": "linking-words",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b2-u9-l2",
+      "title": "So that, in order to, therefore: цель и результат",
+      "topic": "so that, in order to, therefore",
+      "grammarRef": "linking-words",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b2-u9-l3",
+      "title": "Education and society: образование и общество",
+      "topic": "Связки в рассуждении об образовании",
+      "grammarRef": "linking-words",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b2-u10",
+    "title": "Habits. Привычки",
+    "description": "Говорим о привычках прошлого и настоящего с used to, would, will, keep -ing и always -ing, а также об образе жизни и здоровье.",
+    "file": "b2/b2-u10",
+    "lessons": [
+     {
+      "id": "b2-u10-l1",
+      "title": "Used to и would: как было раньше",
+      "topic": "used to и would о прошлом",
+      "grammarRef": "used-to",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b2-u10-l2",
+      "title": "Will, keep -ing, always -ing: привычки сейчас",
+      "topic": "will, keep -ing, always -ing о привычках",
+      "grammarRef": "used-to",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b2-u10-l3",
+      "title": "Lifestyle and health: образ жизни и здоровье",
+      "topic": "Привычки: used to, be used to, get used to",
+      "grammarRef": "used-to",
+      "exercises": 12,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b2-u11",
+    "title": "Saying it shorter. Говорим короче",
+    "description": "Учимся отвечать коротко и естественно (So do I, I hope not), точно сравнивать (far better, the sooner the better) и спорить об экологии.",
+    "file": "b2/b2-u11",
+    "lessons": [
+     {
+      "id": "b2-u11-l1",
+      "title": "So do I, neither can I, I hope not: эллипсис и замена",
+      "topic": "Эллипсис и замена: so, neither, do",
+      "grammarRef": "ellipsis-substitution",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b2-u11-l2",
+      "title": "Far better, a bit, the sooner the better: точные сравнения",
+      "topic": "Сравнения: far better, a bit, the … the",
+      "grammarRef": "comparatives",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "b2-u11-l3",
+      "title": "Ecology: discussion. Экология: дискуссия",
+      "topic": "Эллипсис в дискуссии",
+      "grammarRef": "ellipsis-substitution",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b2-u12",
+    "title": "Words and writing. Слова и письмо",
+    "description": "Учимся образовывать слова с помощью приставок и суффиксов, писать официальные письма и эссе-мнение.",
+    "file": "b2/b2-u12",
+    "lessons": [
+     {
+      "id": "b2-u12-l1",
+      "title": "Prefixes and suffixes: словообразование",
+      "topic": "Словообразование: приставки и суффиксы",
+      "grammarRef": "word-formation",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "b2-u12-l2",
+      "title": "Formal letters: официальные письма",
+      "topic": "Формальные письма и связки",
+      "grammarRef": "linking-words",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "b2-u12-l3",
+      "title": "Opinion essay: эссе-мнение",
+      "topic": "Эссе-мнение и словообразование",
+      "grammarRef": "word-formation",
+      "exercises": 14,
+      "words": 12
      }
     ]
    }
