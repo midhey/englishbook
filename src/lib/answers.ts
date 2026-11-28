@@ -53,6 +53,23 @@ export function isAnswerCorrect(input: string, accepted: readonly string[]): boo
   return accepted.some(a => expansions(a).some(v => mine.has(v)));
 }
 
+const SUBORDINATORS = /^(If|When|Unless|As soon as|Before|After|Until|While|Although|Because|Once|In case|As long as)\s+(.+?),\s+(.+?)([.?!])$/;
+
+/**
+ * Допустимые порядки для «собери предложение»: сам ответ, явные alternatives и, если ответ начинается с придаточного
+ * («If it rains, we'll stay home.»), — вариант с придаточным в конце («We'll stay home if it rains.»).
+ */
+export function orderAnswers(answer: string, alternatives: readonly string[] = []): string[] {
+  const out = [answer, ...alternatives];
+  const m = answer.match(SUBORDINATORS);
+  if (m) {
+    const [, conj, sub, main, end] = m;
+    const lowered = conj!.charAt(0).toLowerCase() + conj!.slice(1);
+    out.push(`${main!.charAt(0).toUpperCase()}${main!.slice(1)} ${lowered} ${sub}${end}`);
+  }
+  return out;
+}
+
 /** Доля совпавших слов (для произношения: распознанный текст против эталона), 0..1 */
 export function wordOverlap(expected: string, heard: string): number {
   const exp = expansions(expected)[0]!.split(' ').filter(Boolean);

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { Exercise } from '../../../content/schema';
-import { isAnswerCorrect, wordOverlap } from '../../lib/answers';
+import { isAnswerCorrect, orderAnswers, wordOverlap } from '../../lib/answers';
 import { isRecognitionSupported, listenOnce, RecognitionError } from '../../lib/speech';
 import { ListenButton } from '../ListenButton';
 import { RichText } from '../RichText';
@@ -211,7 +211,7 @@ export function OrderExercise({ exercise, onChecked, checked }: ExerciseProps<'o
             className="btn btn--accent"
             disabled={!picked.length}
             onClick={() => {
-              const ok = isAnswerCorrect(sentence, [exercise.answer, ...(exercise.alternatives ?? [])]);
+              const ok = isAnswerCorrect(sentence, orderAnswers(exercise.answer, exercise.alternatives));
               setCorrect(ok);
               onChecked(ok);
             }}

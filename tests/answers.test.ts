@@ -1,4 +1,4 @@
-import { basicNormalize, isAnswerCorrect, wordOverlap } from '../src/lib/answers';
+import { basicNormalize, isAnswerCorrect, orderAnswers, wordOverlap } from '../src/lib/answers';
 
 describe('answer checking', () => {
   it('ignores case, spaces and final punctuation', () => {
@@ -52,5 +52,18 @@ describe('answer checking', () => {
   it('measures word overlap for speech', () => {
     expect(wordOverlap('I would like a cup of tea', "I'd like a cup of tea")).toBe(1);
     expect(wordOverlap('nice to meet you', 'nice to see you')).toBe(0.75);
+  });
+});
+
+describe('order exercise answers', () => {
+  it('accepts a fronted subordinate clause moved to the end', () => {
+    const accepted = orderAnswers("If you don't hurry, you'll get wet.");
+    expect(isAnswerCorrect("you'll get wet. If you don't hurry,", accepted)).toBe(true);
+    expect(isAnswerCorrect("If you don't hurry, you'll get wet.", accepted)).toBe(true);
+    expect(isAnswerCorrect("you'll hurry. If you don't get wet,", accepted)).toBe(false);
+  });
+
+  it('keeps explicit alternatives and leaves simple sentences alone', () => {
+    expect(orderAnswers('Ask a member of staff for help.', ['x'])).toEqual(['Ask a member of staff for help.', 'x']);
   });
 });

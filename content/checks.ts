@@ -35,8 +35,9 @@ export function exerciseProblems(unit: Unit): string[] {
         const w = words(e.answer);
         if (w.length < 3) out.push(`${at(e.id)}: order answer too short`);
         for (const d of e.distractors ?? []) if (w.includes(d)) out.push(`${at(e.id)}: distractor "${d}" is part of the answer`);
-        const key = [...w].sort().join(' ');
-        for (const alt of e.alternatives ?? []) if ([...words(alt)].sort().join(' ') !== key) out.push(`${at(e.id)}: alternative uses other words`);
+        // Как в проверке ответов: без учёта регистра и пунктуации (фишки — слова answer, порядок свободный)
+        const norm = (s: string) => words(s.toLowerCase().replace(/[.,!?;:"]/g, '')).sort().join(' ');
+        for (const alt of e.alternatives ?? []) if (norm(alt) !== norm(e.answer)) out.push(`${at(e.id)}: alternative uses other words`);
       }
       if (e.type === 'dictation' && words(e.audio).length > 14) out.push(`${at(e.id)}: dictation too long`);
     }
