@@ -1302,3 +1302,257 @@ img {
 .word__due {
   white-space: nowrap;
 }
+
+/* ---------- Progress ---------- */
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  align-items: center;
+  margin: var(--space-6) 0;
+}
+
+.today__text {
+  flex: 1 1 16rem;
+}
+
+.today select {
+  font: inherit;
+  min-height: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0 var(--space-2);
+}
+
+.ring {
+  width: 6rem;
+  height: 6rem;
+  flex: none;
+}
+
+.ring__track {
+  fill: none;
+  stroke: var(--color-background-hover);
+  stroke-width: 8;
+}
+
+.ring__fill {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s;
+}
+
+.ring__text {
+  fill: var(--color-text);
+  font: 700 16px var(--font-body);
+}
+
+.vocab-stats--4 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: none;
+}
+
+@media (min-width: 640px) {
+  .vocab-stats--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.heatmap {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.heatmap__cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--color-background-hover);
+}
+
+.heatmap__cell--1 {
+  background: color-mix(in srgb, var(--color-accent) 30%, var(--color-background-hover));
+}
+
+.heatmap__cell--2 {
+  background: color-mix(in srgb, var(--color-accent) 55%, var(--color-background-hover));
+}
+
+.heatmap__cell--3 {
+  background: color-mix(in srgb, var(--color-accent) 78%, var(--color-background-hover));
+}
+
+.heatmap__cell--4 {
+  background: var(--color-accent);
+}
+
+section[aria-labelledby] > h2 {
+  margin-top: var(--space-8);
+}
+
+.level-map {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.level-map__item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+.level-map__item.is-mine {
+  border-color: var(--color-accent);
+}
+
+.level-map__item:not(.is-done) .level-chip {
+  background: var(--color-background-hover);
+  color: var(--color-text);
+}
+
+.level-map__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.level-map__body .meter {
+  margin: var(--space-1) 0;
+}
+
+.achievements {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.achievement {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  opacity: 0.7;
+}
+
+.achievement.is-unlocked {
+  border-style: solid;
+  background: var(--color-surface);
+  opacity: 1;
+}
+
+.achievement__icon {
+  font-size: 1.75rem;
+}
+
+.achievement__desc {
+  display: block;
+}
+
+/* ---------- Certificate ---------- */
+.certificate {
+  position: relative;
+  aspect-ratio: 1200 / 630;
+  max-width: 52rem;
+  margin: var(--space-6) 0;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: #f3ece0;
+  color: #1e2b25;
+  border: 4px double #213d32;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.certificate__brand {
+  position: absolute;
+  top: clamp(0.75rem, 3vw, 2rem);
+  left: clamp(0.75rem, 3vw, 2rem);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-weight: 700;
+  font-size: clamp(0.7rem, 1.6vw, 1rem);
+}
+
+.certificate__brand .logo__mark {
+  background: #213d32;
+  color: #fbf7f0;
+}
+
+.certificate__kicker {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #5b645e;
+  font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+  margin: 0;
+}
+
+.certificate__name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 4.5vw, 3rem);
+  margin: var(--space-1) 0;
+}
+
+.certificate__text {
+  color: #5b645e;
+  font-size: clamp(0.75rem, 1.8vw, 1.1rem);
+  margin: 0 0 var(--space-2);
+}
+
+.certificate__badge {
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 9vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #213d32;
+  color: #fbf7f0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 3.5vw, 2.2rem);
+}
+
+.certificate__foot {
+  position: absolute;
+  left: clamp(0.75rem, 3vw, 2rem);
+  right: clamp(0.75rem, 3vw, 2rem);
+  bottom: clamp(0.5rem, 2.5vw, 1.5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #5b645e;
+  font-size: clamp(0.65rem, 1.4vw, 0.9rem);
+}
+
+.certificate__sign {
+  font-family: var(--font-accent);
+  font-size: clamp(0.9rem, 2.4vw, 1.5rem);
+  color: #1e2b25;
+}
+
+.cert-controls {
+  max-width: 52rem;
+  align-items: end;
+}

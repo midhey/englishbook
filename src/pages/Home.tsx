@@ -1,5 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useAppState } from '../lib/store';
+import { GoalRing } from '../components/GoalRing';
+import { dayKey } from '../lib/dates';
+import { isDue } from '../lib/srs';
+import { liveStreak, todayXp } from '../lib/streak';
 import { usePageTitle } from '../lib/usePageTitle';
 
 const FEATURES = [
@@ -13,6 +17,12 @@ export function Home() {
   usePageTitle(null);
   const placement = useAppState(s => s.placement);
   const lessonsDone = useAppState(s => Object.keys(s.lessons).length);
+  const xp = useAppState(s => s.xp);
+  const dailyGoal = useAppState(s => s.dailyGoal);
+  const today = dayKey();
+  const xpToday = useAppState(s => todayXp(s, today));
+  const streak = useAppState(s => liveStreak(s, today));
+  const due = useAppState(s => Object.values(s.vocab).filter(c => isDue(c, today)).length);
 
   return (
     <>
@@ -45,9 +55,33 @@ export function Home() {
               </>
             )}
           </div>
-          {lessonsDone > 0 && <p className="hero__meta">Пройдено уроков: {lessonsDone}</p>}
         </div>
       </section>
+      {(lessonsDone > 0 || xp > 0) && (
+        <section className="container" aria-labelledby="today-home">
+          <div className="today card">
+            <GoalRing value={xpToday} goal={dailyGoal} />
+            <div className="today__text">
+              <h2 id="today-home" className="card__title">
+                Сегодня: {xpToday} из {dailyGoal} XP
+              </h2>
+              <p className="muted">
+                🔥 {streak} {streak === 1 ? 'день' : 'дн.'} подряд · пройдено уроков: {lessonsDone} · слов к повтору: {due}
+              </p>
+              <p className="row">
+                {due > 0 && (
+                  <Link className="btn btn--small btn--accent" to="/vocab">
+                    Повторить слова
+                  </Link>
+                )}
+                <Link className="btn btn--small btn--ghost" to="/progress">
+                  Мой прогресс
+                </Link>
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="section">
         <div className="container">
           <h2 className="section__title">Что внутри</h2>
