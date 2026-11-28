@@ -1,0 +1,212 @@
+import { z } from 'zod';
+
+export const levelSchema = z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+export const skillSchema = z.enum(['grammar', 'vocabulary', 'reading', 'listening']);
+
+/* ---------- Тест уровня ---------- */
+
+export const placementQuestionSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    level: levelSchema,
+    skill: skillSchema,
+    /** Вопрос. Пропуск обозначается «___». */
+    prompt: z.string().min(3),
+    /** Текст для чтения (только skill = reading) */
+    passage: z.string().optional(),
+    /** Что произносит синтезатор (только skill = listening). Текст не показывается до ответа. */
+    audio: z.string().optional(),
+    options: z.array(z.string().min(1)).min(3).max(4),
+    /** Индекс правильного варианта */
+    answer: z.number().int().min(0),
+    /** Короткое пояснение по-русски, показывается после теста */
+    explanation: z.string().optional(),
+  })
+  .refine(q => q.answer < q.options.length, 'answer out of range')
+  .refine(q => new Set(q.options).size === q.options.length, 'duplicate options')
+  .refine(q => (q.skill === 'listening') === Boolean(q.audio), 'listening needs audio and only listening has it')
+  .refine(q => q.skill !== 'reading' || Boolean(q.passage), 'reading needs passage');
+
+export type PlacementQuestion = z.infer<typeof placementQuestionSchema>;
+
+/* ---------- Курс ---------- */
+
+const base = {
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  /** Тема для подсказки «разобрать с преподавателем» (например «Present Simple»). По умолчанию — тема урока. */
+  topic: z.string().optional(),
+};
+
+/** Выбор ответа */
+export const choiceExercise = z
+  .object({
+    ...base,
+    type: z.literal('choice'),
+    prompt: z.string(),
+    options: z.array(z.string()).min(2).max(5),
+    answer: z.number().int().min(0),
+    explanation: z.string().optional(),
+  })
+  .refine(e => e.answer < e.options.length, 'answer out of range');
+
+/** Вписать слово: в тексте один пропуск «___»; answers — все допустимые варианты */
+export const gapExercise = z.object({
+  ...base,
+  type: z.literal('gap'),
+  prompt: z.string().includes('___'),
+  answers: z.array(z.string().min(1)).min(1),
+  hint: z.string().optional(),
+  explanation: z.string().optional(),
+});
+
+/** Собрать предложение из слов: answer — правильное предложение, слова берутся из него (+ distractors) */
+export const orderExercise = z.object({
+  ...base,
+  type: z.literal('order'),
+  prompt: z.string(),
+  answer: z.string(),
+  /** Другие допустимые порядки (например, с наречием в другом месте) */
+  alternatives: z.array(z.string()).optional(),
+  distractors: z.array(z.string()).optional(),
+});
+
+/** Сопоставление пар */
+export const matchExercise = z.object({
+  ...base,
+  type: z.literal('match'),
+  prompt: z.string(),
+  pairs: z.array(z.tuple([z.string(), z.string()])).min(3).max(6),
+});
+
+/** Аудирование: прослушать фразу/диалог (TTS) и ответить на вопрос */
+export const listenExercise = z
+  .object({
+    ...base,
+    type: z.literal('listen'),
+    audio: z.string(),
+    prompt: z.string(),
+    options: z.array(z.string()).min(2).max(4),
+    answer: z.number().int().min(0),
+  })
+  .refine(e => e.answer < e.options.length, 'answer out of range');
+
+/** Диктант: прослушать и написать */
+export const dictationExercise = z.object({
+  ...base,
+  type: z.literal('dictation'),
+  audio: z.string(),
+  /** Допустимые варианты написания помимо audio */
+  alternatives: z.array(z.string()).optional(),
+});
+
+/** Произношение: прочитать вслух фразу (SpeechRecognition) */
+export const speakExercise = z.object({
+  ...base,
+  type: z.literal('speak'),
+  phrase: z.string(),
+  translation: z.string().optional(),
+});
+
+/** Чтение с вопросами */
+export const readingExercise = z.object({
+  ...base,
+  type: z.literal('reading'),
+  title: z.string().optional(),
+  passage: z.string().min(80),
+  questions: z
+    .array(
+      z
+        .object({ prompt: z.string(), options: z.array(z.string()).min(2).max(4), answer: z.number().int().min(0) })
+        .refine(q => q.answer < q.options.length, 'answer out of range'),
+    )
+    .min(1)
+    .max(5),
+});
+
+export const exerciseSchema = z.union([
+  choiceExercise,
+  gapExercise,
+  orderExercise,
+  matchExercise,
+  listenExercise,
+  dictationExercise,
+  speakExercise,
+  readingExercise,
+]);
+export type Exercise = z.infer<typeof exerciseSchema>;
+export type ExerciseType = Exercise['type'];
+
+export const vocabItemSchema = z.object({
+  word: z.string(),
+  translation: z.string(),
+  example: z.string().optional(),
+});
+export type VocabItem = z.infer<typeof vocabItemSchema>;
+
+export const lessonSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  /** Грамматическая/лексическая тема урока, используется в подсказках */
+  topic: z.string(),
+  /** Короткое объяснение (markdown-lite: абзацы через пустую строку, **жирный**, списки «- ») */
+  theory: z.string().min(40),
+  /** Примеры к объяснению: [английский, русский] */
+  examples: z.array(z.tuple([z.string(), z.string()])).min(2),
+  vocab: z.array(vocabItemSchema).default([]),
+  exercises: z.array(exerciseSchema).min(5),
+  /** Мини-итог: 2–4 пункта, что запомнить */
+  summary: z.array(z.string()).min(2).max(5),
+  /** Слаг статьи справочника грамматики, если есть */
+  grammarRef: z.string().optional(),
+});
+export type Lesson = z.infer<typeof lessonSchema>;
+
+export const unitSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  description: z.string(),
+  lessons: z.array(lessonSchema).min(1),
+});
+export type Unit = z.infer<typeof unitSchema>;
+
+export const levelCourseSchema = z.object({
+  level: levelSchema,
+  title: z.string(),
+  description: z.string(),
+  units: z.array(unitSchema).min(1),
+});
+export type LevelCourse = z.infer<typeof levelCourseSchema>;
+
+/* ---------- Справочник грамматики ---------- */
+
+export const grammarArticleSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  /** meta description, до 160 символов */
+  description: z.string().max(170),
+  level: levelSchema,
+  /** Вступление: когда используется */
+  intro: z.string(),
+  sections: z
+    .array(
+      z.object({
+        heading: z.string(),
+        text: z.string(),
+        /** Формула/таблица в виде строк */
+        formula: z.array(z.string()).optional(),
+        examples: z.array(z.tuple([z.string(), z.string()])).optional(),
+      }),
+    )
+    .min(2),
+  mistakes: z.array(z.object({ wrong: z.string(), right: z.string(), note: z.string() })).min(1),
+  /** Мини-тренажёр: вопросы с выбором ответа */
+  quiz: z
+    .array(
+      z
+        .object({ prompt: z.string(), options: z.array(z.string()).min(2).max(4), answer: z.number().int().min(0), explanation: z.string() })
+        .refine(q => q.answer < q.options.length, 'answer out of range'),
+    )
+    .min(4),
+  related: z.array(z.string()).default([]),
+});
+export type GrammarArticle = z.infer<typeof grammarArticleSchema>;
