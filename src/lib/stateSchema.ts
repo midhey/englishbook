@@ -7,6 +7,7 @@ const levelSchema = z.enum(LEVELS);
 const cardSchema = z.object({
   id: z.string(),
   word: z.string(),
+  ipa: z.string().optional(),
   translation: z.string(),
   example: z.string().optional(),
   source: z.enum(['lesson', 'user']),

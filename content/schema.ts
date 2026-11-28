@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const levelSchema = z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 export const skillSchema = z.enum(['grammar', 'vocabulary', 'reading', 'listening']);
+export type Level = z.infer<typeof levelSchema>;
 
 /* ---------- Тест уровня ---------- */
 
@@ -138,10 +139,30 @@ export type ExerciseType = Exercise['type'];
 
 export const vocabItemSchema = z.object({
   word: z.string(),
+  /** Транскрипция IPA в косых чертах: /ˈteɪbl/ */
+  ipa: z.string().regex(/^\/[^/]+\/$/, 'ipa must look like /.../').optional(),
   translation: z.string(),
   example: z.string().optional(),
 });
 export type VocabItem = z.infer<typeof vocabItemSchema>;
+
+/** Диалог или короткий текст урока: читается на странице теории, каждую реплику можно прослушать */
+export const dialogueSchema = z.object({
+  title: z.string(),
+  /** Пояснение по-русски: где и кто говорит */
+  context: z.string().optional(),
+  lines: z
+    .array(
+      z.object({
+        /** Имя говорящего; пустая строка — текст без реплик (рассказ, объявление) */
+        speaker: z.string(),
+        text: z.string().min(2),
+        translation: z.string().min(2),
+      }),
+    )
+    .min(2),
+});
+export type Dialogue = z.infer<typeof dialogueSchema>;
 
 export const lessonSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -153,6 +174,8 @@ export const lessonSchema = z.object({
   /** Примеры к объяснению: [английский, русский] */
   examples: z.array(z.tuple([z.string(), z.string()])).min(2),
   vocab: z.array(vocabItemSchema).default([]),
+  /** Диалог или текст по теме урока */
+  dialogue: dialogueSchema.optional(),
   exercises: z.array(exerciseSchema).min(5),
   /** Мини-итог: 2–4 пункта, что запомнить */
   summary: z.array(z.string()).min(2).max(5),
@@ -176,6 +199,32 @@ export const levelCourseSchema = z.object({
   units: z.array(unitSchema).min(1),
 });
 export type LevelCourse = z.infer<typeof levelCourseSchema>;
+
+/** Описание уровня: content/course/<level>/meta.ts */
+export const levelMetaSchema = levelCourseSchema.omit({ units: true });
+export type LevelMeta = z.infer<typeof levelMetaSchema>;
+
+/* ---------- Оглавление курса (генерируется scripts/build-outline.mjs) ---------- */
+
+export interface LessonOutline {
+  id: string;
+  title: string;
+  topic: string;
+  grammarRef?: string;
+  exercises: number;
+  words: number;
+}
+export interface UnitOutline {
+  id: string;
+  title: string;
+  description: string;
+  /** Ключ файла юнита: '<level>/<file>' без расширения */
+  file: string;
+  lessons: LessonOutline[];
+}
+export interface LevelOutline extends LevelMeta {
+  units: UnitOutline[];
+}
 
 /* ---------- Справочник грамматики ---------- */
 

@@ -1,11 +1,11 @@
-import { courses } from '../content';
+import { fullCourses } from '../content/fullCourse';
 import { offerConfig } from '../src/config/offers';
 import { completeLesson, findLesson, nextLessonFor, registerAttempt } from '../src/lib/course';
 import { isLevelComplete } from '../src/lib/progress';
 import { initialState } from '../src/lib/store';
 
 const today = '2026-11-28';
-const a1 = courses.find(c => c.level === 'A1')!;
+const a1 = fullCourses.find(c => c.level === 'A1')!;
 const firstLesson = a1.units[0]!.lessons[0]!;
 
 describe('course flow', () => {

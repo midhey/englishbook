@@ -988,6 +988,44 @@ img {
   font-weight: 600;
 }
 
+.vocab-list,
+.dialogue__lines {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.vocab-list li,
+.dialogue__line {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.vocab-list__example,
+.dialogue__ru {
+  display: block;
+}
+
+.ipa {
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+
+.dialogue {
+  margin: var(--space-6) 0;
+}
+
+.dialogue__controls {
+  margin-bottom: var(--space-2);
+}
+
+.dialogue__speaker {
+  color: var(--color-accent);
+}
+
 .ex-prompt {
   font-size: var(--text-lg);
 }

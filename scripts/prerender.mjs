@@ -236,10 +236,12 @@ write(
 );
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-/* ---------- Service worker: офлайн для оболочки, всех уроков (они в JS-чанках) и открытых страниц ---------- */
+/* ---------- Service worker: офлайн для оболочки и открытых страниц/уроков ---------- */
+// Юниты курса (чанки a1-u01-*.js …) в предзагрузку не входят — их сотни килобайт; открытый урок кэшируется при первой загрузке.
 const assets = readdirSync(join(DIST, 'assets'))
   .filter(f => /\.(js|css)$/.test(f) || /(latin|cyrillic)-(400|500|600|700)-normal-[^.]+\.woff2$/.test(f))
   .filter(f => !/-ext-/.test(f))
+  .filter(f => !/^[abc][12]-u\d+-/.test(f))
   .map(f => `/assets/${f}`);
 const precache = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icon-192.png', '/grammar/', ...assets];
 const version = createHash('sha1').update(precache.join('|')).digest('hex').slice(0, 10);

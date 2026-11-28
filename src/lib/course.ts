@@ -1,17 +1,18 @@
 import { courses } from '../../content';
-import type { Lesson, LevelCourse, Unit } from '../../content/schema';
+import type { Lesson, LessonOutline, LevelOutline, UnitOutline } from '../../content/schema';
 import { offerConfig } from '../config/offers';
 import { addXp, markLevelsDone, PASS_SCORE, unlockAchievements, XP, type Achievement } from './progress';
 import { cardId, newCard } from './srs';
 import type { AppState, Level } from './store';
 
+/** Место урока в оглавлении (без упражнений — полный урок грузится вместе с юнитом через loadUnit) */
 export interface LessonRef {
-  lesson: Lesson;
-  unit: Unit;
-  course: LevelCourse;
+  lesson: LessonOutline;
+  unit: UnitOutline;
+  course: LevelOutline;
   index: number;
-  prev: Lesson | null;
-  next: Lesson | null;
+  prev: LessonOutline | null;
+  next: LessonOutline | null;
 }
 
 const flat = courses.flatMap(course => course.units.flatMap(unit => unit.lessons.map(lesson => ({ lesson, unit, course }))));
@@ -23,7 +24,7 @@ export function findLesson(id: string): LessonRef | null {
 }
 
 /** Первый непройденный урок уровня (или первый урок уровня, если всё пройдено). */
-export function nextLessonFor(state: AppState, level: Level): Lesson | null {
+export function nextLessonFor(state: AppState, level: Level): LessonOutline | null {
   const lessons = courses.find(c => c.level === level)?.units.flatMap(u => u.lessons) ?? [];
   return lessons.find(l => (state.lessons[l.id]?.score ?? -1) < PASS_SCORE) ?? lessons[0] ?? null;
 }
@@ -59,7 +60,7 @@ export function completeLesson(state: AppState, lesson: Lesson, correct: number,
   for (const item of lesson.vocab) {
     const id = cardId(item.word);
     if (!id || vocab[id]) continue;
-    vocab[id] = newCard({ id, word: item.word, translation: item.translation, example: item.example, source: 'lesson' }, today);
+    vocab[id] = newCard({ id, word: item.word, ipa: item.ipa, translation: item.translation, example: item.example, source: 'lesson' }, today);
     newWords++;
   }
 

@@ -154,12 +154,14 @@ function ReviewSession({ ids, onClose }: { ids: string[]; onClose: () => void })
         <h1 className="flashcard__front focus-heading" tabIndex={-1} ref={headingRef} lang={reverse ? 'ru' : 'en'}>
           {front}
         </h1>
+        {!reverse && card.ipa && <p className="ipa muted">{card.ipa}</p>}
         {!reverse && <ListenButton text={card.word} compact slow={false} />}
         {revealed ? (
           <div className="flashcard__back">
             <p className="flashcard__answer" lang={reverse ? 'en' : 'ru'}>
               {back}
             </p>
+            {reverse && card.ipa && <p className="ipa muted">{card.ipa}</p>}
             {reverse && <ListenButton text={card.word} compact slow={false} />}
             {card.example && (
               <p className="flashcard__example" lang="en">
@@ -274,7 +276,8 @@ function WordList({ cards, today }: { cards: SrsCard[]; today: string }) {
             <li key={c.id} className="word">
               <ListenButton text={c.word} compact slow={false} />
               <span className="word__main">
-                <b lang="en">{c.word}</b> — {c.translation}
+                <b lang="en">{c.word}</b>
+                {c.ipa && <span className="ipa muted small"> {c.ipa}</span>} — {c.translation}
                 {c.example && (
                   <span className="small muted word__example" lang="en">
                     {c.example}

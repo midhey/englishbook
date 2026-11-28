@@ -6,7 +6,10 @@ import { EXERCISE_TITLES } from '../lib/labels';
 import { ListenButton } from '../components/ListenButton';
 import { RichText } from '../components/RichText';
 import { TutorOffer } from '../components/TutorOffer';
-import { completeLesson, findLesson, registerAttempt, resetTopic, type LessonCompletion } from '../lib/course';
+import { loadUnit } from '../../content';
+import type { Lesson } from '../../content/schema';
+import { DialogueView } from '../components/DialogueView';
+import { completeLesson, findLesson, registerAttempt, resetTopic, type LessonCompletion, type LessonRef } from '../lib/course';
 import { dayKey } from '../lib/dates';
 import { fillTemplate } from '../lib/offers';
 import { nextLevel } from '../lib/placementResult';
@@ -22,11 +25,47 @@ export function LessonPage() {
   const ref = findLesson(id);
   usePageTitle(ref ? `${ref.lesson.title} — урок ${ref.course.level}` : 'Урок не найден');
   if (!ref) return <NotFound />;
-  return <LessonRunner key={id} lessonId={id} />;
+  return <LessonLoader key={id} lessonRef={ref} />;
 }
 
-function LessonRunner({ lessonId }: { lessonId: string }) {
-  const { lesson, unit, course, next } = findLesson(lessonId)!;
+/** Полный юнит (упражнения, словарь, диалоги) — отдельный чанк, грузим при открытии урока */
+function LessonLoader({ lessonRef }: { lessonRef: LessonRef }) {
+  const [state, setLoad] = useState<{ lesson: Lesson } | { error: true } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadUnit(lessonRef.unit.file)
+      .then(unit => {
+        const lesson = unit.lessons.find(l => l.id === lessonRef.lesson.id);
+        if (alive) setLoad(lesson ? { lesson } : { error: true });
+      })
+      .catch(() => alive && setLoad({ error: true }));
+    return () => {
+      alive = false;
+    };
+  }, [lessonRef]);
+  if (!state)
+    return (
+      <div className="container page" aria-busy="true">
+        <p className="muted">Загрузка урока…</p>
+      </div>
+    );
+  if ('error' in state)
+    return (
+      <div className="container page page--narrow">
+        <h1>Урок не загрузился</h1>
+        <p className="muted">Похоже, пропало соединение. Проверь интернет и обнови страницу.</p>
+        <p>
+          <Link className="btn btn--ghost" to="/course">
+            К курсу
+          </Link>
+        </p>
+      </div>
+    );
+  return <LessonRunner lessonRef={lessonRef} lesson={state.lesson} />;
+}
+
+function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Lesson }) {
+  const { unit, course, next } = lessonRef;
   const [step, setStep] = useState<Step>({ name: 'theory' });
   const [checked, setChecked] = useState(false);
   const [lastCorrect, setLastCorrect] = useState(false);
@@ -101,13 +140,23 @@ function LessonRunner({ lessonId }: { lessonId: string }) {
             </li>
           ))}
         </ul>
+        {lesson.dialogue && <DialogueView dialogue={lesson.dialogue} />}
         {lesson.vocab.length > 0 && (
-          <details className="card vocab-preview">
+          <details className="card vocab-preview" open>
             <summary>Слова урока ({lesson.vocab.length}) — попадут в твой словарь</summary>
-            <ul>
+            <ul className="vocab-list">
               {lesson.vocab.map(v => (
                 <li key={v.word}>
-                  <b lang="en">{v.word}</b> — {v.translation}
+                  <ListenButton text={v.word} compact slow={false} />
+                  <span>
+                    <b lang="en">{v.word}</b>
+                    {v.ipa && <span className="ipa muted small"> {v.ipa}</span>} — {v.translation}
+                    {v.example && (
+                      <span className="small muted vocab-list__example" lang="en">
+                        {v.example}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -71,7 +71,7 @@ test('placement test → lesson → lead to the tutor', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Курс по уровням' })).toBeVisible();
   await page.locator(`#${level.toLowerCase()}`).getByRole('link', { name: /Начать|Продолжить/ }).click();
   await page.getByRole('button', { name: /К практике/ }).click();
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 20; i++) {
     if (await page.getByRole('heading', { name: /Урок пройден/ }).count()) break;
     await solveExercise(page);
     await page.getByRole('button', { name: /Дальше →|Завершить урок/ }).click();

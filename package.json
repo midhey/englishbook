@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit -p . && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/build-outline.mjs && tsc --noEmit -p . && vite build && node scripts/prerender.mjs",
+    "outline": "node scripts/build-outline.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint .",

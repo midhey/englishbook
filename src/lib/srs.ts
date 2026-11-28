@@ -8,7 +8,7 @@ import type { SrsCard } from './store';
 export const GRADES = { again: 1, hard: 3, good: 4, easy: 5 } as const;
 export type GradeName = keyof typeof GRADES;
 
-export function newCard(fields: Pick<SrsCard, 'id' | 'word' | 'translation' | 'example' | 'source'>, today: string): SrsCard {
+export function newCard(fields: Pick<SrsCard, 'id' | 'word' | 'ipa' | 'translation' | 'example' | 'source'>, today: string): SrsCard {
   return { ...fields, ef: 2.5, interval: 0, reps: 0, lapses: 0, due: today, addedAt: today };
 }
 
