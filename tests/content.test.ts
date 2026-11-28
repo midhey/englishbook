@@ -2,7 +2,7 @@ import { courses } from '../content';
 import { fullCourses, unitFiles } from '../content/fullCourse';
 import { grammarArticles } from '../content/grammarArticles';
 import { placementQuestions } from '../content/placementBank';
-import { courseStructureProblems, exerciseProblems, grammarProblems } from '../content/checks';
+import { courseStructureProblems, exerciseProblems, filmUnitProblems, grammarProblems } from '../content/checks';
 import { grammarArticleSchema, levelCourseSchema, placementQuestionSchema } from '../content/schema';
 
 function issues(result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }) {
@@ -52,6 +52,13 @@ describe('courses', () => {
     expect(courses).toEqual(expected);
   });
 
+  it('has 48 film lessons, each film used once', () => {
+    const films = fullCourses.flatMap(c => c.units.filter(u => u.kind === 'film').flatMap(u => u.lessons));
+    expect(films).toHaveLength(48);
+    const urls = films.map(l => l.sources![0]!.url);
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
   it('lesson ids are unique across the whole course', () => {
     const ids = fullCourses.flatMap(c => c.units.flatMap(u => u.lessons.map(l => l.id)));
     expect(new Set(ids).size).toBe(ids.length);
@@ -85,6 +92,10 @@ describe('courses', () => {
 
       it.runIf(FULL_LEVELS.has(course.level))('meets the full-course volume and lesson structure', () => {
         expect(courseStructureProblems(course)).toEqual([]);
+      });
+
+      it('ends with a film unit of 8 film lessons', () => {
+        expect(filmUnitProblems(course)).toEqual([]);
       });
     });
   }

@@ -112,3 +112,14 @@ test('no entry pop-ups and content is free', async ({ page }) => {
   await page.goto('/lesson/a1-u1-l1');
   await expect(page.getByRole('button', { name: /К практике/ })).toBeVisible();
 });
+
+test('film lesson shows film phrases, dialogue and the Wikipedia source', async ({ page }) => {
+  await page.goto('/course');
+  await expect(page.locator('#a1').getByText(/Кино/).first()).toBeVisible();
+  await page.goto('/lesson/a1-u13-l1');
+  await expect(page.getByRole('heading', { name: 'Фразы в духе фильма' })).toBeVisible();
+  await expect(page.locator('a[href^="https://en.wikipedia.org/wiki/"]')).toHaveCount(1);
+  await expect(page.getByText(/попадут в твой словарь/)).toBeVisible();
+  await page.getByRole('button', { name: /К практике/ }).click();
+  await expect(page.locator('section.exercise')).toBeVisible();
+});

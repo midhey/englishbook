@@ -2050,6 +2050,78 @@ const outline: LevelOutline[] = [
       "words": 12
      }
     ]
+   },
+   {
+    "id": "c1-u7",
+    "title": "Кино. Английский по фильмам",
+    "description": "Восемь фильмов для продвинутого уровня — семейная сага, триллеры, научная фантастика и финансовая драма — с лексикой права, психологии, науки и финансов.",
+    "file": "c1/c1-u07",
+    "lessons": [
+     {
+      "id": "c1-u7-l1",
+      "title": "The Godfather (1972)",
+      "topic": "Film vocabulary: family, power and negotiation",
+      "grammarRef": "register",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "c1-u7-l2",
+      "title": "The Silence of the Lambs (1991)",
+      "topic": "Film vocabulary: investigation and psychology",
+      "grammarRef": "inversion",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "c1-u7-l3",
+      "title": "Inception (2010)",
+      "topic": "Film vocabulary: dreams and the subconscious",
+      "grammarRef": "mixed-conditionals",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c1-u7-l4",
+      "title": "The Social Network (2010)",
+      "topic": "Film vocabulary: startups and lawsuits",
+      "grammarRef": "nominalisation",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "c1-u7-l5",
+      "title": "The King's Speech (2010)",
+      "topic": "Film vocabulary: public speaking and therapy",
+      "grammarRef": "discourse-markers",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "c1-u7-l6",
+      "title": "Gone Girl (2014)",
+      "topic": "Film vocabulary: media, suspicion and public opinion",
+      "grammarRef": "hedging",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "c1-u7-l7",
+      "title": "Interstellar (2014)",
+      "topic": "Film vocabulary: space, science and time",
+      "grammarRef": "collocations",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "c1-u7-l8",
+      "title": "The Big Short (2015)",
+      "topic": "Film vocabulary: finance and the 2008 crisis",
+      "grammarRef": "idioms",
+      "exercises": 12,
+      "words": 13
+     }
+    ]
    }
   ]
  },
@@ -2247,6 +2319,78 @@ const outline: LevelOutline[] = [
       "grammarRef": "register",
       "exercises": 14,
       "words": 13
+     }
+    ]
+   },
+   {
+    "id": "c2-u7",
+    "title": "Кино. Английский по фильмам",
+    "description": "Восемь классических и интеллектуальных фильмов — от «Гражданина Кейна» до «Оппенгеймера»: риторика, подтекст, коннотация и редкая лексика.",
+    "file": "c2/c2-u07",
+    "lessons": [
+     {
+      "id": "c2-u7-l1",
+      "title": "Citizen Kane (1941)",
+      "topic": "Film vocabulary: the press, power and legacy",
+      "grammarRef": "cleft-sentences",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c2-u7-l2",
+      "title": "12 Angry Men (1957)",
+      "topic": "Film vocabulary: juries, evidence and persuasion",
+      "grammarRef": "subjunctive",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "c2-u7-l3",
+      "title": "Amadeus (1984)",
+      "topic": "Film vocabulary: genius, envy and mediocrity",
+      "grammarRef": "unreal-past",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c2-u7-l4",
+      "title": "No Country for Old Men (2007)",
+      "topic": "Film vocabulary: fate, chance and pursuit",
+      "grammarRef": "modal-perfects",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c2-u7-l5",
+      "title": "The Imitation Game (2014)",
+      "topic": "Film vocabulary: codes, secrecy and war",
+      "grammarRef": "inversion",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c2-u7-l6",
+      "title": "Spotlight (2015)",
+      "topic": "Film vocabulary: investigative journalism",
+      "grammarRef": "hedging",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c2-u7-l7",
+      "title": "Arrival (2016)",
+      "topic": "Film vocabulary: language, contact and perception",
+      "grammarRef": "cleft-sentences",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c2-u7-l8",
+      "title": "Oppenheimer (2023)",
+      "topic": "Film vocabulary: science, power and responsibility",
+      "grammarRef": "mixed-conditionals",
+      "exercises": 12,
+      "words": 12
      }
     ]
    }
