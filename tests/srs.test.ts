@@ -19,6 +19,11 @@ describe('SM-2', () => {
     expect(c.interval).toBe(Math.round(6 * ef));
   });
 
+  it('gives a known word a longer first interval', () => {
+    expect(review(card(), GRADES.easy, today).interval).toBe(4);
+    expect(review(card(), GRADES.hard, today).interval).toBe(1);
+  });
+
   it('keeps EF for "good" and lowers it for "hard"', () => {
     expect(review(card(), GRADES.good, today).ef).toBe(2.5);
     expect(review(card(), GRADES.hard, today).ef).toBeCloseTo(2.36);

@@ -24,7 +24,8 @@ export function review(card: SrsCard, q: number, today: string): SrsCard {
     if (reps === 1) interval = 1;
     else if (reps === 2) interval = 6;
     else interval = Math.round(interval * ef);
-    if (grade === 5 && reps > 1) interval = Math.round(interval * 1.15);
+    // «Легко» с первого раза — слово уже знакомо, не тратим на него завтрашний день
+    if (grade === 5) interval = reps === 1 ? 4 : Math.round(interval * 1.15);
   }
   ef = Math.max(1.3, ef + (0.1 - (5 - grade) * (0.08 + (5 - grade) * 0.02)));
   return { ...card, ef: Math.round(ef * 100) / 100, interval, reps, lapses, due: addDays(today, interval) };

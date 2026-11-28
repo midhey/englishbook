@@ -9,6 +9,7 @@ import { TutorPage } from './pages/TutorPage';
 const PlacementTest = lazy(() => import('./pages/PlacementTest').then(m => ({ default: m.PlacementTest })));
 const PlacementResultPage = lazy(() => import('./pages/PlacementResultPage').then(m => ({ default: m.PlacementResultPage })));
 const CoursePage = lazy(() => import('./pages/CoursePage').then(m => ({ default: m.CoursePage })));
+const VocabPage = lazy(() => import('./pages/VocabPage').then(m => ({ default: m.VocabPage })));
 const LessonPage = lazy(() => import('./pages/LessonPage').then(m => ({ default: m.LessonPage })));
 
 function Loading({ children }: { children: ReactNode }) {
@@ -34,7 +35,7 @@ export function App() {
         <Route path="test/result" element={<Loading><PlacementResultPage /></Loading>} />
         <Route path="course" element={<Loading><CoursePage /></Loading>} />
         <Route path="lesson/:id" element={<Loading><LessonPage /></Loading>} />
-        <Route path="vocab" element={<ComingSoon title="Словарь" />} />
+        <Route path="vocab" element={<Loading><VocabPage /></Loading>} />
         <Route path="progress" element={<ComingSoon title="Прогресс" />} />
         <Route path="tutor" element={<TutorPage />} />
         <Route path="about" element={<About />} />
