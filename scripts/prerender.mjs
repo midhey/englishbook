@@ -15,6 +15,7 @@ export const APP_ROUTES = ['/', '/test', '/course', '/vocab', '/tutor', '/about'
 
 const load = async rel => (await import(pathToFileURL(join(ROOT, rel)).href));
 const { tutor } = await load('content/tutor.ts');
+const { iconSvg } = await load('src/lib/iconPaths.ts');
 const grammarDir = join(ROOT, 'content/grammar');
 const articles = [];
 for (const file of readdirSync(grammarDir).filter(f => f.endsWith('.ts'))) {
@@ -86,7 +87,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
     </nav>
     <div class="site-header__actions">
       <a href="/tutor" class="btn btn--small btn--accent site-header__cta"><span class="only-wide">${esc(tutor.nav.button)}</span><span class="only-narrow">${esc(tutor.nav.buttonShort)}</span></a>
-      <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');this.firstChild.textContent=o?'✕':'☰'"><span aria-hidden="true">☰</span></button>
+      <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');">${iconSvg('menu', 'icon--menu')}${iconSvg('close', 'icon--close')}</button>
     </div>
   </div>
 </header>
@@ -95,7 +96,7 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="container site-footer__row">
-    <p class="site-footer__sign">${esc(tutor.signature)}</p>
+    <p class="site-footer__sign">${esc(tutor.signature)} ${iconSvg('heart', 'icon--heart')}</p>
     <nav aria-label="Служебные ссылки" class="site-footer__links">
       <a href="/about">О проекте</a><a href="/privacy">Конфиденциальность</a><a href="/grammar/">Справочник грамматики</a><a href="${esc(tutor.landingUrl)}" target="_blank" rel="noopener">${esc(tutor.brand)}</a>
     </nav>
@@ -113,7 +114,7 @@ function tutorBlock(article) {
   url.searchParams.set('topic', article.title.split(':')[0]);
   url.searchParams.set('from', 'englishbook-grammar');
   return `<aside class="offer" aria-label="Занятия с преподавателем">
-  <p class="offer__eyebrow"><span class="hand">Hi, I'm Lera ♡</span></p>
+  <p class="offer__eyebrow"><span class="hand">Hi, I'm Lera ${iconSvg('heart', 'icon--heart')}</span></p>
   <h2 class="offer__title">${esc(tutor.offers.grammarFooter.title)}</h2>
   <p class="offer__text">${esc(tutor.offers.grammarFooter.text)}</p>
   <div class="offer__actions">
@@ -141,7 +142,7 @@ function quizBlock(article) {
   <p class="quiz__score" role="status" aria-live="polite"></p>
 </section>
 <script>
-(function(){var list=document.querySelectorAll('.quiz__item'),done=0,ok=0;list.forEach(function(item){var a=+item.dataset.answer;item.querySelectorAll('.option').forEach(function(btn){btn.addEventListener('click',function(){if(item.dataset.done)return;item.dataset.done='1';done++;var i=+btn.dataset.i;if(i===a)ok++;item.querySelectorAll('.option').forEach(function(b){b.disabled=true;if(+b.dataset.i===a)b.classList.add('is-correct');else if(b===btn)b.classList.add('is-wrong')});item.querySelector('.quiz__explain').hidden=false;if(done===list.length){document.querySelector('.quiz__score').textContent='Результат: '+ok+' из '+list.length+'. '+(ok===list.length?'Отлично!':'Закрепи тему в уроках курса.')}})})})})();
+(function(){var list=document.querySelectorAll('.quiz__item'),done=0,ok=0;list.forEach(function(item){var a=+item.dataset.answer;item.querySelectorAll('.option').forEach(function(btn){btn.addEventListener('click',function(){if(item.dataset.done)return;item.dataset.done='1';done++;var i=+btn.dataset.i;if(i===a)ok++;item.querySelectorAll('.option').forEach(function(b){b.disabled=true;if(+b.dataset.i===a)b.classList.add('is-correct');else if(b===btn)b.classList.add('is-wrong')});item.querySelector('.quiz__explain').hidden=false;if(done===list.length){document.querySelector('.quiz__score').textContent='Результат: '+ok+' из '+list.length+'. '+(ok===list.length?'Тема усвоена.':'Закрепи тему в уроках курса.')}})})})})();
 </script>`;
 }
 
@@ -205,9 +206,9 @@ function indexPage() {
 </section>`;
   }).join('\n');
   const body = `<div class="container page">
-  <p class="hand">Grammar made simple</p>
+  <p class="hand">Rules, examples, practice</p>
   <h1>Справочник грамматики английского</h1>
-  <p class="lead muted">Понятные объяснения тем от A1 до C2: формулы, примеры с переводом, типичные ошибки и мини-тренажёр в каждой статье.</p>
+  <p class="lead muted">${articles.length} тем от A1 до C2. В каждой статье — формула, примеры с переводом, типичные ошибки и мини-тренажёр.</p>
   ${groups}
 </div>`;
   return page({

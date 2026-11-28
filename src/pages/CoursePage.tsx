@@ -7,6 +7,7 @@ import { useAppState } from '../lib/store';
 import { LEVEL_NAMES } from '../lib/labels';
 import { nextLessonFor } from '../lib/course';
 import { usePageTitle } from '../lib/usePageTitle';
+import { Icon } from '../components/Icon';
 
 const lessonCount = (course: LevelOutline) => course.units.reduce((n, u) => n + u.lessons.length, 0);
 
@@ -23,7 +24,7 @@ export function CoursePage() {
 
   return (
     <div className="container page">
-      <p className="hand">Small steps, big opportunities</p>
+      <p className="hand">Unit by unit</p>
       <h1>Курс по уровням</h1>
       <p className="lead muted">
         {courses.length} уровней, {courses.reduce((n, c) => n + c.units.length, 0)} юнитов, {courses.reduce((n, c) => n + lessonCount(c), 0)} уроков. Каждый урок — объяснение,
@@ -65,7 +66,7 @@ export function CoursePage() {
               )}
               {done && (
                 <Link className="btn btn--small btn--ghost" to={`/certificate/${course.level.toLowerCase()}`}>
-                  🏅 Сертификат
+                  <Icon name="medal" /> Сертификат
                 </Link>
               )}
             </div>
@@ -86,7 +87,7 @@ export function CoursePage() {
                         <li key={lesson.id}>
                           <Link to={`/lesson/${lesson.id}`} className={`lesson-link${passed ? ' is-done' : ''}`}>
                             <span className="lesson-link__mark" aria-hidden="true">
-                              {passed ? '✓' : result ? '◐' : '○'}
+                              <Icon name={passed ? 'check' : result ? 'half' : 'circle'} />
                             </span>
                             <span>
                               {lesson.title}

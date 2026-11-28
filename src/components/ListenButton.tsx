@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isTtsSupported, speak, stopSpeaking } from '../lib/speech';
+import { Icon } from './Icon';
 
 interface Props {
   text: string;
@@ -29,12 +30,18 @@ export function ListenButton({ text, label = 'Прослушать', slow = true
 
   return (
     <span className="listen">
-      <button type="button" className={`btn ${compact ? 'btn--small btn--ghost' : 'btn--ghost'}`} onClick={() => play(0.92)} aria-label={compact ? `${label}: ${text}` : undefined}>
-        <span aria-hidden="true">{playing ? '🔊' : '▶'}</span> {compact ? '' : label}
+      <button
+        type="button"
+        className={`btn ${compact ? 'btn--small btn--ghost btn--icon' : 'btn--ghost'}${playing ? ' is-playing' : ''}`}
+        onClick={() => play(0.92)}
+        aria-label={compact ? `${label}: ${text}` : undefined}
+      >
+        <Icon name={playing ? 'speaker' : 'play'} />
+        {compact ? null : label}
       </button>
       {slow && (
         <button type="button" className="btn btn--small btn--link" onClick={() => play(0.65)}>
-          🐢 медленно
+          <Icon name="slow" /> медленно
         </button>
       )}
     </span>

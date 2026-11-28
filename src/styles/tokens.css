@@ -37,6 +37,17 @@
   --color-error: #9c3418;
   --color-error-bg: #f6e2d9;
   --shadow: 0 1px 2px #1e2b2514, 0 4px 16px #1e2b2510;
+
+  /* «Рабочая тетрадь»: красный карандаш учителя, линейки карточек, маркер, бумажная тень (см. DECISIONS.md) */
+  --color-card: #fffcf6;
+  --color-pencil: #b0481a;
+  --color-margin: #e3a18c;
+  --color-rule: #c9d7de;
+  --color-grid: #1e2b250d;
+  --color-highlight: #f4dc8a;
+  --shadow-paper: 0 1px 0 #1e2b2512, 3px 3px 0 #ddd3c1;
+  --radius-card: 6px;
+  --icon-stroke: 1.75;
   color-scheme: light;
 }
 
@@ -57,5 +68,12 @@
   --color-error: #f2a587;
   --color-error-bg: #3e2620;
   --shadow: 0 1px 2px #0005, 0 4px 16px #0004;
+  --color-card: #25312b;
+  --color-pencil: #f0a066;
+  --color-margin: #7a4535;
+  --color-rule: #34464f;
+  --color-grid: #ece5d80b;
+  --color-highlight: #6b5620;
+  --shadow-paper: 0 1px 0 #0006, 3px 3px 0 #0d1310;
   color-scheme: dark;
 }

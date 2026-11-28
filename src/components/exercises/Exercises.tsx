@@ -5,6 +5,8 @@ import { isRecognitionSupported, listenOnce, RecognitionError } from '../../lib/
 import { ListenButton } from '../ListenButton';
 import { RichText } from '../RichText';
 import { seededShuffle } from '../../lib/shuffle';
+import { Icon } from '../Icon';
+import { Stamp } from '../Stamp';
 
 export interface ExerciseProps<T extends Exercise['type']> {
   exercise: Extract<Exercise, { type: T }>;
@@ -16,7 +18,10 @@ export interface ExerciseProps<T extends Exercise['type']> {
 function Feedback({ correct, children }: { correct: boolean; children?: React.ReactNode }) {
   return (
     <div className={`feedback ${correct ? 'feedback--ok' : 'feedback--bad'}`} role="status">
-      <strong>{correct ? 'Верно!' : 'Не совсем.'}</strong> {children}
+      <Stamp text={correct ? 'ВЕРНО' : 'ЗАПОМНИ'} tone={correct ? 'ok' : 'miss'} />
+      <p className="feedback__text">
+        <strong>{correct ? 'Верно.' : 'Не совсем.'}</strong> {children}
+      </p>
     </div>
   );
 }
@@ -144,7 +149,11 @@ export function GapExercise({ exercise, onChecked, checked }: ExerciseProps<'gap
           {after}
         </label>
       </p>
-      {exercise.hint && <p className="small muted">Подсказка: {exercise.hint}</p>}
+      {exercise.hint && (
+        <p className="small muted hint">
+          <Icon name="bulb" /> Подсказка: {exercise.hint}
+        </p>
+      )}
       {!checked && (
         <button type="submit" className="btn btn--accent" disabled={!value.trim()}>
           Проверить
@@ -445,7 +454,7 @@ export function SpeakExercise({ exercise, onChecked, checked }: ExerciseProps<'s
           {!checked && (
             <div className="row">
               <button type="button" className="btn btn--accent" onClick={record} disabled={status === 'listening'}>
-                {status === 'listening' ? '🎙 Слушаю…' : attempts ? '🎙 Ещё раз' : '🎙 Сказать'}
+                <Icon name="mic" /> {status === 'listening' ? 'Слушаю…' : attempts ? 'Ещё раз' : 'Сказать'}
               </button>
               {(status === 'heard' || status === 'error') && (
                 <button type="button" className="btn btn--ghost" onClick={() => onChecked(status === 'heard' && passed)}>
@@ -461,8 +470,11 @@ export function SpeakExercise({ exercise, onChecked, checked }: ExerciseProps<'s
           )}
           {status === 'heard' && (
             <div className={`feedback ${passed ? 'feedback--ok' : 'feedback--bad'}`} role="status">
-              <strong>{passed ? 'Отлично звучит!' : 'Почти.'}</strong> Распознано: <q lang="en">{heard}</q> — совпадение {Math.round(score * 100)}%.
-              {!passed && ' Послушай образец и попробуй ещё раз.'}
+              <Stamp text={`${Math.round(score * 100)}%`} tone={passed ? 'ok' : 'miss'} />
+              <p className="feedback__text">
+                <strong>{passed ? 'Звучит понятно.' : 'Почти.'}</strong> Распознано: <q lang="en">{heard}</q> — совпадение {Math.round(score * 100)}%.
+                {!passed && ' Послушай образец и попробуй ещё раз.'}
+              </p>
             </div>
           )}
           {status === 'error' && (

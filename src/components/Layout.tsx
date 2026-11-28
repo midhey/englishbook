@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { tutor } from '../../content/tutor';
 import { useTheme } from '../lib/theme';
+import { Icon } from './Icon';
 
 const NAV = [
   { to: '/test', label: 'Тест уровня' },
@@ -11,7 +12,7 @@ const NAV = [
 ] as const;
 
 const THEME_LABEL = { system: 'Тема: как в системе', dark: 'Тема: тёмная', light: 'Тема: светлая' } as const;
-const THEME_ICON = { system: '◐', dark: '☾', light: '☀' } as const;
+const THEME_ICON = { system: 'contrast', dark: 'moon', light: 'sun' } as const;
 
 export function Layout() {
   const { theme, cycle } = useTheme();
@@ -48,7 +49,7 @@ export function Layout() {
           </nav>
           <div className="site-header__actions">
             <button type="button" className="icon-btn" onClick={cycle} aria-label={THEME_LABEL[theme]} title={THEME_LABEL[theme]}>
-              <span aria-hidden="true">{THEME_ICON[theme]}</span>
+              <Icon name={THEME_ICON[theme]} />
             </button>
             <NavLink to="/tutor" className="btn btn--small btn--accent site-header__cta">
               <span className="only-wide">{tutor.nav.button}</span>
@@ -62,7 +63,7 @@ export function Layout() {
               aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
               onClick={() => setOpen(o => !o)}
             >
-              <span aria-hidden="true">{open ? '✕' : '☰'}</span>
+              <Icon name={open ? 'close' : 'menu'} />
             </button>
           </div>
         </div>
@@ -72,7 +73,9 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <div className="container site-footer__row">
-          <p className="site-footer__sign">{tutor.signature}</p>
+          <p className="site-footer__sign">
+            {tutor.signature} <Icon name="heart" className="icon--heart" />
+          </p>
           <nav aria-label="Служебные ссылки" className="site-footer__links">
             <Link to="/about">О проекте</Link>
             <Link to="/privacy">Конфиденциальность</Link>

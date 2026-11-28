@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ListenButton } from '../components/ListenButton';
+import { Icon } from '../components/Icon';
 import { dayKey, daysBetween } from '../lib/dates';
 import { addXp, unlockAchievements, XP } from '../lib/progress';
 import { cardId, dueQueue, GRADES, newCard, previewInterval, review, type GradeName } from '../lib/srs';
@@ -54,7 +55,7 @@ export function VocabPage() {
       </div>
       <p className="row">
         <button type="button" className="btn btn--accent btn--large" disabled={!queue.length} onClick={() => setSession(queue.map(c => c.id))}>
-          {queue.length ? `Повторить ${queue.length} →` : 'На сегодня всё повторено ✓'}
+          {queue.length ? `Повторить ${queue.length} →` : 'На сегодня всё повторено'}
         </button>
         {!cards.length && (
           <Link className="btn btn--ghost" to="/course">
@@ -115,7 +116,7 @@ function ReviewSession({ ids, onClose }: { ids: string[]; onClose: () => void })
   if (!card || index >= order.length) {
     return (
       <div className="container page page--narrow">
-        <p className="hand">Nice work ♡</p>
+        <p className="hand">Nice work</p>
         <h1 tabIndex={-1} ref={headingRef} className="focus-heading">
           Повторение закончено
         </h1>
@@ -150,7 +151,7 @@ function ReviewSession({ ids, onClose }: { ids: string[]; onClose: () => void })
       <div className="test-progress" aria-hidden="true">
         <div className="test-progress__bar" style={{ width: `${(index / order.length) * 100}%` }} />
       </div>
-      <section className="flashcard card" aria-live="polite">
+      <section className="flashcard index-card" aria-live="polite">
         <h1 className="flashcard__front focus-heading" tabIndex={-1} ref={headingRef} lang={reverse ? 'ru' : 'en'}>
           {front}
         </h1>
@@ -220,7 +221,9 @@ function AddWordForm() {
 
   return (
     <details className="card add-word">
-      <summary>+ Добавить своё слово</summary>
+      <summary>
+        <Icon name="plus" /> Добавить своё слово
+      </summary>
       <form className="form-grid" onSubmit={submit}>
         <label>
           Слово или фраза (англ.)
@@ -286,7 +289,7 @@ function WordList({ cards, today }: { cards: SrsCard[]; today: string }) {
               </span>
               <span className="small muted word__due">{c.reps === 0 && c.lapses === 0 ? 'новое' : inDays <= 0 ? 'сегодня' : intervalLabel(inDays)}</span>
               <button type="button" className="btn btn--link small" onClick={() => remove(c.id)} aria-label={`Удалить ${c.word}`}>
-                ✕
+                <Icon name="close" />
               </button>
             </li>
           );

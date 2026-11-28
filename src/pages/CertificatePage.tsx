@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { tutor } from '../../content/tutor';
+import { Icon } from '../components/Icon';
+import { Stamp } from '../components/Stamp';
 import { TutorOffer } from '../components/TutorOffer';
 import { LEVEL_NAMES } from '../lib/labels';
 import { fillTemplate } from '../lib/offers';
@@ -55,13 +57,25 @@ async function renderCertificate(level: Level, name: string, date: string): Prom
   ctx.fillStyle = '#5b645e';
   ctx.fillText(`прошёл(а) все уроки уровня ${level} · ${LEVEL_NAMES[level]}`, 600, 352);
 
+  // Штамп уровня — тот же мотив, что и в упражнениях: двойное кольцо «чернилами», чуть повёрнут
+  ctx.save();
+  ctx.translate(600, 455);
+  ctx.rotate(-0.14);
+  ctx.strokeStyle = '#213d32';
   ctx.fillStyle = '#213d32';
+  ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.arc(600, 450, 58, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#fbf7f0';
-  ctx.font = '500 48px "Playfair Display", Georgia, serif';
-  ctx.fillText(level, 600, 467);
+  ctx.arc(0, 0, 62, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 1.75;
+  ctx.setLineDash([4, 5]);
+  ctx.beginPath();
+  ctx.arc(0, 0, 52, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = '700 44px Manrope, sans-serif';
+  ctx.fillText(level, 0, 16);
+  ctx.restore();
 
   ctx.textAlign = 'left';
   ctx.fillStyle = '#5b645e';
@@ -70,7 +84,16 @@ async function renderCertificate(level: Level, name: string, date: string): Prom
   ctx.textAlign = 'right';
   ctx.font = '500 34px Caveat, cursive';
   ctx.fillStyle = '#1e2b25';
-  ctx.fillText(tutor.signature, 1110, 560);
+  ctx.fillText(tutor.signature, 1070, 560);
+  // сердечко — контуром, как иконка heart, а не символом шрифта
+  ctx.save();
+  ctx.translate(1078, 536);
+  ctx.scale(1.25, 1.25);
+  ctx.strokeStyle = '#b85418';
+  ctx.lineWidth = 1.75;
+  ctx.lineJoin = 'round';
+  ctx.stroke(new Path2D('M12 19.5s-7-4.3-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.2c0 5-7 9.3-7 9.3z'));
+  ctx.restore();
 
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
@@ -133,7 +156,7 @@ export function CertificatePage() {
 
   return (
     <div className="container page">
-      <p className="hand">Congratulations ♡</p>
+      <p className="hand">Congratulations</p>
       <h1>Сертификат уровня {level}</h1>
       <div className="certificate" aria-label={`Сертификат: ${state.name || 'ученик'} прошёл уровень ${level}`}>
         <div className="certificate__brand">
@@ -147,10 +170,14 @@ export function CertificatePage() {
         <p className="certificate__text">
           прошёл(а) все уроки уровня {level} · {LEVEL_NAMES[level]}
         </p>
-        <div className="certificate__badge">{level}</div>
+        <div className="certificate__badge">
+          <Stamp text={level} tone="score" />
+        </div>
         <div className="certificate__foot">
           <span>{formatDate(date)}</span>
-          <span className="certificate__sign">{tutor.signature}</span>
+          <span className="certificate__sign">
+            {tutor.signature} <Icon name="heart" className="icon--heart" />
+          </span>
         </div>
       </div>
       <p className="small muted">

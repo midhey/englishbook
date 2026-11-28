@@ -1,0 +1,471 @@
+/* =====================================================================
+   «Рабочая тетрадь»: иконки, штампы, карточки-индексы, поля, клетки, пузыри.
+   Концепция — DECISIONS.md, раздел «Дизайн: рабочая тетрадь». Подключается после app.css.
+   ===================================================================== */
+
+/* ---------- Иконки (src/lib/iconPaths.ts) ---------- */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  stroke-width: var(--icon-stroke);
+  vertical-align: -0.25em;
+}
+
+.icon-btn .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.menu-btn[aria-expanded='true'] .icon--menu,
+.menu-btn[aria-expanded='false'] .icon--close {
+  display: none;
+}
+
+.icon--heart {
+  color: var(--color-pencil);
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.1em;
+}
+
+.icon--flame,
+.hint .icon,
+.add-word summary .icon {
+  color: var(--color-pencil);
+}
+
+.lesson-link.is-done .lesson-link__mark .icon {
+  stroke-width: 2.25;
+}
+
+.stat span .icon {
+  vertical-align: -0.3em;
+}
+
+/* ---------- Штамп ---------- */
+.stamp {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+  transform: rotate(-10deg);
+  opacity: 0.92;
+  animation: stamp-in 0.24s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+.stamp__text {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.stamp--ok {
+  color: var(--color-success);
+}
+
+.stamp--miss {
+  color: var(--color-pencil);
+}
+
+.stamp--score {
+  color: var(--color-accent);
+}
+
+@keyframes stamp-in {
+  from {
+    transform: rotate(-4deg) scale(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-10deg) scale(1);
+    opacity: 0.92;
+  }
+}
+
+.feedback {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.feedback__text {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.feedback .stamp {
+  width: 4.5rem;
+  height: 4.5rem;
+  order: 1;
+}
+
+.summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.summary-head .stamp {
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+/* ---------- Маркер ---------- */
+mark {
+  color: inherit;
+  background: linear-gradient(to bottom, transparent 58%, var(--color-highlight) 58%, var(--color-highlight) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.08em;
+}
+
+/* ---------- Главная: обложка в клетку + карточка ---------- */
+.hero {
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.hero__inner {
+  max-width: 44rem;
+}
+
+.hero__card {
+  margin: 0;
+  max-width: 24rem;
+  transform: rotate(1.5deg);
+}
+
+/* Карточка-индекс: красная линия сверху, голубые линейки, бумажная тень */
+.index-card {
+  position: relative;
+  background-color: var(--color-card);
+  background-image:
+    linear-gradient(var(--color-card), var(--color-card)),
+    linear-gradient(var(--color-margin), var(--color-margin)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.75rem - 1px), var(--color-rule) calc(1.75rem - 1px), var(--color-rule) 1.75rem);
+  background-size:
+    100% 2.75rem,
+    100% 2px,
+    100% 100%;
+  background-position:
+    0 0,
+    0 2.75rem,
+    0 0;
+  background-repeat: no-repeat, no-repeat, repeat;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  box-shadow: var(--shadow-paper);
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.index-card__tag {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  height: 2rem;
+}
+
+.index-card__prompt {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.index-card__gap {
+  font-family: var(--font-accent);
+  font-size: 1.6em;
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  padding: 0 0.3em;
+}
+
+.index-card__note,
+.index-card__rule {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.index-card__rule {
+  font-family: var(--font-accent);
+  font-size: 1.3rem;
+  color: var(--color-pencil);
+}
+
+.index-card .stamp {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+}
+
+.hero__card .stamp {
+  width: 5rem;
+  height: 5rem;
+}
+
+/* ---------- Главная: оглавление ---------- */
+.contents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 52rem;
+  border-top: 2px solid var(--color-text);
+}
+
+.contents__item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.contents__num {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-pencil);
+  line-height: 1.3;
+}
+
+.contents__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-xl);
+}
+
+.contents__title a {
+  text-decoration: none;
+}
+
+.contents__title a:hover {
+  text-decoration: underline;
+}
+
+.contents__leader {
+  flex: 1;
+  border-bottom: 2px dotted var(--color-border);
+  min-width: 1rem;
+  transform: translateY(-0.3em);
+}
+
+.contents__meta {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.contents__body p {
+  margin: 0;
+  color: var(--color-muted);
+  max-width: 40rem;
+}
+
+@media (max-width: 559px) {
+  .contents__title {
+    flex-wrap: wrap;
+  }
+
+  .contents__leader {
+    display: none;
+  }
+
+  .contents__meta {
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- «Сегодня» ---------- */
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  color: var(--color-muted);
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ring.is-complete .ring__fill {
+  stroke: var(--color-success);
+}
+
+.ring__check {
+  color: var(--color-success);
+  stroke-width: 2.25;
+}
+
+/* ---------- Урок: клетки прогресса и поля тетради ---------- */
+.cells {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cells__cell {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0 -1px -1px 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+}
+
+.cells__cell .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 2.5;
+}
+
+.cells__cell.is-ok {
+  color: var(--color-success);
+}
+
+.cells__cell.is-miss {
+  color: var(--color-pencil);
+}
+
+.cells__cell.is-current {
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--color-accent);
+}
+
+/* Лист упражнения: красная линия полей, как в школьной тетради */
+.sheet {
+  position: relative;
+  padding-left: calc(var(--space-6) + 1.25rem);
+}
+
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.5rem;
+  border-left: 1.5px solid var(--color-margin);
+}
+
+@media (max-width: 559px) {
+  .card {
+    padding: var(--space-4);
+  }
+
+  .sheet {
+    padding-left: 2.25rem;
+  }
+
+  .sheet::before {
+    left: 1rem;
+  }
+}
+
+/* английский в заданиях — антиквой, русский — гротеском */
+.ex-prompt[lang='en'],
+.question__prompt {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.4;
+}
+
+.gap-mark {
+  border-bottom-color: var(--color-pencil);
+}
+
+/* ---------- Диалог: речевые пузыри ---------- */
+.dialogue__line--speech > span:last-child {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px 12px 12px 3px;
+  padding: var(--space-2) var(--space-3);
+  max-width: 34rem;
+}
+
+.dialogue__line--speech.is-reply {
+  flex-direction: row-reverse;
+  margin-left: auto;
+}
+
+.dialogue__line--speech.is-reply > span:last-child {
+  border-radius: 12px 12px 3px 12px;
+  background: color-mix(in srgb, var(--color-highlight) 30%, var(--color-card));
+}
+
+.dialogue__line [lang='en'] {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 640px) {
+  .dialogue__line--speech.is-reply {
+    padding-left: 12%;
+  }
+
+  .dialogue__line--speech:not(.is-reply) {
+    padding-right: 12%;
+  }
+}
+
+/* ---------- Словарь: карточка ---------- */
+.flashcard.index-card {
+  padding-top: var(--space-12);
+}
+
+.flashcard__front:lang(en),
+.flashcard__answer:lang(en) {
+  font-family: var(--font-heading);
+}
+
+/* ---------- Сертификат ---------- */
+.certificate__badge {
+  width: clamp(4rem, 12vw, 7rem);
+  height: auto;
+  background: none;
+}
+
+.certificate__badge .stamp {
+  width: 100%;
+  height: auto;
+  color: #213d32;
+}
+
+.certificate .icon--heart {
+  color: #b0481a;
+}
+
+/* заголовок в начале карточки не получает отступ секции */
+.card > h2:first-child {
+  margin-top: 0;
+}

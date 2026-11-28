@@ -9,6 +9,7 @@ import { setState, useAppState } from '../lib/store';
 import { usePageTitle } from '../lib/usePageTitle';
 import { DataControls } from './StaticPages';
 import { GoalRing } from '../components/GoalRing';
+import { Icon } from '../components/Icon';
 
 const GOALS = [10, 20, 30, 50];
 
@@ -26,7 +27,7 @@ export function ProgressPage() {
 
   return (
     <div className="container page">
-      <p className="hand">Step by step ♡</p>
+      <p className="hand">Step by step</p>
       <h1>Мой прогресс</h1>
 
       <section className="today card" aria-labelledby="today-title">
@@ -36,7 +37,7 @@ export function ProgressPage() {
             Сегодня: {xpToday} из {state.dailyGoal} XP
           </h2>
           <p className="muted">
-            {xpToday >= state.dailyGoal ? 'Цель на сегодня выполнена — отличная работа!' : 'Урок даёт 10–30 XP, повторение слова — 1 XP.'}
+            {xpToday >= state.dailyGoal ? 'Цель на сегодня выполнена. Всё, что сверху, — в запас.' : 'Урок даёт 10–30 XP, повторение слова — 1 XP.'}
           </p>
           <label className="small">
             Дневная цель:{' '}
@@ -60,11 +61,15 @@ export function ProgressPage() {
       <div className="vocab-stats vocab-stats--4">
         <div className="stat">
           <strong>{state.xp}</strong>
-          <span>XP всего</span>
+          <span>
+            <Icon name="spark" /> XP всего
+          </span>
         </div>
         <div className="stat">
-          <strong>🔥 {streak}</strong>
-          <span>дней подряд</span>
+          <strong>{streak}</strong>
+          <span>
+            <Icon name="flame" className="icon--flame" /> дней подряд
+          </span>
         </div>
         <div className="stat">
           <strong>{state.streak.best}</strong>
@@ -113,7 +118,7 @@ export function ProgressPage() {
                 </div>
                 {done && (
                   <Link className="btn btn--small btn--ghost" to={`/certificate/${course.level.toLowerCase()}`}>
-                    🏅 Сертификат
+                    <Icon name="medal" /> Сертификат
                   </Link>
                 )}
               </li>
@@ -130,7 +135,7 @@ export function ProgressPage() {
             return (
               <li key={a.id} className={`achievement${got ? ' is-unlocked' : ''}`}>
                 <span className="achievement__icon" aria-hidden="true">
-                  {got ? a.icon : '🔒'}
+                  <Icon name={got ? a.icon : 'lock'} />
                 </span>
                 <span>
                   <b>{a.title}</b>

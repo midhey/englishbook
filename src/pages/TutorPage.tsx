@@ -11,7 +11,7 @@ export function TutorPage() {
 
   return (
     <div className="container page">
-      <p className="hand">Nice to see you ♡</p>
+      <p className="hand">Nice to see you</p>
       <h1>Занятия с преподавателем</h1>
       <div className="split split--top">
         <div className="prose">

@@ -1,16 +1,51 @@
 import { Link } from 'react-router-dom';
+import { courses } from '../../content';
 import { useAppState } from '../lib/store';
 import { GoalRing } from '../components/GoalRing';
+import { Icon } from '../components/Icon';
+import { Stamp } from '../components/Stamp';
 import { dayKey } from '../lib/dates';
+import { PLACEMENT } from '../lib/placement';
 import { isDue } from '../lib/srs';
 import { liveStreak, todayXp } from '../lib/streak';
 import { usePageTitle } from '../lib/usePageTitle';
 
-const FEATURES = [
-  { icon: '🎯', title: 'Тест уровня', text: 'Адаптивный тест за 10 минут: грамматика, лексика, чтение и аудирование. Результат — уровень CEFR по каждому навыку.', to: '/test' },
-  { icon: '📚', title: 'Курс A1–C2', text: 'Короткие уроки: объяснение, практику и мини-итог. Упражнения на слух, письмо, порядок слов и произношение.', to: '/course' },
-  { icon: '🔁', title: 'Словарь с повторениями', text: 'Слова из уроков сами попадают в словарь и возвращаются ровно тогда, когда начинают забываться.', to: '/vocab' },
-  { icon: '🔥', title: 'Стрик и цели', text: 'Дневная цель, серия дней, опыт и сертификат за пройденный уровень.', to: '/progress' },
+const lessonTotal = courses.reduce((n, c) => n + c.units.reduce((m, u) => m + u.lessons.length, 0), 0);
+const unitTotal = courses.reduce((n, c) => n + c.units.length, 0);
+
+/** Главная устроена как оглавление учебника: разделы по порядку, у каждого — что внутри и сколько. */
+const CONTENTS = [
+  {
+    title: 'Тест уровня',
+    to: '/test',
+    meta: `${PLACEMENT.MIN}–${PLACEMENT.MAX} вопросов`,
+    text: 'Грамматика, лексика, чтение и аудирование. Вопросы подстраиваются под ответы, в конце — уровень по каждому навыку отдельно.',
+  },
+  {
+    title: 'Курс A1–C2',
+    to: '/course',
+    meta: `${lessonTotal} уроков`,
+    text: `${unitTotal} юнитов. В уроке правило по-русски, диалог с озвучкой, 8–14 слов с транскрипцией и 10–16 упражнений: на слух, письмо, порядок слов, произношение.`,
+  },
+  {
+    title: 'Словарь',
+    to: '/vocab',
+    meta: 'карточки SM-2',
+    text: 'Слова пройденных уроков и свои. Карточка возвращается, когда слово начинает забываться: через день, через неделю, через месяц.',
+  },
+  {
+    title: 'Прогресс',
+    to: '/progress',
+    meta: 'цель в XP',
+    text: 'Дневная цель, серия дней, карта уровней и сертификат за пройденный уровень.',
+  },
+  {
+    title: 'Справочник грамматики',
+    to: '/grammar/',
+    meta: 'A1–C2',
+    text: 'Статья на каждую грамматическую тему курса: формулы, примеры с переводом, типичные ошибки и мини-тренажёр.',
+    external: true,
+  },
 ] as const;
 
 export function Home() {
@@ -27,34 +62,48 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <div className="container hero__inner">
-          <p className="hand hero__hand">Let&apos;s speak English :)</p>
-          <h1 className="hero__title">Бесплатный тренажёр английского — от A1 до C2</h1>
-          <p className="hero__lead">
-            Узнай свой уровень, проходи короткие уроки и повторяй слова по системе интервальных повторений. Без регистрации:
-            прогресс хранится в твоём браузере.
-          </p>
-          <div className="hero__actions">
-            {placement ? (
-              <>
-                <Link className="btn btn--accent btn--large" to="/course">
-                  Продолжить курс ({placement.level}) →
-                </Link>
-                <Link className="btn btn--ghost" to="/test">
-                  Пройти тест заново
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link className="btn btn--accent btn--large" to="/test">
-                  Узнать свой уровень →
-                </Link>
-                <Link className="btn btn--ghost" to="/course">
-                  Сразу к урокам
-                </Link>
-              </>
-            )}
+        <div className="container hero__grid">
+          <div className="hero__inner">
+            <p className="hand hero__hand">Let&apos;s speak English :)</p>
+            <h1 className="hero__title">
+              Английский от <mark>A1</mark> до <mark>C2</mark> — короткими уроками
+            </h1>
+            <p className="hero__lead">
+              Сначала тест: {PLACEMENT.MIN}–{PLACEMENT.MAX} вопросов, и ты знаешь свой уровень по каждому навыку. Потом уроки: правило, диалог, упражнения,
+              а слова из них сами попадают в словарь и возвращаются на повторение. Бесплатно, без регистрации, прогресс
+              хранится в браузере.
+            </p>
+            <div className="hero__actions">
+              {placement ? (
+                <>
+                  <Link className="btn btn--accent btn--large" to="/course">
+                    Продолжить курс ({placement.level}) →
+                  </Link>
+                  <Link className="btn btn--ghost" to="/test">
+                    Пройти тест заново
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link className="btn btn--accent btn--large" to="/test">
+                    Узнать свой уровень →
+                  </Link>
+                  <Link className="btn btn--ghost" to="/course">
+                    Сразу к урокам
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
+          <figure className="hero__card index-card" aria-hidden="true">
+            <span className="index-card__tag">A1 · Unit 2</span>
+            <p className="index-card__prompt" lang="en">
+              It&apos;s <span className="index-card__gap">an</span> umbrella.
+            </p>
+            <p className="index-card__note">umbrella /ʌmˈbrɛlə/ — зонт</p>
+            <p className="index-card__rule">an — перед гласным звуком</p>
+            <Stamp text="ВЕРНО" tone="ok" />
+          </figure>
         </div>
       </section>
       {(lessonsDone > 0 || xp > 0) && (
@@ -65,9 +114,17 @@ export function Home() {
               <h2 id="today-home" className="card__title">
                 Сегодня: {xpToday} из {dailyGoal} XP
               </h2>
-              <p className="muted">
-                🔥 {streak} {streak === 1 ? 'день' : 'дн.'} подряд · пройдено уроков: {lessonsDone} · слов к повтору: {due}
-              </p>
+              <ul className="facts">
+                <li>
+                  <Icon name="flame" className="icon--flame" /> {streak} {streak === 1 ? 'день' : 'дн.'} подряд
+                </li>
+                <li>
+                  <Icon name="books" /> уроков пройдено: {lessonsDone}
+                </li>
+                <li>
+                  <Icon name="cards" /> слов к повтору: {due}
+                </li>
+              </ul>
               <p className="row">
                 {due > 0 && (
                   <Link className="btn btn--small btn--accent" to="/vocab">
@@ -82,33 +139,28 @@ export function Home() {
           </div>
         </section>
       )}
-      <section className="section">
+      <section className="section" aria-labelledby="contents-title">
         <div className="container">
-          <h2 className="section__title">Что внутри</h2>
-          <ul className="feature-grid">
-            {FEATURES.map(f => (
-              <li key={f.to} className="card feature">
-                <span className="feature__icon" aria-hidden="true">
-                  {f.icon}
+          <h2 id="contents-title" className="section__title">
+            Содержание
+          </h2>
+          <ol className="contents">
+            {CONTENTS.map((item, i) => (
+              <li key={item.to} className="contents__item">
+                <span className="contents__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="feature__title">
-                  <Link to={f.to}>{f.title}</Link>
-                </h3>
-                <p>{f.text}</p>
+                <div className="contents__body">
+                  <h3 className="contents__title">
+                    {'external' in item ? <a href={item.to}>{item.title}</a> : <Link to={item.to}>{item.title}</Link>}
+                    <span className="contents__leader" aria-hidden="true" />
+                    <span className="contents__meta">{item.meta}</span>
+                  </h3>
+                  <p>{item.text}</p>
+                </div>
               </li>
             ))}
-          </ul>
-        </div>
-      </section>
-      <section className="section section--soft">
-        <div className="container split">
-          <div>
-            <h2 className="section__title">Справочник грамматики</h2>
-            <p>Понятные объяснения тем с примерами и мини-тренажёром: времена, артикли, условные предложения и другое.</p>
-          </div>
-          <a className="btn btn--ghost" href="/grammar/">
-            Открыть справочник →
-          </a>
+          </ol>
         </div>
       </section>
     </>

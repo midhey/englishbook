@@ -6,6 +6,7 @@ import { canShowOffer, dismissOffer, hideOffer, leadMessage, markOfferShown, sig
 import { getState, setState } from '../lib/store';
 import { track } from '../lib/track';
 import { SKILL_LABELS } from '../lib/labels';
+import { Icon } from './Icon';
 
 interface Props {
   kind: OfferKind;
@@ -46,7 +47,9 @@ export function TutorOffer({ kind, title, text, context, dismissible = false, li
   return (
     <aside className={`offer offer--${variant}`} aria-label="Занятия с преподавателем">
       <p className="offer__eyebrow">
-        <span className="hand">Hi, I&apos;m Lera ♡</span>
+        <span className="hand">
+          Hi, I&apos;m Lera <Icon name="heart" className="icon--heart" />
+        </span>
       </p>
       <h2 className="offer__title">{title}</h2>
       <p className="offer__text">{text}</p>

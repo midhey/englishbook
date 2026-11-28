@@ -8,6 +8,7 @@ import '@fontsource/playfair-display/500.css';
 import '@fontsource/caveat/500.css';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/workbook.css';
 import { App } from './App';
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

@@ -6,6 +6,8 @@ import { ListenButton } from './ListenButton';
 export function DialogueView({ dialogue }: { dialogue: Dialogue }) {
   const [showRu, setShowRu] = useState(false);
   const whole = dialogue.lines.map(l => l.text).join(' ');
+  // Реплики — речевыми пузырями: первый говорящий слева, остальные справа
+  const firstSpeaker = dialogue.lines.find(l => l.speaker)?.speaker;
   return (
     <section className="card dialogue" aria-labelledby="dialogue-title">
       <h2 id="dialogue-title" className="card__title" lang="en">
@@ -20,7 +22,7 @@ export function DialogueView({ dialogue }: { dialogue: Dialogue }) {
       </div>
       <ol className="dialogue__lines">
         {dialogue.lines.map((line, i) => (
-          <li key={i} className="dialogue__line">
+          <li key={i} className={`dialogue__line${line.speaker ? ' dialogue__line--speech' : ''}${line.speaker && line.speaker !== firstSpeaker ? ' is-reply' : ''}`}>
             <ListenButton text={line.text} compact slow={false} />
             <span>
               {line.speaker && <b className="dialogue__speaker">{line.speaker}: </b>}

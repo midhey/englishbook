@@ -9,6 +9,8 @@ import { TutorOffer } from '../components/TutorOffer';
 import { loadUnit } from '../../content';
 import type { Lesson } from '../../content/schema';
 import { DialogueView } from '../components/DialogueView';
+import { Icon } from '../components/Icon';
+import { Stamp } from '../components/Stamp';
 import { completeLesson, findLesson, registerAttempt, resetTopic, type LessonCompletion, type LessonRef } from '../lib/course';
 import { dayKey } from '../lib/dates';
 import { fillTemplate } from '../lib/offers';
@@ -70,7 +72,7 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
   const [checked, setChecked] = useState(false);
   const [lastCorrect, setLastCorrect] = useState(false);
   const [struggleTopic, setStruggleTopic] = useState<string | null>(null);
-  const results = useRef<boolean[]>([]);
+  const [results, setResults] = useState<boolean[]>([]);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const total = lesson.exercises.length;
 
@@ -81,7 +83,12 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
   const onChecked = (correct: boolean) => {
       if (step.name !== 'exercise') return;
       const exercise = lesson.exercises[step.index]!;
-      results.current[step.index] = correct;
+      const index = step.index;
+      setResults(r => {
+        const next = [...r];
+        next[index] = correct;
+        return next;
+      });
       setChecked(true);
       setLastCorrect(correct);
       const topic = exercise.topic ?? lesson.topic;
@@ -102,7 +109,7 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
       setStep({ name: 'exercise', index: step.index + 1 });
       return;
     }
-    const correct = results.current.filter(Boolean).length;
+    const correct = results.filter(Boolean).length;
     const completion = completeLesson(getState(), lesson, correct, total, dayKey());
     setState(() => completion.state);
     track({ name: 'lesson_done', lesson: lesson.id });
@@ -181,13 +188,22 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
     return (
       <div className="container page page--narrow">
         {crumbs}
-        <div className="test-progress" aria-hidden="true">
-          <div className="test-progress__bar" style={{ width: `${(step.index / total) * 100}%` }} />
-        </div>
+        <ol className="cells" aria-hidden="true">
+          {lesson.exercises.map((ex, i) => {
+            const r = results[i];
+            const state = r === true ? ' is-ok' : r === false ? ' is-miss' : i === step.index ? ' is-current' : '';
+            return (
+              <li key={ex.id} className={`cells__cell${state}`}>
+                {r === true && <Icon name="check" />}
+                {r === false && <Icon name="close" />}
+              </li>
+            );
+          })}
+        </ol>
         <p className="muted small">
           Упражнение {step.index + 1} из {total}
         </p>
-        <section className="card stack exercise" aria-labelledby="ex-title">
+        <section className="card sheet stack exercise" aria-labelledby="ex-title">
           <h1 id="ex-title" className="question__title focus-heading" tabIndex={-1} ref={headingRef}>
             {EXERCISE_TITLES[exercise.type]}
           </h1>
@@ -232,26 +248,32 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
   return (
     <div className="container page page--narrow">
       {crumbs}
-      <p className="hand">{percent === 100 ? 'Perfect!' : percent >= 70 ? 'Well done!' : 'Good effort!'}</p>
-      <h1 tabIndex={-1} ref={headingRef} className="focus-heading">
-        Урок пройден: {percent}%
-      </h1>
+      <div className="summary-head">
+        <div>
+          <p className="hand">{percent === 100 ? 'No mistakes' : percent >= 70 ? 'Well done' : 'One more time?'}</p>
+          <h1 tabIndex={-1} ref={headingRef} className="focus-heading">
+            Урок пройден: {percent}%
+          </h1>
+        </div>
+        <Stamp text={`${percent}%`} tone={percent >= 60 ? 'score' : 'miss'} />
+      </div>
       <ul className="stats-row">
         <li>
-          <strong>+{completion.xp}</strong> XP
+          <Icon name="spark" /> <strong>+{completion.xp}</strong> XP
         </li>
         <li>
+          <Icon name="check" />{' '}
           <strong>
             {correct}/{total}
           </strong>{' '}
           верно
         </li>
         <li>
-          <strong>+{completion.newWords}</strong> слов в словарь
+          <Icon name="cards" /> <strong>+{completion.newWords}</strong> слов в словарь
         </li>
       </ul>
       {percent < 60 && (
-        <p className="muted">Урок засчитывается в прогресс уровня от 60%. Перечитай объяснение и попробуй ещё раз — второй заход всегда легче.</p>
+        <p className="muted">Урок засчитывается в прогресс уровня от 60%. Перечитай объяснение и пройди упражнения ещё раз.</p>
       )}
       <section className="card">
         <h2 className="card__title">Что запомнить</h2>
@@ -263,7 +285,13 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
       </section>
       {completion.unlocked.length > 0 && (
         <p className="achievement-toast" role="status">
-          Новое достижение: {completion.unlocked.map(a => `${a.icon} ${a.title}`).join(', ')}
+          Новое достижение:{' '}
+          {completion.unlocked.map((a, i) => (
+            <span key={a.id} className="achievement-toast__item">
+              {i > 0 && ', '}
+              <Icon name={a.icon} /> {a.title}
+            </span>
+          ))}
         </p>
       )}
       {levelDone && (
@@ -276,7 +304,7 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
           />
           <p>
             <Link className="btn btn--ghost" to={`/certificate/${levelDone.toLowerCase()}`}>
-              🏅 Получить сертификат {levelDone}
+              <Icon name="medal" /> Получить сертификат {levelDone}
             </Link>
           </p>
         </>
@@ -298,7 +326,7 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
           type="button"
           className="btn btn--link"
           onClick={() => {
-            results.current = [];
+            setResults([]);
             setStep({ name: 'theory' });
           }}
         >

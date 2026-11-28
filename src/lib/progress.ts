@@ -1,6 +1,7 @@
 /** Опыт, стрик, дневная цель, достижения. Чистые функции над AppState. */
 import { courses } from '../../content';
 import { daysBetween } from './dates';
+import type { IconName } from './iconPaths';
 import { LEVELS, type AppState, type Level } from './store';
 
 export const XP = {
@@ -64,20 +65,20 @@ export interface Achievement {
   id: string;
   title: string;
   description: string;
-  icon: string;
+  icon: IconName;
   test: (s: AppState) => boolean;
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: 'placement', title: 'Точка отсчёта', description: 'Пройти тест уровня', icon: '🎯', test: s => s.placement !== null },
-  { id: 'first-lesson', title: 'Первый шаг', description: 'Пройти первый урок', icon: '👣', test: s => Object.keys(s.lessons).length >= 1 },
-  { id: 'ten-lessons', title: 'Десятка', description: 'Пройти 10 уроков', icon: '📚', test: s => Object.keys(s.lessons).length >= 10 },
-  { id: 'perfect', title: 'Без ошибок', description: 'Пройти урок на 100%', icon: '💯', test: s => Object.values(s.lessons).some(l => l.score >= 1) },
-  { id: 'streak-3', title: 'Три дня подряд', description: 'Заниматься 3 дня подряд', icon: '🔥', test: s => s.streak.best >= 3 },
-  { id: 'streak-7', title: 'Неделя', description: 'Заниматься 7 дней подряд', icon: '🗓️', test: s => s.streak.best >= 7 },
-  { id: 'words-50', title: 'Полсотни слов', description: '50 слов в словаре', icon: '🧠', test: s => Object.keys(s.vocab).length >= 50 },
-  { id: 'reviews', title: 'Повторение — мать учения', description: '20 слов дошли до интервала неделя+', icon: '🔁', test: s => Object.values(s.vocab).filter(c => c.interval >= 7).length >= 20 },
-  { id: 'level', title: 'Уровень взят', description: 'Пройти все уроки уровня', icon: '🏅', test: s => Object.keys(s.levelsDone).length >= 1 },
+  { id: 'placement', title: 'Точка отсчёта', description: 'Пройти тест уровня', icon: 'target', test: s => s.placement !== null },
+  { id: 'first-lesson', title: 'Первый шаг', description: 'Пройти первый урок', icon: 'steps', test: s => Object.keys(s.lessons).length >= 1 },
+  { id: 'ten-lessons', title: 'Десятка', description: 'Пройти 10 уроков', icon: 'books', test: s => Object.keys(s.lessons).length >= 10 },
+  { id: 'perfect', title: 'Без ошибок', description: 'Пройти урок на 100%', icon: 'seal', test: s => Object.values(s.lessons).some(l => l.score >= 1) },
+  { id: 'streak-3', title: 'Три дня подряд', description: 'Заниматься 3 дня подряд', icon: 'flame', test: s => s.streak.best >= 3 },
+  { id: 'streak-7', title: 'Неделя', description: 'Заниматься 7 дней подряд', icon: 'calendar', test: s => s.streak.best >= 7 },
+  { id: 'words-50', title: 'Полсотни слов', description: '50 слов в словаре', icon: 'cards', test: s => Object.keys(s.vocab).length >= 50 },
+  { id: 'reviews', title: 'Повторение — мать учения', description: '20 слов дошли до интервала неделя+', icon: 'repeat', test: s => Object.values(s.vocab).filter(c => c.interval >= 7).length >= 20 },
+  { id: 'level', title: 'Уровень взят', description: 'Пройти все уроки уровня', icon: 'medal', test: s => Object.keys(s.levelsDone).length >= 1 },
 ];
 
 export function unlockAchievements(state: AppState, today: string): { state: AppState; unlocked: Achievement[] } {
