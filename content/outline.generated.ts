@@ -1316,6 +1316,78 @@ const outline: LevelOutline[] = [
       "words": 13
      }
     ]
+   },
+   {
+    "id": "b1-u13",
+    "title": "Кино. Английский по фильмам",
+    "description": "Восемь любимых комедий и приключенческих фильмов: учим живую разговорную лексику и повторяем грамматику B1 на знакомых сюжетах.",
+    "file": "b1/b1-u13",
+    "lessons": [
+     {
+      "id": "b1-u13-l1",
+      "title": "Back to the Future (1985)",
+      "topic": "Film vocabulary: time travel and inventions",
+      "grammarRef": "conditionals",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u13-l2",
+      "title": "Groundhog Day (1993)",
+      "topic": "Film vocabulary: routine, weather and repetition",
+      "grammarRef": "present-perfect",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u13-l3",
+      "title": "Jurassic Park (1993)",
+      "topic": "Film vocabulary: science, danger and safety",
+      "grammarRef": "passive-voice",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "b1-u13-l4",
+      "title": "Forrest Gump (1994)",
+      "topic": "Film vocabulary: a life story",
+      "grammarRef": "past-continuous",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u13-l5",
+      "title": "Harry Potter and the Philosopher's Stone (2001)",
+      "topic": "Film vocabulary: magic, school and rules",
+      "grammarRef": "modal-verbs",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "b1-u13-l6",
+      "title": "The Terminal (2004)",
+      "topic": "Film vocabulary: airports and documents",
+      "grammarRef": "modals-of-deduction",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u13-l7",
+      "title": "The Devil Wears Prada (2006)",
+      "topic": "Film vocabulary: office, fashion and a difficult boss",
+      "grammarRef": "phrasal-verbs",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "b1-u13-l8",
+      "title": "The Pursuit of Happyness (2006)",
+      "topic": "Film vocabulary: work, money and never giving up",
+      "grammarRef": "future-time-clauses",
+      "exercises": 13,
+      "words": 13
+     }
+    ]
    }
   ]
  },
@@ -1705,6 +1777,78 @@ const outline: LevelOutline[] = [
       "grammarRef": "word-formation",
       "exercises": 14,
       "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b2-u13",
+    "title": "Кино. Английский по фильмам",
+    "description": "Восемь известных драм и комедий 1989–2015 годов: учим лексику из сюжетов, повторяем грамматику B2 и пересказываем завязку своими словами.",
+    "file": "b2/b2-u13",
+    "lessons": [
+     {
+      "id": "b2-u13-l1",
+      "title": "Dead Poets Society (1989)",
+      "topic": "Film vocabulary: school, poetry and freedom",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "b2-u13-l2",
+      "title": "The Shawshank Redemption (1994)",
+      "topic": "Film vocabulary: prison, hope and friendship",
+      "grammarRef": "past-perfect",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "b2-u13-l3",
+      "title": "Titanic (1997)",
+      "topic": "Film vocabulary: the ship, social class and disaster",
+      "grammarRef": "conditionals",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "b2-u13-l4",
+      "title": "Good Will Hunting (1997)",
+      "topic": "Film vocabulary: talent, therapy and choices",
+      "grammarRef": "reported-speech",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "b2-u13-l5",
+      "title": "The Truman Show (1998)",
+      "topic": "Film vocabulary: television, reality and freedom",
+      "grammarRef": "wishes",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "b2-u13-l6",
+      "title": "Notting Hill (1999)",
+      "topic": "Film vocabulary: fame, the press and everyday London",
+      "grammarRef": "relative-clauses",
+      "exercises": 12,
+      "words": 13
+     },
+     {
+      "id": "b2-u13-l7",
+      "title": "Catch Me If You Can (2002)",
+      "topic": "Film vocabulary: con artists, jobs and the chase",
+      "grammarRef": "passive-voice",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "b2-u13-l8",
+      "title": "The Martian (2015)",
+      "topic": "Film vocabulary: space, survival and problem-solving",
+      "grammarRef": "modal-perfects",
+      "exercises": 12,
+      "words": 13
      }
     ]
    }
