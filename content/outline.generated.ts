@@ -390,6 +390,78 @@ const outline: LevelOutline[] = [
       "words": 12
      }
     ]
+   },
+   {
+    "id": "a1-u13",
+    "title": "Кино. Английский по фильмам",
+    "description": "Восемь любимых мультфильмов: простые слова, короткие фразы и сцены в духе сюжета для первых шагов в английском.",
+    "file": "a1/a1-u13",
+    "lessons": [
+     {
+      "id": "a1-u13-l1",
+      "title": "Toy Story (1995)",
+      "topic": "Film vocabulary: toys and friends",
+      "grammarRef": "to-be",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u13-l2",
+      "title": "The Lion King (1994)",
+      "topic": "Film vocabulary: family and animals",
+      "grammarRef": "possessives",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u13-l3",
+      "title": "Shrek (2001)",
+      "topic": "Film vocabulary: fairy tales and appearance",
+      "grammarRef": "there-is-there-are",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u13-l4",
+      "title": "Finding Nemo (2003)",
+      "topic": "Film vocabulary: the sea and places",
+      "grammarRef": "prepositions-of-place",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u13-l5",
+      "title": "Cars (2006)",
+      "topic": "Film vocabulary: cars and adjectives",
+      "grammarRef": "adjectives",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u13-l6",
+      "title": "Kung Fu Panda (2008)",
+      "topic": "Film vocabulary: food and training",
+      "grammarRef": "can-could",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u13-l7",
+      "title": "Up (2009)",
+      "topic": "Film vocabulary: home and travel",
+      "grammarRef": "was-were",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u13-l8",
+      "title": "Frozen (2013)",
+      "topic": "Film vocabulary: winter, weather and feelings",
+      "grammarRef": "present-simple",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
    }
   ]
  },
@@ -777,6 +849,78 @@ const outline: LevelOutline[] = [
       "title": "Animals, nature and weather",
       "topic": "Nature and weather",
       "grammarRef": "relative-clauses",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a2-u13",
+    "title": "Кино. Английский по фильмам",
+    "description": "Восемь любимых семейных фильмов и мультфильмов: учим слова из сюжета, разбираем сцены и рассказываем о героях на английском уровня A2.",
+    "file": "a2/a2-u13",
+    "lessons": [
+     {
+      "id": "a2-u13-l1",
+      "title": "Home Alone (1990)",
+      "topic": "Film vocabulary: home, family and holidays",
+      "grammarRef": "past-simple",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a2-u13-l2",
+      "title": "Ratatouille (2007)",
+      "topic": "Film vocabulary: kitchen and restaurant",
+      "grammarRef": "countable-uncountable",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u13-l3",
+      "title": "How to Train Your Dragon (2010)",
+      "topic": "Film vocabulary: Vikings, dragons and friendship",
+      "grammarRef": "comparatives",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u13-l4",
+      "title": "Paddington (2014)",
+      "topic": "Film vocabulary: moving to a new city and polite requests",
+      "grammarRef": "can-could",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a2-u13-l5",
+      "title": "Inside Out (2015)",
+      "topic": "Film vocabulary: emotions and moving house",
+      "grammarRef": "ed-ing-adjectives",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u13-l6",
+      "title": "Zootopia (2016)",
+      "topic": "Film vocabulary: jobs, the city and rules",
+      "grammarRef": "have-to",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u13-l7",
+      "title": "Moana (2016)",
+      "topic": "Film vocabulary: the island, the ocean and a journey",
+      "grammarRef": "future-forms",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a2-u13-l8",
+      "title": "Coco (2017)",
+      "topic": "Film vocabulary: family, music and traditions",
+      "grammarRef": "possessives",
       "exercises": 14,
       "words": 13
      }
