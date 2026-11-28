@@ -76,7 +76,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <a class="skip-link" href="#main">К содержимому</a>
 <header class="site-header">
   <div class="container site-header__row">
-    <a href="/" class="logo" aria-label="EnglishBook — на главную"><span class="logo__mark" aria-hidden="true">V</span><span class="logo__text">EnglishBook</span></a>
+    <a href="/" class="logo"><span class="logo__mark" aria-hidden="true">V</span><span class="logo__text">EnglishBook</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Основное меню">
       <a class="site-nav__link" href="/test">Тест уровня</a>
       <a class="site-nav__link" href="/course">Курс</a>

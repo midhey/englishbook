@@ -30,7 +30,7 @@ export function Layout() {
       </a>
       <header className="site-header">
         <div className="container site-header__row">
-          <Link to="/" className="logo" aria-label="EnglishBook — на главную">
+          <Link to="/" className="logo">
             <span className="logo__mark" aria-hidden="true">
               V
             </span>

@@ -138,6 +138,8 @@ img {
 .main {
   flex: 1;
   outline: none;
+  /* футер не прыгает, пока грузится раздел */
+  min-height: 85vh;
 }
 
 .site-header {
@@ -153,7 +155,7 @@ img {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 3.75rem;
+  height: 3.75rem;
 }
 
 .logo {
