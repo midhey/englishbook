@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EnglishBook — бесплатный тренажёр английского</title>
+    <meta
+      name="description"
+      content="Бесплатный тренажёр английского A1–C2: адаптивный тест уровня, короткие уроки, словарь с интервальными повторениями. Без регистрации."
+    />
+    <meta name="theme-color" content="#213d32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EnglishBook" />
+    <meta property="og:title" content="EnglishBook — бесплатный тренажёр английского" />
+    <meta property="og:description" content="Тест уровня, уроки A1–C2 и словарь с повторениями. Бесплатно и без регистрации." />
+    <meta property="og:url" content="https://english.midhey.ru/" />
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('englishbook:v1') || '{}');
+          var t = s.theme || 'system';
+          var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Для работы тренажёра нужен JavaScript. Справочник грамматики доступен без него: <a href="/grammar/">/grammar/</a>.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

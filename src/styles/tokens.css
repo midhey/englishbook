@@ -1,0 +1,61 @@
+/* Токены сняты с лендинга vallexeng.ru (см. DECISIONS.md). Тёмная тема — те же тона, инвертированные. */
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --container: 72rem;
+  --radius: 8px;
+  --font-heading: 'Playfair Display', Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-accent: 'Caveat', cursive;
+  --font-heading-weight: 500;
+
+  --color-background: #f3ece0;
+  --color-surface: #fbf7f0;
+  --color-text: #1e2b25;
+  --color-muted: #5b645e;
+  --color-accent: #213d32;
+  --color-on-accent: #fbf7f0;
+  --color-accent-hover: #3b5349;
+  --color-border: #d6cdbb;
+  --color-background-hover: #d9d5ca;
+  --color-focus: #b85418;
+  --color-backdrop: #1e2b2599;
+  --color-success: #2f6b3f;
+  --color-success-bg: #e3efe2;
+  --color-error: #9c3418;
+  --color-error-bg: #f6e2d9;
+  --shadow: 0 1px 2px #1e2b2514, 0 4px 16px #1e2b2510;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-background: #18211d;
+  --color-surface: #212c27;
+  --color-text: #ece5d8;
+  --color-muted: #a9b0a8;
+  --color-accent: #c9dccf;
+  --color-on-accent: #18211d;
+  --color-accent-hover: #e1ebe3;
+  --color-border: #3a4740;
+  --color-background-hover: #2b3832;
+  --color-focus: #f0a066;
+  --color-backdrop: #000000aa;
+  --color-success: #9fd3a9;
+  --color-success-bg: #24392b;
+  --color-error: #f2a587;
+  --color-error-bg: #3e2620;
+  --shadow: 0 1px 2px #0005, 0 4px 16px #0004;
+  color-scheme: dark;
+}
