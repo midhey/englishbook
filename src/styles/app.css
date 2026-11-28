@@ -183,6 +183,21 @@ img {
   display: none;
 }
 
+/* узкие телефоны: в шапке только знак логотипа, чтобы влезли тема, CTA и меню */
+@media (max-width: 479px) {
+  .logo__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .site-header__cta {
+    padding: var(--space-1) var(--space-3);
+  }
+}
+
 .site-nav.is-open {
   display: flex;
   flex-direction: column;
