@@ -181,6 +181,12 @@ export const lessonSchema = z.object({
   summary: z.array(z.string()).min(2).max(5),
   /** Слаг статьи справочника грамматики, если есть */
   grammarRef: z.string().optional(),
+  /** Фразы-клише в духе материала (уроки «Кино»): [английский, русский], свои формулировки, не цитаты */
+  phrases: z.array(z.tuple([z.string(), z.string()])).optional(),
+  /** Источники фактов урока (уроки «Кино»: статья Википедии, CC BY-SA) — показываются в уроке */
+  sources: z
+    .array(z.object({ title: z.string(), url: z.string().regex(/^https:\/\/\S+$/), license: z.string().optional() }))
+    .optional(),
 });
 export type Lesson = z.infer<typeof lessonSchema>;
 
@@ -188,6 +194,8 @@ export const unitSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
   description: z.string(),
+  /** Особый юнит: 'film' — «Кино», уроки по фильмам (последний юнит уровня) */
+  kind: z.literal('film').optional(),
   lessons: z.array(lessonSchema).min(1),
 });
 export type Unit = z.infer<typeof unitSchema>;

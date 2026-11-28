@@ -147,6 +147,24 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
             </li>
           ))}
         </ul>
+        {lesson.phrases && lesson.phrases.length > 0 && (
+          <>
+            <h2>Фразы в духе фильма</h2>
+            <ul className="examples">
+              {lesson.phrases.map(([en, ru]) => (
+                <li key={en}>
+                  <ListenButton text={en} compact slow={false} />
+                  <span>
+                    <span lang="en" className="examples__en">
+                      {en}
+                    </span>
+                    <span className="muted small examples__ru">{ru}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         {lesson.dialogue && <DialogueView dialogue={lesson.dialogue} />}
         {lesson.vocab.length > 0 && (
           <details className="card vocab-preview" open>
@@ -172,6 +190,21 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
         {lesson.grammarRef && (
           <p className="small">
             Подробнее о теме — в справочнике: <a href={`/grammar/${lesson.grammarRef}/`}>статья с примерами и тренажёром</a>.
+          </p>
+        )}
+        {lesson.sources && lesson.sources.length > 0 && (
+          <p className="small muted">
+            Источник фактов о фильме:{' '}
+            {lesson.sources.map((s, i) => (
+              <span key={s.url}>
+                {i > 0 && '; '}
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.title}
+                </a>
+                {s.license && ` (${s.license})`}
+              </span>
+            ))}
+            . Диалоги, тексты и фразы урока написаны для курса, это не цитаты из фильма.
           </p>
         )}
         <p className="row">

@@ -64,7 +64,29 @@ export function unitStructureProblems(unit: Unit, level: Level, position: number
     if (!lesson.dialogue) out.push(`${lesson.id}: no dialogue/text`);
     if (lesson.vocab.length < MIN_VOCAB) out.push(`${lesson.id}: ${lesson.vocab.length} vocab items, need ≥ ${MIN_VOCAB}`);
     for (const v of lesson.vocab) if (!v.ipa) out.push(`${lesson.id}: "${v.word}" has no ipa`);
+    if (unit.kind === 'film') out.push(...filmLessonProblems(lesson));
   });
+  return out;
+}
+
+/** Уроки «Кино»: 8–14 слов, 3–5 фраз в духе фильма, источник фактов (Википедия) */
+export const FILM_LESSONS_PER_UNIT = 8;
+function filmLessonProblems(lesson: Unit['lessons'][number]): string[] {
+  const out: string[] = [];
+  if (lesson.vocab.length > 14) out.push(`${lesson.id}: ${lesson.vocab.length} vocab items, film lesson needs 8–14`);
+  const phrases = lesson.phrases?.length ?? 0;
+  if (phrases < 3 || phrases > 5) out.push(`${lesson.id}: ${phrases} film phrases, need 3–5`);
+  if (!lesson.sources?.some(s => /wikipedia\.org\//.test(s.url))) out.push(`${lesson.id}: film lesson needs a Wikipedia source`);
+  return out;
+}
+
+/** Юнит «Кино» уровня: ровно один, последний, 8 уроков */
+export function filmUnitProblems(course: LevelCourse): string[] {
+  const films = course.units.filter(u => u.kind === 'film');
+  if (films.length !== 1) return [`${course.level}: ${films.length} film units, need 1`];
+  const out: string[] = [];
+  if (course.units.at(-1) !== films[0]) out.push(`${course.level}: film unit must be the last one`);
+  if (films[0]!.lessons.length !== FILM_LESSONS_PER_UNIT) out.push(`${films[0]!.id}: ${films[0]!.lessons.length} film lessons, need ${FILM_LESSONS_PER_UNIT}`);
   return out;
 }
 
