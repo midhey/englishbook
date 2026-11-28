@@ -5,77 +5,389 @@ const outline: LevelOutline[] = [
  {
   "level": "A1",
   "title": "A1 — Начальный уровень",
-  "description": "Первые шаги в английском: знакомство, рассказ о своём дне и описание места, где ты живёшь. Маленькие уроки, простые тексты, много практики.",
+  "description": "12 юнитов с нуля: знакомство, семья, мой день, дом, город, еда, покупки, люди, вчерашний день и планы. Глагол to be, Present Simple и Continuous, первые шаги в Past Simple — короткими уроками с диалогами и озвучкой.",
   "units": [
    {
     "id": "a1-u1",
-    "title": "Hello! Я и ты",
-    "description": "Знакомимся: глагол to be, местоимения, приветствия и числа до двадцати.",
+    "title": "Hello! Привет!",
+    "description": "Знакомимся по-английски: глагол to be, вопросы и отрицания, алфавит, числа до ста и как продиктовать имя.",
     "file": "a1/a1-u01",
     "lessons": [
      {
       "id": "a1-u1-l1",
-      "title": "Я, ты, он: глагол to be",
+      "title": "Я и ты: глагол to be",
       "topic": "Глагол to be",
       "grammarRef": "to-be",
-      "exercises": 10,
-      "words": 10
+      "exercises": 12,
+      "words": 12
      },
      {
       "id": "a1-u1-l2",
-      "title": "Привет! Приветствия и числа",
-      "topic": "Приветствия и числа",
+      "title": "Вопросы и отрицания с to be",
+      "topic": "To be: вопросы и отрицания",
       "grammarRef": "to-be",
-      "exercises": 10,
-      "words": 10
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "a1-u1-l3",
+      "title": "Алфавит, числа и как пишется имя",
+      "topic": "Алфавит и числа",
+      "grammarRef": "to-be",
+      "exercises": 12,
+      "words": 13
      }
     ]
    },
    {
     "id": "a1-u2",
-    "title": "My day. Мой день",
-    "description": "Рассказываем о привычках: Present Simple, время и артикли a / an / the.",
+    "title": "Things around me. Вещи вокруг",
+    "description": "Называем вещи вокруг себя: a и an, множественное число, this и that, цвета и что лежит в сумке.",
     "file": "a1/a1-u02",
     "lessons": [
      {
       "id": "a1-u2-l1",
-      "title": "Что я делаю каждый день",
-      "topic": "Present Simple",
-      "grammarRef": "present-simple",
-      "exercises": 10,
-      "words": 10
+      "title": "a / an и множественное число",
+      "topic": "a / an, множественное число",
+      "grammarRef": "plural-nouns",
+      "exercises": 12,
+      "words": 12
      },
      {
       "id": "a1-u2-l2",
-      "title": "Который час? Артикли a, an, the",
-      "topic": "Время и артикли",
+      "title": "this, that, these, those",
+      "topic": "this / that / these / those",
+      "grammarRef": "demonstratives",
+      "exercises": 13,
+      "words": 14
+     },
+     {
+      "id": "a1-u2-l3",
+      "title": "Цвета и вещи в сумке",
+      "topic": "Цвета; a / an / the",
       "grammarRef": "articles",
-      "exercises": 10,
-      "words": 10
+      "exercises": 12,
+      "words": 14
      }
     ]
    },
    {
     "id": "a1-u3",
-    "title": "Around me. Вокруг меня",
-    "description": "Описываем дом и город: there is / there are, множественное число и предлоги места.",
+    "title": "My family. Моя семья",
+    "description": "Рассказываем о семье и родственниках: my, your, his, her, притяжательный 's и have got.",
     "file": "a1/a1-u03",
     "lessons": [
      {
       "id": "a1-u3-l1",
-      "title": "Мой дом: there is / there are",
-      "topic": "There is / there are",
-      "grammarRef": "there-is-there-are",
-      "exercises": 10,
-      "words": 10
+      "title": "my, your, his, her",
+      "topic": "Притяжательные местоимения",
+      "grammarRef": "possessives",
+      "exercises": 13,
+      "words": 13
      },
      {
       "id": "a1-u3-l2",
-      "title": "Город: много и где?",
-      "topic": "Множественное число и предлоги места",
-      "grammarRef": "plural-nouns",
-      "exercises": 10,
-      "words": 10
+      "title": "Притяжательный 's",
+      "topic": "Притяжательный 's",
+      "grammarRef": "possessives",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u3-l3",
+      "title": "Моя семья: have got",
+      "topic": "Have got",
+      "grammarRef": "have-got",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "a1-u4",
+    "title": "My day. Мой день",
+    "description": "Рассказываем о своём распорядке: Present Simple, вопросы и отрицания с do / does, время и дни недели.",
+    "file": "a1/a1-u04",
+    "lessons": [
+     {
+      "id": "a1-u4-l1",
+      "title": "Present Simple: I work, she works",
+      "topic": "Present Simple",
+      "grammarRef": "present-simple",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "a1-u4-l2",
+      "title": "do / does: вопросы и отрицания",
+      "topic": "Present Simple: вопросы и отрицания",
+      "grammarRef": "present-simple",
+      "exercises": 15,
+      "words": 13
+     },
+     {
+      "id": "a1-u4-l3",
+      "title": "Время и дни недели: at, on, in",
+      "topic": "Предлоги времени at, on, in",
+      "grammarRef": "prepositions-of-time",
+      "exercises": 14,
+      "words": 14
+     }
+    ]
+   },
+   {
+    "id": "a1-u5",
+    "title": "Free time. Свободное время",
+    "description": "Говорим о свободном времени: как часто мы что-то делаем, что любим и не любим и каким спортом занимаемся.",
+    "file": "a1/a1-u05",
+    "lessons": [
+     {
+      "id": "a1-u5-l1",
+      "title": "Как часто? always, usually, never",
+      "topic": "Наречия частоты",
+      "grammarRef": "adverbs-of-frequency",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a1-u5-l2",
+      "title": "Что ты любишь делать? like, love, hate + -ing",
+      "topic": "like / love / hate + -ing",
+      "grammarRef": "like-love-hate",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a1-u5-l3",
+      "title": "Хобби и спорт: play, go, do",
+      "topic": "play / go / do со спортом",
+      "grammarRef": "present-simple",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "a1-u6",
+    "title": "Home. Дом",
+    "description": "Описываем дом и квартиру: there is / there are, предлоги места, комнаты и мебель.",
+    "file": "a1/a1-u06",
+    "lessons": [
+     {
+      "id": "a1-u6-l1",
+      "title": "Что есть в доме: there is / there are",
+      "topic": "There is / there are",
+      "grammarRef": "there-is-there-are",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a1-u6-l2",
+      "title": "Где это? Предлоги места",
+      "topic": "Предлоги места",
+      "grammarRef": "prepositions-of-place",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a1-u6-l3",
+      "title": "Комнаты и мебель",
+      "topic": "Комнаты и мебель",
+      "grammarRef": "there-is-there-are",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a1-u7",
+    "title": "In town. В городе",
+    "description": "Учимся спрашивать и объяснять дорогу, говорить, что можно и что мы умеем, и выбирать транспорт.",
+    "file": "a1/a1-u07",
+    "lessons": [
+     {
+      "id": "a1-u7-l1",
+      "title": "Как пройти? Повелительное наклонение",
+      "topic": "Повелительное наклонение",
+      "grammarRef": "imperatives",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a1-u7-l2",
+      "title": "Что можно и что я умею: can / can't",
+      "topic": "can / can't",
+      "grammarRef": "can-could",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a1-u7-l3",
+      "title": "Транспорт: by bus, on foot",
+      "topic": "Транспорт: by bus, on foot",
+      "grammarRef": "can-could",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a1-u8",
+    "title": "Food and drink. Еда и напитки",
+    "description": "Говорим о продуктах с a, some и any, вежливо просим с I'd like и заказываем еду в кафе.",
+    "file": "a1/a1-u08",
+    "lessons": [
+     {
+      "id": "a1-u8-l1",
+      "title": "Продукты: a, some, any",
+      "topic": "Исчисляемые и неисчисляемые: a, some, any",
+      "grammarRef": "countable-uncountable",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a1-u8-l2",
+      "title": "Вежливая просьба: I'd like…",
+      "topic": "I'd like / Would you like…?",
+      "grammarRef": "would-like",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "a1-u8-l3",
+      "title": "В кафе: меню и заказ",
+      "topic": "В кафе: заказ еды",
+      "grammarRef": "would-like",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "a1-u9",
+    "title": "Clothes and shopping. Одежда и покупки",
+    "description": "Говорим о том, что происходит прямо сейчас, спрашиваем цену и покупаем одежду в магазине.",
+    "file": "a1/a1-u09",
+    "lessons": [
+     {
+      "id": "a1-u9-l1",
+      "title": "Что на мне сейчас: Present Continuous",
+      "topic": "Present Continuous",
+      "grammarRef": "present-continuous",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "a1-u9-l2",
+      "title": "Сколько стоит? me, him, it, them",
+      "topic": "Object pronouns, How much",
+      "grammarRef": "object-pronouns",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "a1-u9-l3",
+      "title": "В магазине одежды",
+      "topic": "Shopping for clothes",
+      "grammarRef": "present-continuous",
+      "exercises": 13,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "a1-u10",
+    "title": "People. Люди",
+    "description": "Описываем внешность и характер людей и учимся задавать вопросы who, what, where, when, why и how.",
+    "file": "a1/a1-u10",
+    "lessons": [
+     {
+      "id": "a1-u10-l1",
+      "title": "Внешность и характер: прилагательные",
+      "topic": "Adjectives",
+      "grammarRef": "adjectives",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "a1-u10-l2",
+      "title": "Вопросы: who, what, where, why",
+      "topic": "Question words",
+      "grammarRef": "question-words",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u10-l3",
+      "title": "Описываем человека",
+      "topic": "Describing people",
+      "grammarRef": "adjectives",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "a1-u11",
+    "title": "Yesterday. Вчера",
+    "description": "Рассказываем о прошлом: was и were, правильные глаголы на -ed и первые неправильные глаголы.",
+    "file": "a1/a1-u11",
+    "lessons": [
+     {
+      "id": "a1-u11-l1",
+      "title": "Где ты был? was / were",
+      "topic": "Was / were",
+      "grammarRef": "was-were",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u11-l2",
+      "title": "Past Simple: правильные глаголы",
+      "topic": "Past Simple: regular verbs",
+      "grammarRef": "past-simple",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "a1-u11-l3",
+      "title": "Неправильные глаголы: went, saw, had",
+      "topic": "Past Simple: irregular verbs",
+      "grammarRef": "past-simple",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "a1-u12",
+    "title": "Seasons and plans. Времена года и планы",
+    "description": "Говорим о погоде и временах года, называем даты и рассказываем о планах с want to и be going to.",
+    "file": "a1/a1-u12",
+    "lessons": [
+     {
+      "id": "a1-u12-l1",
+      "title": "Погода и времена года",
+      "topic": "Weather and seasons",
+      "grammarRef": "prepositions-of-time",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "a1-u12-l2",
+      "title": "Месяцы, даты и порядковые числительные",
+      "topic": "Dates and ordinal numbers",
+      "grammarRef": "prepositions-of-time",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "a1-u12-l3",
+      "title": "Планы: want to и be going to",
+      "topic": "Want to, be going to",
+      "grammarRef": "future-forms",
+      "exercises": 13,
+      "words": 12
      }
     ]
    }

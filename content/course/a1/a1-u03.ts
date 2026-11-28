@@ -2,462 +2,487 @@ import type { Unit } from '../../schema';
 
 const unit: Unit = {
   id: "a1-u3",
-  title: "Around me. Вокруг меня",
-  description: "Описываем дом и город: there is / there are, множественное число и предлоги места.",
+  title: "My family. Моя семья",
+  description: "Рассказываем о семье и родственниках: my, your, his, her, притяжательный 's и have got.",
   lessons: [
     {
       id: "a1-u3-l1",
-      title: "Мой дом: there is / there are",
-      topic: "There is / there are",
-      grammarRef: "there-is-there-are",
-      theory: "Конструкция **there is / there are** означает «есть, находится» и помогает описать, что где стоит.\n\n- **There is** + один предмет: **There is a sofa** in the room.\n- **There are** + несколько предметов: **There are two chairs** in the kitchen.\n\nОтрицание: **There is not (isn't)** a lamp. **There are not (aren't)** any chairs.\n\nВопрос: **Is there** a bed in the room? **Are there** any windows?\n\nПорядок слов в русском другой: мы часто начинаем с места («В комнате есть диван»), а в английском сначала **There is**, потом предмет, потом место.",
+      title: "my, your, his, her",
+      topic: "Притяжательные местоимения",
+      grammarRef: "possessives",
+      theory: "Чтобы сказать «чей», в английском есть пара к каждому местоимению:\n\n- I → **my** (мой)\n- you → **your** (твой, ваш)\n- he → **his** (его)\n- she → **her** (её)\n- it → **its** (его, её — о предмете или животном)\n- we → **our** (наш)\n- they → **their** (их)\n\nЭти слова не меняются: **my** brother, **my** sister, **my** parents — в отличие от русского «мой, моя, мои».\n\n**his или her** — смотрим на владельца, а не на предмет: Anna and **her** brother (брат Анны), Tom and **his** sister (сестра Тома).\n\n**Нет слова «свой».** По-русски: «Она любит свою маму», «Я взял свою сумку». По-английски «свой» всегда превращается в конкретное слово: **her** mom, **my** bag.\n\n**Артикль не нужен:** «the my mother» — ошибка. Правильно просто **my mother**.\n\n**Не путай на письме** слова, которые звучат одинаково:\n\n- **its** (его, её) — **it's** (= it is);\n- **their** (их) — **they're** (= they are);\n- **your** (твой) — **you're** (= you are).\n\nБыстрая проверка: если можно подставить «it is», «they are», «you are» — нужен апостроф.",
       examples: [
-        [
-          "There is a sofa in the living room.",
-          "В гостиной есть диван."
-        ],
-        [
-          "There are two chairs in the kitchen.",
-          "На кухне два стула."
-        ],
-        [
-          "There is not a TV in my bedroom.",
-          "В моей спальне нет телевизора."
-        ],
-        [
-          "Is there a lamp in your room?",
-          "В твоей комнате есть лампа?"
-        ],
-        [
-          "Are there any windows in the bathroom?",
-          "В ванной есть окна?"
-        ]
+        ["This is my mom.", "Это моя мама."],
+        ["What's your name?", "Как тебя зовут?"],
+        ["Tom and his sister are twins.", "Том и его сестра — близнецы."],
+        ["Anna is with her husband.", "Анна со своим мужем."],
+        ["Our parents are teachers.", "Наши родители — учителя."],
+        ["Their baby is six months old.", "Их малышу шесть месяцев."],
+        ["The dog is happy. Its name is Bim.", "Собака довольна. Её зовут Бим."]
       ],
       vocab: [
-        {
-          word: "living room",
-          translation: "гостиная",
-          example: "We watch films in the living room."
-        },
-        {
-          word: "kitchen",
-          translation: "кухня",
-          example: "My mom is in the kitchen."
-        },
-        {
-          word: "bedroom",
-          translation: "спальня",
-          example: "My bedroom is small."
-        },
-        {
-          word: "bathroom",
-          translation: "ванная комната",
-          example: "The bathroom is next to the kitchen."
-        },
-        {
-          word: "sofa",
-          translation: "диван",
-          example: "The cat sleeps on the sofa."
-        },
-        {
-          word: "table",
-          translation: "стол",
-          example: "There is a vase on the table."
-        },
-        {
-          word: "chair",
-          translation: "стул",
-          example: "Take a chair, please."
-        },
-        {
-          word: "window",
-          translation: "окно",
-          example: "There is a big window here."
-        },
-        {
-          word: "lamp",
-          translation: "лампа",
-          example: "The lamp is on the table."
-        },
-        {
-          word: "bed",
-          translation: "кровать",
-          example: "There is a bed in the bedroom."
-        }
+        { word: "family", ipa: "/ˈfæməli/", translation: "семья", example: "This is my family." },
+        { word: "mother", ipa: "/ˈmʌðər/", translation: "мать", example: "Her mother is a doctor." },
+        { word: "father", ipa: "/ˈfɑːðər/", translation: "отец", example: "His father is from Kyiv." },
+        { word: "mom", ipa: "/mɑːm/", translation: "мама", example: "My mom is at work." },
+        { word: "dad", ipa: "/dæd/", translation: "папа", example: "Is your dad at home?" },
+        { word: "parents", ipa: "/ˈperənts/", translation: "родители", example: "Our parents are in Spain." },
+        { word: "brother", ipa: "/ˈbrʌðər/", translation: "брат", example: "Her brother is a student." },
+        { word: "sister", ipa: "/ˈsɪstər/", translation: "сестра", example: "My sister is twenty." },
+        { word: "son", ipa: "/sʌn/", translation: "сын", example: "Their son is a baby." },
+        { word: "daughter", ipa: "/ˈdɔːtər/", translation: "дочь", example: "His daughter is very smart." },
+        { word: "husband", ipa: "/ˈhʌzbənd/", translation: "муж", example: "Her husband is an engineer." },
+        { word: "wife", ipa: "/waɪf/", translation: "жена", example: "His wife is from Italy." },
+        { word: "baby", ipa: "/ˈbeɪbi/", translation: "малыш, младенец", example: "Their baby is so cute!" }
       ],
+      dialogue: {
+        title: "Family photos",
+        context: "Юки показывает подруге Саре фото на телефоне.",
+        lines: [
+          { speaker: "Sara", text: "Is this your family?", translation: "Это твоя семья?" },
+          { speaker: "Yuki", text: "Yes, it is. This is my mom, and this is my dad.", translation: "Да. Это моя мама, а это папа." },
+          { speaker: "Sara", text: "Your mom is very young!", translation: "Твоя мама такая молодая!" },
+          { speaker: "Yuki", text: "Ha, thanks! And this is my sister, Emi. That's her husband, Ken.", translation: "Ха, спасибо! А это моя сестра Эми. А это её муж, Кен." },
+          { speaker: "Sara", text: "Is that their baby?", translation: "Это их малыш?" },
+          { speaker: "Yuki", text: "Yes! His name is Haru. He's one.", translation: "Да! Его зовут Хару. Ему год." },
+          { speaker: "Sara", text: "He's so cute! And is that your dog?", translation: "Какой милый! А это ваша собака?" },
+          { speaker: "Yuki", text: "Yes, that's our dog. Its name is Mochi.", translation: "Да, это наша собака. Её зовут Моти." },
+          { speaker: "Sara", text: "Mochi! What a great name!", translation: "Моти! Какое классное имя!" }
+        ]
+      },
       exercises: [
         {
           id: "e1",
           type: "choice",
-          prompt: "There ___ a sofa in the room.",
-          options: [
-            "is",
-            "are",
-            "am"
-          ],
-          answer: 0,
-          explanation: "Sofa — один предмет, значит there is."
+          prompt: "This is Anna. ___ brother is a doctor.",
+          options: ["His", "Her", "Its"],
+          answer: 1,
+          explanation: "Брат Анны — владелец женщина, значит her."
         },
         {
           id: "e2",
-          type: "match",
-          prompt: "Соедини слово и перевод.",
-          pairs: [
-            [
-              "kitchen",
-              "кухня"
-            ],
-            [
-              "bedroom",
-              "спальня"
-            ],
-            [
-              "bathroom",
-              "ванная"
-            ],
-            [
-              "living room",
-              "гостиная"
-            ],
-            [
-              "window",
-              "окно"
-            ],
-            [
-              "lamp",
-              "лампа"
-            ]
-          ]
+          type: "choice",
+          prompt: "This is Mark. ___ wife is from Spain.",
+          options: ["His", "Her", "Their"],
+          answer: 0,
+          explanation: "Жена Марка — владелец мужчина, значит his."
         },
         {
           id: "e3",
           type: "gap",
-          prompt: "There ___ two chairs in the kitchen.",
-          answers: [
-            "are"
-          ],
-          hint: "is / are",
-          explanation: "Два стула — несколько предметов, значит there are."
+          prompt: "We're brothers. ___ parents are teachers.",
+          answers: ["Our"],
+          hint: "we → ?",
+          explanation: "we → our: наши родители."
         },
         {
           id: "e4",
-          type: "choice",
-          prompt: "Какой вопрос правильный?",
-          options: [
-            "Is there a lamp in your room?",
-            "Are there a lamp in your room?",
-            "There is a lamp in your room?"
-          ],
-          answer: 0,
-          explanation: "Lamp — один предмет, поэтому Is there, и is стоит перед there."
+          type: "gap",
+          prompt: "Ken and Emi are married. ___ son is one.",
+          answers: ["Their"],
+          hint: "they → ?",
+          explanation: "they → their: их сын. Не путай с they're (= they are)."
         },
         {
           id: "e5",
-          type: "order",
-          prompt: "Собери предложение: В моей спальне есть большая кровать.",
-          answer: "There is a big bed in my bedroom.",
-          distractors: [
-            "are"
-          ]
+          type: "gap",
+          prompt: "Hi! What's ___ name? (твоё)",
+          answers: ["your"],
+          hint: "you → ?",
+          explanation: "you → your: твоё имя."
         },
         {
           id: "e6",
-          type: "listen",
-          audio: "In my living room there is a sofa and two chairs. There is not a TV.",
-          prompt: "Сколько стульев в гостиной?",
-          options: [
-            "One",
-            "Two",
-            "Three"
-          ],
-          answer: 1
+          type: "match",
+          prompt: "Соедини местоимение и слово «чей».",
+          pairs: [
+            ["I", "my"],
+            ["you", "your"],
+            ["he", "his"],
+            ["she", "her"],
+            ["we", "our"],
+            ["they", "their"]
+          ]
         },
         {
           id: "e7",
-          type: "dictation",
-          audio: "There are three windows here."
+          type: "choice",
+          prompt: "Look at that bird! ___ wings are blue.",
+          options: ["It's", "Its", "Their"],
+          answer: 1,
+          explanation: "Крылья птицы — its. It's значит it is."
         },
         {
           id: "e8",
-          type: "gap",
-          prompt: "There ___ not a bath in the flat, only a shower.",
-          answers: [
-            "is"
-          ],
-          hint: "is / are"
+          type: "choice",
+          prompt: "Как сказать «Это моя мама»?",
+          options: ["This is the my mom.", "This is my mom.", "This is mine mom."],
+          answer: 1,
+          explanation: "С my артикль не нужен."
         },
         {
           id: "e9",
-          type: "speak",
-          phrase: "There is a table in the kitchen.",
-          translation: "На кухне есть стол."
+          type: "order",
+          prompt: "Собери предложение: «Их дочь — врач».",
+          answer: "Their daughter is a doctor.",
+          distractors: ["They're"]
         },
         {
           id: "e10",
+          type: "listen",
+          audio: "Hi, I'm Lucas. This is my wife, Clara, and these are our children, Ben and Ruby.",
+          prompt: "Как зовут жену Лукаса?",
+          options: ["Ruby", "Clara", "Ben"],
+          answer: 1
+        },
+        {
+          id: "e11",
+          type: "dictation",
+          audio: "Our parents are at home today."
+        },
+        {
+          id: "e12",
+          type: "speak",
+          phrase: "This is my mom, and this is my dad.",
+          translation: "Это моя мама, а это мой папа."
+        },
+        {
+          id: "e13",
           type: "reading",
-          title: "My new flat",
-          passage: "This is my new flat. It is small, but I like it. There is a kitchen, a living room, a bedroom and a bathroom. In the kitchen there is a table and four chairs. There is a window in the kitchen, too. In the living room there is a sofa and a lamp. There are some books on the shelf. In the bedroom there is a bed and a wardrobe. There is not a TV in the bedroom. The bathroom is white, and there is a big mirror. My cat likes the sofa. I think it is the best place in the flat.",
+          title: "Dana's family",
+          passage: "Hello! My name is Dana. I'm thirty, and I'm a nurse. This is my family. My husband is Omar. His family is from Egypt, but he's from Chicago. We aren't rich, but we're very happy. Our son is Adam. He's six, and his favorite color is green. Our daughter is Lina. She's a baby, and her eyes are big and brown. My parents are in Florida. Their house is near the sea.",
           questions: [
-            {
-              prompt: "How many chairs are there in the kitchen?",
-              options: [
-                "Two",
-                "Three",
-                "Four"
-              ],
-              answer: 2
-            },
-            {
-              prompt: "What is in the bedroom?",
-              options: [
-                "A bed and a wardrobe",
-                "A sofa and a lamp",
-                "A TV"
-              ],
-              answer: 0
-            },
-            {
-              prompt: "Which place does the cat like?",
-              options: [
-                "The bed",
-                "The sofa",
-                "The kitchen"
-              ],
-              answer: 1
-            }
+            { prompt: "Where is Omar from?", options: ["Egypt", "Chicago", "Florida"], answer: 1 },
+            { prompt: "Who is Lina?", options: ["A baby", "A nurse", "Dana's mom"], answer: 0 },
+            { prompt: "What is Adam's favorite color?", options: ["Brown", "Blue", "Green"], answer: 2 }
           ]
         }
       ],
       summary: [
-        "There is + один предмет, there are + несколько.",
-        "Отрицание: there isn't / there aren't. Вопрос: Is there…? Are there…?",
-        "Сначала говорим, что есть, а потом — где: There is a lamp on the table."
+        "my, your, his, her, its, our, their — не меняются по родам и числам.",
+        "his / her выбираем по владельцу: Anna and her brother.",
+        "Русское «свой» = конкретное слово: She loves her mom.",
+        "its ≠ it's, their ≠ they're, your ≠ you're."
       ]
     },
     {
       id: "a1-u3-l2",
-      title: "Город: много и где?",
-      topic: "Множественное число и предлоги места",
-      grammarRef: "plural-nouns",
-      theory: "Чтобы сказать «много», к существительному обычно добавляем **-s**: book — book**s**, shop — shop**s**.\n\n- После **s, x, ch, sh** добавляем **-es**: bus — bus**es**, box — box**es**.\n- Если слово оканчивается на согласную + **y**, меняем y на **-ies**: city — cit**ies**.\n- Есть особые формы, их надо запомнить: man — **men**, woman — **women**, child — **children**, person — **people**.\n\nГде находится предмет, показывают предлоги места:\n\n- **in** — в, **on** — на, **under** — под\n- **next to** — рядом с, **near** — около\n- **between** — между, **in front of** — перед\n\nПример: The bank is **next to** the park.",
+      title: "Притяжательный 's",
+      topic: "Притяжательный 's",
+      grammarRef: "possessives",
+      theory: "По-русски мы говорим «машина папы» или «папина машина». В английском о людях обычно говорят так: **владелец + 's + предмет**:\n\n- my dad**'s** car — машина моего папы;\n- Anna**'s** brother — брат Анны;\n- my sister**'s** son — сын моей сестры.\n\nПорядок обратный русскому: сначала **чей**, потом **что**. Вариант «the car of my dad» звучит неестественно — так о людях не говорят.\n\n**Если владельцев несколько** и слово уже кончается на -s, ставим только апостроф: my parent**s'** house — дом моих родителей. Сравни: my parent**'s** house — дом одного из родителей.\n\nУ неправильного множественного числа — обычное 's: the **children's** room, **people's** names.\n\n**Осторожно: 's бывает разным.**\n\n- **Anna's** bag — сумка Анны (чья?);\n- **Anna's** at home — Анна дома (= Anna **is**).\n\nОтличить легко: если после 's идёт предмет — это принадлежность, если «дома», «врач», «устала» — это is.\n\nСемейные слова тоже удобно объяснять через 's: my mom's sister is my **aunt**, my aunt's son is my **cousin**.\n\n**Типичная ошибка:** забыть 's — «my brother wife». Правильно: **my brother's wife**.",
       examples: [
-        [
-          "There are two shops in the street.",
-          "На улице два магазина."
-        ],
-        [
-          "The children are in the park.",
-          "Дети в парке."
-        ],
-        [
-          "The book is on the table.",
-          "Книга лежит на столе."
-        ],
-        [
-          "The cat is under the chair.",
-          "Кошка под стулом."
-        ],
-        [
-          "The bank is between the shop and the park.",
-          "Банк находится между магазином и парком."
-        ]
+        ["This is my dad's car.", "Это папина машина."],
+        ["Anna's brother is a pilot.", "Брат Анны — пилот."],
+        ["My parents' house is small.", "Дом моих родителей маленький."],
+        ["The children's room is blue.", "Детская комната голубая."],
+        ["Uncle Tony is my mom's brother.", "Дядя Тони — мамин брат."],
+        ["Leo is my sister's son.", "Лео — сын моей сестры."]
       ],
       vocab: [
-        {
-          word: "street",
-          translation: "улица",
-          example: "My street is quiet."
-        },
-        {
-          word: "shop",
-          translation: "магазин",
-          example: "The shop is open."
-        },
-        {
-          word: "park",
-          translation: "парк",
-          example: "We walk in the park on Sunday."
-        },
-        {
-          word: "bank",
-          translation: "банк",
-          example: "The bank closes at five."
-        },
-        {
-          word: "bus stop",
-          translation: "автобусная остановка",
-          example: "The bus stop is near my house."
-        },
-        {
-          word: "near",
-          translation: "около, рядом",
-          example: "The school is near the park."
-        },
-        {
-          word: "next to",
-          translation: "рядом с",
-          example: "Sit next to me, please."
-        },
-        {
-          word: "between",
-          translation: "между",
-          example: "The cafe is between two shops."
-        },
-        {
-          word: "in front of",
-          translation: "перед",
-          example: "Wait in front of the bank."
-        },
-        {
-          word: "people",
-          translation: "люди",
-          example: "Many people live in this city."
-        }
+        { word: "grandmother", ipa: "/ˈɡrænmʌðər/", translation: "бабушка", example: "My grandmother is eighty." },
+        { word: "grandfather", ipa: "/ˈɡrænfɑːðər/", translation: "дедушка", example: "His grandfather is a farmer." },
+        { word: "grandparents", ipa: "/ˈɡrænperənts/", translation: "бабушка и дедушка", example: "My grandparents are in Tula." },
+        { word: "grandson", ipa: "/ˈɡrænsʌn/", translation: "внук", example: "Their grandson is a student." },
+        { word: "granddaughter", ipa: "/ˈɡrændɔːtər/", translation: "внучка", example: "She's my grandmother's favorite granddaughter." },
+        { word: "aunt", ipa: "/ænt/", translation: "тётя", example: "My aunt is a singer." },
+        { word: "uncle", ipa: "/ˈʌŋkəl/", translation: "дядя", example: "Uncle Tony is my mom's brother." },
+        { word: "cousin", ipa: "/ˈkʌzən/", translation: "двоюродный брат, двоюродная сестра", example: "My cousin is from Omsk." },
+        { word: "niece", ipa: "/niːs/", translation: "племянница", example: "My niece is three." },
+        { word: "nephew", ipa: "/ˈnefjuː/", translation: "племянник", example: "Leo is my nephew." },
+        { word: "twins", ipa: "/twɪnz/", translation: "близнецы, двойняшки", example: "Mia and Lily are twins." },
+        { word: "relatives", ipa: "/ˈrelətɪvz/", translation: "родственники", example: "All my relatives are here." }
       ],
+      dialogue: {
+        title: "A big family party",
+        context: "Пола привела своего парня Ника на семейный праздник и рассказывает, кто есть кто.",
+        lines: [
+          { speaker: "Nick", text: "Wow, a big party! Who's that man?", translation: "Ого, большой праздник! А кто тот мужчина?" },
+          { speaker: "Paula", text: "That's Uncle Tony. He's my mom's brother.", translation: "Это дядя Тони. Он мамин брат." },
+          { speaker: "Nick", text: "And the woman with him?", translation: "А женщина рядом с ним?" },
+          { speaker: "Paula", text: "That's Aunt Gina, Tony's wife.", translation: "Это тётя Джина, жена Тони." },
+          { speaker: "Nick", text: "Are those two girls their daughters?", translation: "Те две девочки — их дочери?" },
+          { speaker: "Paula", text: "Yes. They're twins, Mia and Lily. They're my cousins.", translation: "Да. Это близняшки, Миа и Лили. Мои двоюродные сёстры." },
+          { speaker: "Nick", text: "And who's the boy in the red T-shirt?", translation: "А мальчик в красной футболке?" },
+          { speaker: "Paula", text: "That's Leo, my sister's son. He's my nephew.", translation: "Это Лео, сын моей сестры. Мой племянник." },
+          { speaker: "Nick", text: "So many relatives! Where are your grandparents?", translation: "Сколько родственников! А где твои бабушка с дедушкой?" },
+          { speaker: "Paula", text: "Over there. Today is Grandpa's birthday. He's eighty!", translation: "Вон там. Сегодня у дедушки день рождения. Ему восемьдесят!" }
+        ]
+      },
       exercises: [
         {
           id: "e1",
           type: "choice",
-          prompt: "Выбери форму множественного числа слова city.",
-          options: [
-            "cities",
-            "citys",
-            "cityes"
-          ],
-          answer: 0,
-          explanation: "Если слово оканчивается на согласную + y, меняем y на -ies."
+          prompt: "Как сказать «машина моего папы»?",
+          options: ["my dad car", "my dad's car", "my car's dad"],
+          answer: 1,
+          explanation: "Сначала владелец с 's, потом предмет: my dad's car."
         },
         {
           id: "e2",
-          type: "match",
-          prompt: "Соедини единственное и множественное число.",
-          pairs: [
-            [
-              "child",
-              "children"
-            ],
-            [
-              "man",
-              "men"
-            ],
-            [
-              "box",
-              "boxes"
-            ],
-            [
-              "woman",
-              "women"
-            ],
-            [
-              "bus",
-              "buses"
-            ]
-          ]
+          type: "choice",
+          prompt: "Как сказать «дом моих родителей»?",
+          options: ["my parents's house", "my parents' house", "my parent's house"],
+          answer: 1,
+          explanation: "parents уже кончается на -s, поэтому только апостроф: parents'. А parent's — это «одного родителя»."
         },
         {
           id: "e3",
           type: "gap",
-          prompt: "There are two ___ in the park. (child)",
-          answers: [
-            "children"
-          ],
-          hint: "особая форма"
+          prompt: "Kate is my ___ wife. (жена моего брата)",
+          answers: ["brother's"],
+          hint: "brother + ?",
+          explanation: "Чья жена? Брата: my brother's wife."
         },
         {
           id: "e4",
-          type: "choice",
-          prompt: "The book is ___ the table. (Книга лежит на столе.)",
-          options: [
-            "on",
-            "in",
-            "under"
-          ],
-          answer: 0,
-          explanation: "On — «на поверхности», in — «внутри», under — «под»."
+          type: "gap",
+          prompt: "This is the ___ room. (комната детей)",
+          answers: ["children's"],
+          hint: "children + ?",
+          explanation: "children не кончается на -s, поэтому обычное 's: children's."
         },
         {
           id: "e5",
-          type: "order",
-          prompt: "Собери предложение: Банк находится рядом с парком.",
-          answer: "The bank is next to the park.",
-          distractors: [
-            "in"
+          type: "match",
+          prompt: "Соедини слово и перевод.",
+          pairs: [
+            ["aunt", "тётя"],
+            ["uncle", "дядя"],
+            ["cousin", "двоюродный брат или сестра"],
+            ["niece", "племянница"],
+            ["nephew", "племянник"],
+            ["twins", "близнецы"]
           ]
         },
         {
           id: "e6",
-          type: "listen",
-          audio: "The bus stop is near the bank. The shop is between the bank and the park.",
-          prompt: "Где находится магазин?",
-          options: [
-            "Between the bank and the park",
-            "Next to the bus stop",
-            "In the park"
-          ],
-          answer: 0
+          type: "choice",
+          prompt: "Что значит 's в предложении «Anna's at home»?",
+          options: ["Это is: «Анна дома».", "Это принадлежность: «дом Анны»."],
+          answer: 0,
+          explanation: "После 's нет предмета, есть «at home» — значит, это сокращение от is."
         },
         {
           id: "e7",
-          type: "dictation",
-          audio: "The shop is near my house."
+          type: "gap",
+          prompt: "My uncle's son is my ___.",
+          answers: ["cousin"],
+          hint: "кто это?",
+          explanation: "Сын дяди — двоюродный брат, cousin."
         },
         {
           id: "e8",
           type: "gap",
-          prompt: "The cat is ___ the chair. I can not see it.",
-          answers: [
-            "under"
-          ],
-          hint: "под"
+          prompt: "My sister's daughter is my ___.",
+          answers: ["niece"],
+          hint: "кто это?",
+          explanation: "Дочь сестры — племянница, niece."
         },
         {
           id: "e9",
-          type: "speak",
-          phrase: "The children are in the park.",
-          translation: "Дети в парке."
+          type: "order",
+          prompt: "Собери предложение: «Это машина моей бабушки».",
+          answer: "This is my grandmother's car.",
+          distractors: ["of"]
         },
         {
           id: "e10",
+          type: "listen",
+          audio: "Meet Sam. He's my aunt's son, so he's my cousin. He's a doctor in Boston.",
+          prompt: "Кем Сэм приходится говорящему?",
+          options: ["Дядя", "Двоюродный брат", "Племянник"],
+          answer: 1
+        },
+        {
+          id: "e11",
+          type: "dictation",
+          audio: "My aunt's house is very big."
+        },
+        {
+          id: "e12",
+          type: "speak",
+          phrase: "He's my mom's brother, my uncle.",
+          translation: "Он мамин брат, мой дядя."
+        },
+        {
+          id: "e13",
           type: "reading",
-          title: "Maple Street",
-          passage: "Maple Street is a quiet street in our town. There are two shops on the street: a bakery and a flower shop. The bakery is next to the bank. The flower shop is between the bakery and the library. Opposite the bank there is a small park. Children play there after school, and old men sit on the benches. There is a bus stop near the park. Two buses stop there every hour. There are not many cars on the street, so it is safe and calm. I live in a yellow house behind the library. I love my street.",
+          title: "Grandma's birthday",
+          passage: "Today is my grandmother's birthday. She's seventy-five! The party is at my parents' house, and all our relatives are here. My uncle Victor is in the kitchen. He's my dad's brother, and he's a great cook. His wife, Aunt Rita, is a singer. Their twins, Max and Mia, are my cousins. They're only five. My sister's son, Kostya, is here too. He's my nephew, and he's eleven. Grandpa's present for Grandma is a small white dog. Grandma is very happy!",
           questions: [
-            {
-              prompt: "Where is the flower shop?",
-              options: [
-                "Next to the bank",
-                "Between the bakery and the library",
-                "In the park"
-              ],
-              answer: 1
-            },
-            {
-              prompt: "Who plays in the park?",
-              options: [
-                "Old men",
-                "Bus drivers",
-                "Children"
-              ],
-              answer: 2
-            },
-            {
-              prompt: "Where is the bus stop?",
-              options: [
-                "Near the park",
-                "In front of the library",
-                "Behind the bank"
-              ],
-              answer: 0
-            }
+            { prompt: "Where is the party?", options: ["At a café", "At the writer's parents' house", "At Aunt Rita's house"], answer: 1 },
+            { prompt: "Who is Victor?", options: ["The writer's uncle", "The writer's cousin", "The writer's nephew"], answer: 0 },
+            { prompt: "What is Grandpa's present?", options: ["A cake", "A song", "A dog"], answer: 2 }
           ]
         }
       ],
       summary: [
-        "Множественное число: -s, после s / x / ch / sh — -es, согласная + y — -ies.",
-        "Особые формы: man — men, woman — women, child — children, person — people.",
-        "Предлоги места: in, on, under, near, next to, between, in front of."
+        "Чей + 's + что: my dad's car, Anna's brother.",
+        "Несколько владельцев на -s — только апостроф: my parents' house.",
+        "children's, people's — обычное 's.",
+        "Anna's bag — принадлежность; Anna's at home — это is."
+      ]
+    },
+    {
+      id: "a1-u3-l3",
+      title: "Моя семья: have got",
+      topic: "Have got",
+      grammarRef: "have-got",
+      theory: "По-русски мы говорим «**У меня есть** сестра». В английском конструкция другая: подлежащее — сам человек, а глагол — **have got** («иметь»): **I've got a sister.** Дословно «Я имею сестру».\n\nФормы:\n\n- I / you / we / they **have got** (I've got, they've got);\n- he / she / it **has got** (he's got, she's got).\n\n**Отрицание:** I **haven't got** a car. She **hasn't got** a pet.\n\n**Вопрос:** have / has встаёт на первое место, got остаётся после подлежащего:\n\n- **Have** you **got** a brother? — Yes, I **have**. / No, I **haven't**.\n- **Has** she **got** a dog? — Yes, she **has**. / No, she **hasn't**.\n\nВ кратком ответе got не повторяем.\n\n**Осторожно с 's:** he's got = he **has** got, а he's tired = he **is** tired.\n\nHave got — разговорный вариант, особенно популярный в Британии. Американцы чаще говорят просто **I have a sister / Do you have a car?** Это тоже правильно, такие вопросы с do ты разберёшь в следующем юните.\n\nПолезное о семье: **an only child** — единственный ребёнок, **an older brother** — старший брат, **a younger sister** — младшая сестра.\n\n**Типичная ошибка:** «He have got», «She has got not». Правильно: **He has got**, **She hasn't got**.",
+      examples: [
+        ["I've got an older brother.", "У меня есть старший брат."],
+        ["She's got two cats.", "У неё две кошки."],
+        ["We haven't got a car.", "У нас нет машины."],
+        ["Have you got a pet? Yes, I have.", "У тебя есть питомец? Да."],
+        ["Has he got a bike? No, he hasn't.", "У него есть велосипед? Нет."],
+        ["I'm an only child.", "Я единственный ребёнок в семье."]
+      ],
+      vocab: [
+        { word: "pet", ipa: "/pet/", translation: "домашний питомец", example: "Have you got a pet?" },
+        { word: "dog", ipa: "/dɔːɡ/", translation: "собака", example: "We've got a big dog." },
+        { word: "cat", ipa: "/kæt/", translation: "кошка, кот", example: "She's got two cats." },
+        { word: "parrot", ipa: "/ˈpærət/", translation: "попугай", example: "My parrot is very loud." },
+        { word: "only child", ipa: "/ˈoʊnli ˈtʃaɪld/", translation: "единственный ребёнок", example: "I'm an only child." },
+        { word: "older", ipa: "/ˈoʊldər/", translation: "старший (по возрасту)", example: "I've got an older sister." },
+        { word: "younger", ipa: "/ˈjʌŋɡər/", translation: "младший", example: "Has he got a younger brother?" },
+        { word: "car", ipa: "/kɑːr/", translation: "машина, автомобиль", example: "They haven't got a car." },
+        { word: "bike", ipa: "/baɪk/", translation: "велосипед", example: "I've got a red bike." },
+        { word: "house", ipa: "/haʊs/", translation: "дом", example: "My grandparents have got a house." },
+        { word: "apartment", ipa: "/əˈpɑːrtmənt/", translation: "квартира", example: "We've got a small apartment." },
+        { word: "yard", ipa: "/jɑːrd/", translation: "двор (у дома)", example: "Their house has got a big yard." }
+      ],
+      dialogue: {
+        title: "Brothers, sisters and pets",
+        context: "Матео и Зои — новые одноклассники. Они знакомятся на перемене.",
+        lines: [
+          { speaker: "Mateo", text: "Have you got any brothers or sisters?", translation: "У тебя есть братья или сёстры?" },
+          { speaker: "Zoe", text: "Yes, I have. I've got an older brother and a younger sister. What about you?", translation: "Да. У меня есть старший брат и младшая сестра. А у тебя?" },
+          { speaker: "Mateo", text: "No, I haven't. I'm an only child.", translation: "Нет. Я единственный ребёнок." },
+          { speaker: "Zoe", text: "Have you got a pet?", translation: "А домашний питомец есть?" },
+          { speaker: "Mateo", text: "Yes, I've got a parrot. He's very loud!", translation: "Да, у меня есть попугай. Он очень громкий!" },
+          { speaker: "Zoe", text: "Cool! We've got two cats and a dog. Our house is like a zoo.", translation: "Класс! А у нас две кошки и собака. Наш дом как зоопарк." },
+          { speaker: "Mateo", text: "Has your brother got a car?", translation: "А у твоего брата есть машина?" },
+          { speaker: "Zoe", text: "No, he hasn't. He's got a bike.", translation: "Нет. У него велосипед." },
+          { speaker: "Mateo", text: "Me too! Have you got a bike?", translation: "У меня тоже! А у тебя есть велосипед?" },
+          { speaker: "Zoe", text: "Yes, a red one!", translation: "Да, красный!" }
+        ]
+      },
+      exercises: [
+        {
+          id: "e1",
+          type: "choice",
+          prompt: "She ___ got two brothers.",
+          options: ["have", "has", "is"],
+          answer: 1,
+          explanation: "he / she / it — has got."
+        },
+        {
+          id: "e2",
+          type: "choice",
+          prompt: "— Have you got a pet? — No, I ___.",
+          options: ["haven't", "haven't got", "am not"],
+          answer: 0,
+          explanation: "Краткий ответ повторяет глагол вопроса, а got не повторяем: No, I haven't."
+        },
+        {
+          id: "e3",
+          type: "gap",
+          prompt: "We ___ got a car. (У нас нет машины.)",
+          answers: ["haven't"],
+          hint: "отрицание",
+          explanation: "we — have got, отрицание haven't got."
+        },
+        {
+          id: "e4",
+          type: "gap",
+          prompt: "___ your sister got a bike?",
+          answers: ["Has"],
+          hint: "have или has",
+          explanation: "your sister = she, поэтому Has… got?"
+        },
+        {
+          id: "e5",
+          type: "gap",
+          prompt: "My grandparents ___ got a house with a big yard. (У бабушки с дедушкой есть дом…)",
+          answers: ["have"],
+          hint: "have или has",
+          explanation: "grandparents = they, поэтому have got."
+        },
+        {
+          id: "e6",
+          type: "match",
+          prompt: "Соедини предложение и перевод.",
+          pairs: [
+            ["I've got a dog.", "У меня есть собака."],
+            ["He's got a cat.", "У него есть кошка."],
+            ["We haven't got a car.", "У нас нет машины."],
+            ["Has she got a pet?", "У неё есть питомец?"],
+            ["They've got a parrot.", "У них есть попугай."]
+          ]
+        },
+        {
+          id: "e7",
+          type: "choice",
+          prompt: "Что значит 's в предложении «He's got a bike»?",
+          options: ["is", "has"],
+          answer: 1,
+          explanation: "После 's идёт got — значит, это has got."
+        },
+        {
+          id: "e8",
+          type: "choice",
+          prompt: "Как сказать «Я единственный ребёнок в семье»?",
+          options: ["I'm an only child.", "I'm only child.", "I've got only child."],
+          answer: 0,
+          explanation: "an only child — устойчивое выражение, с артиклем."
+        },
+        {
+          id: "e9",
+          type: "order",
+          prompt: "Собери вопрос: «У тебя есть старший брат?»",
+          answer: "Have you got an older brother?",
+          distractors: ["a", "Do"]
+        },
+        {
+          id: "e10",
+          type: "listen",
+          audio: "I've got a younger sister, but I haven't got a brother. We've got a dog called Bruno.",
+          prompt: "Что есть у говорящего?",
+          options: ["Брат и собака", "Младшая сестра и собака", "Старшая сестра и кошка"],
+          answer: 1
+        },
+        {
+          id: "e11",
+          type: "dictation",
+          audio: "Has your brother got a car?"
+        },
+        {
+          id: "e12",
+          type: "speak",
+          phrase: "I've got an older brother and a cat.",
+          translation: "У меня есть старший брат и кошка."
+        },
+        {
+          id: "e13",
+          type: "reading",
+          title: "My friend Alisha",
+          passage: "My best friend is Alisha. She's from Mumbai, but now she's in Seattle. She's got a big family: two older brothers and a younger sister. Her brothers are in India. Her sister, Priya, is a student. Alisha's parents have got a small apartment in the city, but they haven't got a car. They've got bikes! Alisha has got a pet too, a gray cat called Smoky. I'm an only child, so her big family is really fun for me.",
+          questions: [
+            { prompt: "How many brothers has Alisha got?", options: ["Two", "One", "Three"], answer: 0 },
+            { prompt: "Have Alisha's parents got a car?", options: ["Yes, they have.", "No, they haven't."], answer: 1 },
+            { prompt: "What is Smoky?", options: ["A parrot", "A dog", "A cat"], answer: 2 }
+          ]
+        }
+      ],
+      summary: [
+        "«У меня есть» = I've got; he / she / it has got.",
+        "Отрицание: haven't got / hasn't got.",
+        "Вопрос: Have you got…? Has she got…? Ответ: Yes, I have. / No, she hasn't.",
+        "he's got = he has got; he's tired = he is tired."
       ]
     }
   ]
 };
+
 export default unit;
