@@ -126,7 +126,7 @@ function tutorBlock(article) {
 function quizBlock(article) {
   const items = article.quiz
     .map(
-      (q, i) => `<li class="quiz__item" data-answer="${q.answer}">
+      q => `<li class="quiz__item" data-answer="${q.answer}">
   <p class="ex-prompt" lang="en">${esc(q.prompt).replace('___', '<span class="gap-mark">_____</span>')}</p>
   <div class="options">${q.options.map((o, j) => `<button type="button" class="option" data-i="${j}"><span class="option__key" aria-hidden="true">${j + 1}</span><span lang="en">${esc(o)}</span></button>`).join('')}</div>
   <p class="quiz__explain small" hidden>${esc(q.explanation)}</p>
