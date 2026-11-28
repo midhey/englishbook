@@ -1718,3 +1718,14 @@ section[aria-labelledby] > h2 {
   border-color: var(--color-border);
   background: var(--color-background);
 }
+
+.level-units {
+  margin-top: var(--space-4);
+}
+
+.level-units > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: var(--space-2) 0;
+}
+

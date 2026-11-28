@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { courses } from '../../content';
+import type { LevelOutline } from '../../content/schema';
 import { levelProgress, PASS_SCORE } from '../lib/progress';
 import { useAppState } from '../lib/store';
 import { LEVEL_NAMES } from '../lib/labels';
 import { nextLessonFor } from '../lib/course';
 import { usePageTitle } from '../lib/usePageTitle';
+
+const lessonCount = (course: LevelOutline) => course.units.reduce((n, u) => n + u.lessons.length, 0);
 
 export function CoursePage() {
   usePageTitle('Курс английского A1–C2');
@@ -23,7 +26,8 @@ export function CoursePage() {
       <p className="hand">Small steps, big opportunities</p>
       <h1>Курс по уровням</h1>
       <p className="lead muted">
-        Каждый урок — короткое объяснение, практика и мини-итог. Слова из уроков сами попадают в словарь.
+        {courses.length} уровней, {courses.reduce((n, c) => n + c.units.length, 0)} юнитов, {courses.reduce((n, c) => n + lessonCount(c), 0)} уроков. Каждый урок — объяснение,
+        диалог, слова с транскрипцией и 10–16 упражнений на грамматику, слух, письмо и произношение. Слова из уроков сами попадают в словарь.
         {!recommended && (
           <>
             {' '}
@@ -65,6 +69,10 @@ export function CoursePage() {
                 </Link>
               )}
             </div>
+            <details className="level-units" open={recommended === course.level || location.hash === `#${course.level.toLowerCase()}` || (!recommended && course.level === 'A1')}>
+              <summary>
+                Юниты и уроки: {course.units.length} юнитов, {lessonCount(course)} уроков
+              </summary>
             <ol className="units">
               {course.units.map(unit => (
                 <li key={unit.id} className="unit">
@@ -94,6 +102,7 @@ export function CoursePage() {
                 </li>
               ))}
             </ol>
+            </details>
           </section>
         );
       })}
