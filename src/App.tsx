@@ -1,22 +1,39 @@
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
-import { TutorPage } from './pages/TutorPage';
 import { About, ComingSoon, NotFound, Privacy } from './pages/StaticPages';
-import { PlacementTest } from './pages/PlacementTest';
-import { PlacementResultPage } from './pages/PlacementResultPage';
-import { CoursePage } from './pages/CoursePage';
-import { LessonPage } from './pages/LessonPage';
+import { TutorPage } from './pages/TutorPage';
+
+// Тяжёлые разделы (курс, тест, словарь) грузятся отдельными чанками только когда нужны
+const PlacementTest = lazy(() => import('./pages/PlacementTest').then(m => ({ default: m.PlacementTest })));
+const PlacementResultPage = lazy(() => import('./pages/PlacementResultPage').then(m => ({ default: m.PlacementResultPage })));
+const CoursePage = lazy(() => import('./pages/CoursePage').then(m => ({ default: m.CoursePage })));
+const LessonPage = lazy(() => import('./pages/LessonPage').then(m => ({ default: m.LessonPage })));
+
+function Loading({ children }: { children: ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="container page" aria-busy="true">
+          <p className="muted">Загрузка…</p>
+        </div>
+      }
+    >
+      {children}
+    </Suspense>
+  );
+}
 
 export function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="test" element={<PlacementTest />} />
-        <Route path="test/result" element={<PlacementResultPage />} />
-        <Route path="course" element={<CoursePage />} />
-        <Route path="lesson/:id" element={<LessonPage />} />
+        <Route path="test" element={<Loading><PlacementTest /></Loading>} />
+        <Route path="test/result" element={<Loading><PlacementResultPage /></Loading>} />
+        <Route path="course" element={<Loading><CoursePage /></Loading>} />
+        <Route path="lesson/:id" element={<Loading><LessonPage /></Loading>} />
         <Route path="vocab" element={<ComingSoon title="Словарь" />} />
         <Route path="progress" element={<ComingSoon title="Прогресс" />} />
         <Route path="tutor" element={<TutorPage />} />

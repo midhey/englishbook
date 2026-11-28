@@ -1,55 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import { z } from 'zod';
+import type { AppState } from './stateSchema';
+export type { AppState, SrsCard } from './stateSchema';
 
-export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-export type Level = (typeof LEVELS)[number];
-export const SKILLS = ['grammar', 'vocabulary', 'reading', 'listening'] as const;
-export type Skill = (typeof SKILLS)[number];
-
-const levelSchema = z.enum(LEVELS);
-
-const cardSchema = z.object({
-  id: z.string(),
-  word: z.string(),
-  translation: z.string(),
-  example: z.string().optional(),
-  source: z.enum(['lesson', 'user']),
-  ef: z.number(),
-  interval: z.number(),
-  reps: z.number(),
-  lapses: z.number(),
-  due: z.string(),
-  addedAt: z.string(),
-});
-export type SrsCard = z.infer<typeof cardSchema>;
-
-export const stateSchema = z.object({
-  version: z.literal(1),
-  placement: z
-    .object({
-      level: levelSchema,
-      skills: z.record(z.string(), levelSchema),
-      takenAt: z.string(),
-    })
-    .nullable(),
-  lessons: z.record(z.string(), z.object({ completedAt: z.string(), score: z.number() })),
-  vocab: z.record(z.string(), cardSchema),
-  xp: z.number(),
-  dailyGoal: z.number(),
-  activity: z.record(z.string(), z.number()),
-  streak: z.object({ current: z.number(), best: z.number(), lastDay: z.string().nullable() }),
-  achievements: z.record(z.string(), z.string()),
-  levelsDone: z.record(z.string(), z.string()),
-  offers: z.object({
-    lastShown: z.record(z.string(), z.string()),
-    dismissedUntil: z.record(z.string(), z.string()),
-    hidden: z.array(z.string()),
-  }),
-  topicErrors: z.record(z.string(), z.number()),
-  theme: z.enum(['light', 'dark', 'system']),
-  name: z.string(),
-});
-export type AppState = z.infer<typeof stateSchema>;
+export { LEVELS, SKILLS, type Level, type Skill } from './constants';
 
 export function initialState(): AppState {
   return {
@@ -76,8 +29,10 @@ function load(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialState();
-    const parsed = stateSchema.safeParse({ ...initialState(), ...JSON.parse(raw) });
-    return parsed.success ? parsed.data : initialState();
+    const data = JSON.parse(raw) as Partial<AppState>;
+    if (!data || data.version !== 1) return initialState();
+    const base = initialState();
+    return { ...base, ...data, offers: { ...base.offers, ...data.offers }, streak: { ...base.streak, ...data.streak } };
   } catch {
     return initialState();
   }
@@ -123,7 +78,8 @@ export function exportState(): string {
 }
 
 /** Импорт: принимает файл экспорта; возвращает текст ошибки или null. */
-export function importState(json: string): string | null {
+export async function importState(json: string): Promise<string | null> {
+  const { stateSchema } = await import('./stateSchema');
   let data: unknown;
   try {
     data = JSON.parse(json);

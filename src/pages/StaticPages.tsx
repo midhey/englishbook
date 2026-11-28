@@ -50,7 +50,7 @@ export function DataControls() {
 
   const onFile = async (file: File | undefined) => {
     if (!file) return;
-    const error = importState(await file.text());
+    const error = await importState(await file.text());
     setMessage(error ?? 'Прогресс загружен из файла.');
     if (fileRef.current) fileRef.current.value = '';
   };

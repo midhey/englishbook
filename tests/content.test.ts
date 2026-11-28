@@ -1,4 +1,6 @@
-import { courses, grammarArticles, placementQuestions } from '../content';
+import { courses } from '../content';
+import { grammarArticles } from '../content/grammarArticles';
+import { placementQuestions } from '../content/placementBank';
 import { grammarArticleSchema, levelCourseSchema, placementQuestionSchema } from '../content/schema';
 
 function issues(result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }) {

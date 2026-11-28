@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { placementQuestions } from '../../content';
+import { placementQuestions } from '../../content/placementBank';
 import type { PlacementQuestion } from '../../content/schema';
 import { ListenButton } from '../components/ListenButton';
 import { PlacementResultView } from '../components/PlacementResultView';
