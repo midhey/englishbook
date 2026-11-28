@@ -452,6 +452,11 @@ export function SpeakExercise({ exercise, onChecked, checked }: ExerciseProps<'s
                   Дальше
                 </button>
               )}
+              {status !== 'heard' && status !== 'listening' && (
+                <button type="button" className="btn btn--link" onClick={() => onChecked(true)}>
+                  Не могу сейчас говорить — пропустить
+                </button>
+              )}
             </div>
           )}
           {status === 'heard' && (
