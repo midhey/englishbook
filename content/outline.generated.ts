@@ -1568,52 +1568,198 @@ const outline: LevelOutline[] = [
  },
  {
   "level": "C1",
-  "title": "C1: уверенный и выразительный английский",
-  "description": "Инверсия и акцентирование, гипотетические ситуации, сожаления и пожелания, а также сильные коллокации и discourse markers, которые делают речь и письмо по-настоящему выразительными.",
+  "title": "C1 — Продвинутый",
+  "description": "6 юнитов: инверсия и акценты, гипотетические конструкции, причастные обороты, степень уверенности и хеджирование, коллокации, идиомы и академический стиль. Речь становится точной и выразительной.",
   "units": [
    {
     "id": "c1-u1",
-    "title": "Emphasis and style",
-    "description": "Инверсия после отрицательных наречий, вынос слов вперёд и маркеры, которые организуют мысль.",
+    "title": "Emphasis. Акцент и выразительность",
+    "description": "Учимся расставлять акценты: инверсия после отрицательных наречий, cleft-предложения, вынос слов в начало и маркеры, которые ведут разговор.",
     "file": "c1/c1-u01",
     "lessons": [
      {
       "id": "c1-u1-l1",
-      "title": "Inversion after negative adverbials",
-      "topic": "Inversion",
+      "title": "Never have I… Инверсия после отрицательных наречий",
+      "topic": "Inversion after negative adverbials",
       "grammarRef": "inversion",
-      "exercises": 10,
-      "words": 8
+      "exercises": 14,
+      "words": 12
      },
      {
       "id": "c1-u1-l2",
-      "title": "Fronting and discourse markers",
+      "title": "What I need is… Cleft-предложения",
+      "topic": "Cleft sentences",
+      "grammarRef": "cleft-sentences",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "c1-u1-l3",
+      "title": "Strange as it may sound… Вынос в начало и маркеры дискурса",
       "topic": "Fronting and discourse markers",
-      "exercises": 10,
-      "words": 8
+      "grammarRef": "discourse-markers",
+      "exercises": 14,
+      "words": 13
      }
     ]
    },
    {
     "id": "c1-u2",
-    "title": "Hypotheticals",
-    "description": "Смешанные условные, инвертированное if, сожаления и пожелания.",
+    "title": "Hypotheticals. Если бы да кабы",
+    "description": "Говорим о том, что могло бы быть: смешанные условные, инверсия вместо if, сожаления с wish, it's time и would rather.",
     "file": "c1/c1-u02",
     "lessons": [
      {
       "id": "c1-u2-l1",
-      "title": "Mixed conditionals and inverted if",
+      "title": "If I had taken that job… Смешанные условные",
       "topic": "Mixed conditionals",
       "grammarRef": "mixed-conditionals",
-      "exercises": 10,
-      "words": 8
+      "exercises": 14,
+      "words": 12
      },
      {
       "id": "c1-u2-l2",
-      "title": "Wishes, regrets and \"it's time\"",
-      "topic": "Wish, if only, it's time, would rather",
-      "exercises": 10,
-      "words": 8
+      "title": "Had I known… Инверсия в условных",
+      "topic": "Inverted conditionals",
+      "grammarRef": "mixed-conditionals",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "c1-u2-l3",
+      "title": "I wish… It's time… I'd rather… Сожаления и желания",
+      "topic": "wish, it's time, would rather",
+      "grammarRef": "wishes",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "c1-u3",
+    "title": "Participles and passives. Причастия и пассив",
+    "description": "Пишем плотнее и объективнее: причастные обороты, get-пассив, безличные «говорят, что…» и язык научных исследований.",
+    "file": "c1/c1-u03",
+    "lessons": [
+     {
+      "id": "c1-u3-l1",
+      "title": "Having finished… Причастные обороты",
+      "topic": "Participle clauses",
+      "grammarRef": "participle-clauses",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "c1-u3-l2",
+      "title": "It is said that… get-пассив и безличные конструкции",
+      "topic": "get-passive and impersonal passive",
+      "grammarRef": "passive-voice",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "c1-u3-l3",
+      "title": "Science and research. Язык научных исследований",
+      "topic": "Passive in academic and science texts",
+      "grammarRef": "passive-voice",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "c1-u4",
+    "title": "Certainty and doubt. Уверенность и сомнение",
+    "description": "Учимся точно выражать степень уверенности, осторожно формулировать мысли и вести деловые переговоры.",
+    "file": "c1/c1-u04",
+    "lessons": [
+     {
+      "id": "c1-u4-l1",
+      "title": "Bound to, likely to, needn't have",
+      "topic": "Degrees of certainty",
+      "grammarRef": "modal-perfects",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "c1-u4-l2",
+      "title": "Hedging: seem, tend, arguably",
+      "topic": "Hedging",
+      "grammarRef": "hedging",
+      "exercises": 12,
+      "words": 11
+     },
+     {
+      "id": "c1-u4-l3",
+      "title": "Negotiations and business English",
+      "topic": "Hedging in negotiations",
+      "grammarRef": "hedging",
+      "exercises": 12,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "c1-u5",
+    "title": "Lexis. Лексика продвинутого уровня",
+    "description": "Коллокации, фразовые глаголы и идиомы — то, что делает речь по-настоящему естественной.",
+    "file": "c1/c1-u05",
+    "lessons": [
+     {
+      "id": "c1-u5-l1",
+      "title": "Collocations",
+      "topic": "Collocations",
+      "grammarRef": "collocations",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "c1-u5-l2",
+      "title": "Advanced phrasal verbs",
+      "topic": "Phrasal verbs",
+      "grammarRef": "phrasal-verbs",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "c1-u5-l3",
+      "title": "Idioms in conversation",
+      "topic": "Idioms",
+      "grammarRef": "idioms",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "c1-u6",
+    "title": "Academic style. Академический стиль",
+    "description": "Номинализация, связность текста и умение переключаться между формальным и неформальным регистром.",
+    "file": "c1/c1-u06",
+    "lessons": [
+     {
+      "id": "c1-u6-l1",
+      "title": "Nominalization",
+      "topic": "Nominalization",
+      "grammarRef": "nominalisation",
+      "exercises": 12,
+      "words": 11
+     },
+     {
+      "id": "c1-u6-l2",
+      "title": "Cohesion: whereas, nonetheless",
+      "topic": "Linking words",
+      "grammarRef": "linking-words",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "c1-u6-l3",
+      "title": "Register: formal and informal",
+      "topic": "Register",
+      "grammarRef": "register",
+      "exercises": 12,
+      "words": 12
      }
     ]
    }

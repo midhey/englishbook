@@ -1,460 +1,543 @@
 import type { Unit } from '../../schema';
 
 const unit: Unit = {
-  id: "c1-u1",
-  title: "Emphasis and style",
-  description: "Инверсия после отрицательных наречий, вынос слов вперёд и маркеры, которые организуют мысль.",
+  id: 'c1-u1',
+  title: 'Emphasis. Акцент и выразительность',
+  description: 'Учимся расставлять акценты: инверсия после отрицательных наречий, cleft-предложения, вынос слов в начало и маркеры, которые ведут разговор.',
   lessons: [
     {
-      id: "c1-u1-l1",
-      title: "Inversion after negative adverbials",
-      topic: "Inversion",
-      grammarRef: "inversion",
-      theory: "В формальной и письменной речи, а также в яркой устной, мы выносим отрицательное или ограничительное выражение в начало предложения. Тогда за ним **меняется порядок слов**: вспомогательный (или модальный) глагол встаёт перед подлежащим, как в вопросе. Смысл тот же, но фраза звучит сильнее и торжественнее.\n\nПосле таких выражений нужна инверсия:\n- **Never / Rarely / Seldom / Little** — Never have I seen such a quiet city.\n- **Not only … (but also)** — Not only did she finish early, but she also helped the others.\n- **No sooner … than / Hardly (Scarcely) … when** — No sooner had we sat down than the lights went out.\n- **Only after / Only when / Not until** — Only after the results came out did he understand the problem.\n- **Under no circumstances / On no account / At no point** — Under no circumstances should the door be left open.\n\n**Как строить.** Если в обычном предложении нет вспомогательного глагола, добавляем do / does / did: She rarely complains → Rarely does she complain. С Present Perfect и Past Perfect переставляем have / had: Never had I felt so lost.\n\n**Частая ловушка.** Инверсия касается только главной части. В предложении Not until the guests had left did she notice the window обратный порядок слов стоит во второй части (did she notice), а не в придаточной (the guests had left).\n\nНе злоупотребляй: одна-две такие конструкции в тексте создают эффект, десять подряд звучат как пародия на викторианский роман.",
+      id: 'c1-u1-l1',
+      title: 'Never have I… Инверсия после отрицательных наречий',
+      topic: 'Inversion after negative adverbials',
+      grammarRef: 'inversion',
+      theory:
+        'Когда хочется подчеркнуть, что что-то бывает редко, никогда или только при особом условии, это слово выносят в начало предложения. Тогда в главной части меняется порядок слов: вспомогательный или модальный глагол встаёт перед подлежащим — как в вопросе. Смысл тот же, но фраза звучит сильнее, торжественнее или драматичнее.\n\nИнверсия нужна после:\n- **Never / Rarely / Seldom** — Never have I seen such chaos.\n- **Little** (= совсем не) — Little did we know what was coming.\n- **Not only … but also** — Not only did she win, but she also broke the record.\n- **No sooner … than / Hardly (Scarcely) … when** — No sooner had I sat down than the phone rang.\n- **Only when / Only after / Not until** — Only when it rained did we notice the leak.\n- **Under no circumstances / On no account / At no point** — On no account should you sign it.\n\n**Как строить.** Если в предложении есть вспомогательный глагол (have, be, will, can, should), ставим его перед подлежащим. Если нет — добавляем do / does / did, а смысловой глагол возвращаем в начальную форму: She rarely complains → Rarely **does she complain**.\n\n**Типичная ошибка.** По-русски мы просто переставляем слова: «Никогда я не видел…». В английском Never I have seen — ошибка, нужно Never **have I** seen. Вторая ловушка: с Only when / Not until инверсия стоит в главной части, а не в придаточной: Not until the guests left **did she notice** the mess.\n\nВ разговоре инверсия звучит как лёгкий театр: хороша для яркого рассказа или шутки, но не для каждой фразы.',
       examples: [
-        [
-          "Never have I seen such a quiet city.",
-          "Никогда я не видел такого тихого города."
-        ],
-        [
-          "Not only did she finish early, but she also helped the others.",
-          "Она не только закончила раньше, но и помогла остальным."
-        ],
-        [
-          "Hardly had we sat down when the lights went out.",
-          "Мы едва успели сесть, как погас свет."
-        ],
-        [
-          "Only after the results came out did he understand the problem.",
-          "Лишь когда вышли результаты, он понял проблему."
-        ],
-        [
-          "Under no circumstances should the door be left open.",
-          "Ни при каких обстоятельствах дверь не должна оставаться открытой."
-        ],
-        [
-          "Rarely does a film manage to be both funny and honest.",
-          "Редко когда фильму удаётся быть одновременно смешным и честным."
-        ]
+        ['Never have I felt so welcome in a new place.', 'Никогда ещё мне не было так уютно на новом месте.'],
+        ['Rarely does Martin admit that he was wrong.', 'Мартин редко признаёт, что был неправ.'],
+        ['Not only did the plan work, but it also saved money.', 'План не только сработал, но и сэкономил деньги.'],
+        ['No sooner had we left than it started to pour.', 'Не успели мы выйти, как полил дождь.'],
+        ['Only after the meeting did I understand the risk.', 'Только после встречи я понял, насколько это рискованно.'],
+        ['Little did she know that the letter would change her life.', 'Она и не подозревала, что письмо изменит её жизнь.'],
+        ['Under no circumstances should you share your password.', 'Ни при каких обстоятельствах не сообщай никому свой пароль.'],
       ],
       vocab: [
-        {
-          word: "seldom",
-          translation: "редко",
-          example: "Seldom do you meet someone so generous with their time."
-        },
-        {
-          word: "scarcely",
-          translation: "едва, с трудом",
-          example: "Scarcely had the speech begun when people started to leave."
-        },
-        {
-          word: "on no account",
-          translation: "ни в коем случае",
-          example: "On no account must you open the package before Friday."
-        },
-        {
-          word: "at no point",
-          translation: "ни в какой момент",
-          example: "At no point did the manager admit that the plan had failed."
-        },
-        {
-          word: "unprecedented",
-          translation: "беспрецедентный",
-          example: "Never has the city faced such an unprecedented heatwave."
-        },
-        {
-          word: "commendable",
-          translation: "похвальный",
-          example: "Not only was her effort commendable, it was also remarkably consistent."
-        },
-        {
-          word: "to cast doubt on",
-          translation: "ставить под сомнение",
-          example: "The new evidence casts doubt on the original findings."
-        },
-        {
-          word: "to take for granted",
-          translation: "считать само собой разумеющимся",
-          example: "Rarely do we stop to think how much we take for granted."
-        }
+        { word: 'seldom', ipa: '/ˈseldəm/', translation: 'редко', example: 'Seldom do we get such clear skies in November.' },
+        { word: 'scarcely', ipa: '/ˈskersli/', translation: 'едва', example: 'Scarcely had the game started when it began to snow.' },
+        { word: 'on no account', ipa: '/ˌɑːn noʊ əˈkaʊnt/', translation: 'ни в коем случае', example: 'On no account should the medicine be given to children.' },
+        { word: 'under no circumstances', ipa: '/ˌʌndər noʊ ˈsɜːrkəmstænsɪz/', translation: 'ни при каких обстоятельствах', example: 'Under no circumstances will we accept late applications.' },
+        { word: 'no sooner … than', ipa: '/noʊ ˈsuːnər … ðæn/', translation: 'не успел…, как', example: 'No sooner had I paid than I saw it cheaper online.' },
+        { word: 'little did I know', ipa: '/ˈlɪtl dɪd aɪ ˈnoʊ/', translation: 'я и не подозревал', example: 'Little did I know that we would end up working together.' },
+        { word: 'unprecedented', ipa: '/ʌnˈpresɪdentɪd/', translation: 'беспрецедентный, небывалый', example: 'The town saw an unprecedented number of tourists this summer.' },
+        { word: 'breakthrough', ipa: '/ˈbreɪkθruː/', translation: 'прорыв', example: 'The new battery could be a real breakthrough.' },
+        { word: 'overlook', ipa: '/ˌoʊvərˈlʊk/', translation: 'упустить из виду, не заметить', example: 'We overlooked one small detail in the contract.' },
+        { word: 'remarkable', ipa: '/rɪˈmɑːrkəbl/', translation: 'поразительный, замечательный', example: 'She made a remarkable recovery after the accident.' },
+        { word: 'grasp', ipa: '/ɡræsp/', translation: 'осознать, ухватить суть', example: 'It took me a while to grasp what had really happened.' },
+        { word: 'fall apart', ipa: '/ˌfɑːl əˈpɑːrt/', translation: 'развалиться, пойти прахом', example: 'The whole deal fell apart at the last minute.' },
       ],
+      dialogue: {
+        title: 'The presentation that went wrong',
+        context: 'Коллеги Мира и Дэниел обсуждают презентацию для клиентов, во время которой всё пошло не по плану.',
+        lines: [
+          { speaker: 'Mira', text: 'Well, that was a disaster. Never have I seen a projector die so dramatically.', translation: 'Ну и катастрофа. Никогда не видела, чтобы проектор умирал так эффектно.' },
+          { speaker: 'Daniel', text: 'Not only did the projector fail, but the microphone cut out too.', translation: 'Мало того что сломался проектор, так ещё и микрофон отключился.' },
+          { speaker: 'Mira', text: 'And yet the clients stayed. Rarely do people sit through a talk with no slides.', translation: 'И всё же клиенты остались. Редко кто высиживает доклад без слайдов.' },
+          { speaker: 'Daniel', text: 'Only when you started drawing on the whiteboard did they really relax.', translation: 'По-настоящему они расслабились, только когда ты начала рисовать на доске.' },
+          { speaker: 'Mira', text: "Little did they know I'd never drawn a chart by hand before.", translation: 'Они и не подозревали, что я никогда раньше не рисовала графики от руки.' },
+          { speaker: 'Daniel', text: 'Seriously? Well, under no circumstances should you tell them that.', translation: 'Серьёзно? Ну, ни в коем случае им об этом не говори.' },
+          { speaker: 'Mira', text: 'No sooner had we finished than they asked for a second meeting.', translation: 'Не успели мы закончить, как они попросили о второй встрече.' },
+          { speaker: 'Daniel', text: 'So the disaster was actually a breakthrough. Remind me to break the projector next time.', translation: 'Значит, катастрофа обернулась прорывом. Напомни мне в следующий раз сломать проектор.' },
+        ],
+      },
       exercises: [
         {
-          id: "e1",
-          type: "choice",
-          prompt: "___ had she opened the door than the cat dashed in.",
-          options: [
-            "No sooner",
-            "Hardly",
-            "Not only",
-            "Only then"
-          ],
-          answer: 0,
-          explanation: "Пара «no sooner … than» (едва … как) требует than; «hardly» сочетается с when."
-        },
-        {
-          id: "e2",
-          type: "choice",
-          prompt: "Which sentence is correct?",
-          options: [
-            "Never I have felt so relieved.",
-            "Never have I felt so relieved.",
-            "Never I did feel so relieved.",
-            "Never have felt I so relieved."
-          ],
+          id: 'e1',
+          type: 'choice',
+          prompt: '___ had the guests arrived than the power went out.',
+          options: ['Seldom', 'No sooner', 'Not only', 'Only then'],
           answer: 1,
-          explanation: "После Never вспомогательный глагол стоит перед подлежащим: have I felt."
+          explanation: 'Пара no sooner … than: «не успели…, как». Seldom и Not only не сочетаются с than.',
         },
         {
-          id: "e3",
-          type: "gap",
-          prompt: "Not until the guests had left ___ she notice the broken window.",
-          answers: [
-            "did"
-          ],
-          hint: "Past Simple, вспомогательный глагол",
-          explanation: "Инверсия во второй части: did she notice."
+          id: 'e2',
+          type: 'choice',
+          prompt: 'Which sentence is correct?',
+          options: ['Never I have felt so nervous.', 'Never I felt so nervous.', 'Never have I felt so nervous.', 'Never did I felt so nervous.'],
+          answer: 2,
+          explanation: 'После Never вспомогательный глагол встаёт перед подлежащим: have I felt. С did смысловой глагол стоит в начальной форме (did I feel), а не felt.',
         },
         {
-          id: "e4",
-          type: "gap",
-          prompt: "Rarely ___ a politician admit a mistake so openly.",
-          answers: [
-            "does"
-          ],
-          hint: "Present Simple, третье лицо"
+          id: 'e3',
+          type: 'choice',
+          prompt: 'Not until the train had left ___ that her bag was still on the platform.',
+          options: ['did Anna realize', 'Anna realized', 'had realized Anna', 'Anna did realize'],
+          answer: 0,
+          explanation: 'С Not until инверсия стоит в главной части: did Anna realize. Придаточное (the train had left) остаётся с прямым порядком.',
         },
         {
-          id: "e5",
-          type: "order",
-          prompt: "Собери предложение.",
-          answer: "Only after midnight did the storm begin to ease.",
-          distractors: [
-            "does",
-            "had"
-          ]
+          id: 'e4',
+          type: 'gap',
+          prompt: 'Rarely ___ she complain, even when the work is exhausting.',
+          answers: ['does'],
+          hint: 'вспомогательный глагол Present Simple',
+          explanation: 'В обычном предложении вспомогательного нет (She rarely complains), поэтому после Rarely добавляем does.',
         },
         {
-          id: "e6",
-          type: "match",
-          prompt: "Сопоставь выражения с переводом.",
+          id: 'e5',
+          type: 'gap',
+          prompt: 'Only after the third attempt ___ the engineers find the fault.',
+          answers: ['did'],
+          hint: 'нужная форма do',
+          explanation: 'Прошедшее время без вспомогательного глагола: после Only after добавляем did, а find остаётся в начальной форме.',
+        },
+        {
+          id: 'e6',
+          type: 'gap',
+          prompt: 'Under no circumstances ___ passengers leave their bags unattended.',
+          answers: ['should'],
+          hint: 'модальный глагол: «следует»',
+          explanation: 'Under no circumstances should + подлежащее + глагол: «ни при каких обстоятельствах не следует…». Отрицание уже в начале, not не нужно.',
+        },
+        {
+          id: 'e7',
+          type: 'order',
+          prompt: 'Собери предложение: «Редко у нас бывали такие продуктивные встречи».',
+          answer: 'Seldom have we had such a productive meeting.',
+          distractors: ['did'],
+        },
+        {
+          id: 'e8',
+          type: 'order',
+          prompt: 'Собери предложение: «Он не только извинился, но и заплатил за ущерб».',
+          answer: 'Not only did he apologize, but he also paid for the damage.',
+          distractors: ['has'],
+        },
+        {
+          id: 'e9',
+          type: 'match',
+          prompt: 'Соедини выражение с переводом.',
           pairs: [
-            [
-              "no sooner … than",
-              "едва … как"
-            ],
-            [
-              "on no account",
-              "ни в коем случае"
-            ],
-            [
-              "not until",
-              "только после того как"
-            ],
-            [
-              "little did I know",
-              "я и не подозревал"
-            ],
-            [
-              "seldom",
-              "редко"
-            ]
-          ]
-        },
-        {
-          id: "e7",
-          type: "listen",
-          audio: "So, how was the interview? Honestly, I'm not sure. Not only did they keep me waiting for forty minutes, but nobody apologised either. Oh dear. And then, no sooner had I started my presentation than the manager's phone rang. He answered it. Never have I felt so ignored.",
-          prompt: "How does the speaker most likely feel about the interview?",
-          options: [
-            "Disrespected",
-            "Excited",
-            "Relieved",
-            "Confused"
+            ['Seldom', 'редко'],
+            ['Little did I know', 'я и не подозревал'],
+            ['On no account', 'ни в коем случае'],
+            ['No sooner … than', 'не успел…, как'],
+            ['Not until', 'только когда, не раньше чем'],
           ],
-          answer: 0
         },
         {
-          id: "e8",
-          type: "dictation",
-          audio: "Never before had she felt so completely at home."
+          id: 'e10',
+          type: 'listen',
+          audio: "Hardly had Leo started his speech when someone's phone began to ring.",
+          prompt: 'Когда зазвонил телефон?',
+          options: ['В конце речи Лео', 'Сразу после того, как Лео начал говорить', 'Ещё до речи', 'Телефон так и не зазвонил'],
+          answer: 1,
         },
         {
-          id: "e9",
-          type: "speak",
-          phrase: "Rarely do we get a chance like this.",
-          translation: "Нам редко выпадает такой шанс."
+          id: 'e11',
+          type: 'dictation',
+          audio: 'Rarely do we get a second chance like this.',
         },
         {
-          id: "e10",
-          type: "reading",
-          title: "The tyranny of the instant reply",
-          passage: "There was a time when a letter could sit on the hall table for three days without anyone feeling guilty. Not any more. Rarely does a message now arrive without an invisible stopwatch attached to it, and seldom do we stop to ask who started the clock. I have a colleague, a capable man, who apologises if he takes more than an hour to answer an email. An hour! Never have I seen anyone so thoroughly trained by a machine.\n\nThe strange thing is that nobody actually demands this speed. Not once has a client told me that my reply was too slow, yet I catch myself composing answers at red lights and in queues, as if my worth depended on it. Only when I switched off my notifications for a week did I notice how much of my attention had been rented out to strangers. At no point during that week did anything terrible happen. A few people were mildly surprised; one was relieved.\n\nNone of this is to say that speed is always the enemy. In a real emergency, a quick answer is worth more than a perfect one. But no sooner do we treat every message as an emergency than genuine emergencies become impossible to recognise. Little did the inventors of email imagine that we would use it to turn conversation into a race. Perhaps the radical act, these days, is simply to answer tomorrow.",
+          id: 'e12',
+          type: 'speak',
+          phrase: 'Not only is it cheaper, but it is also faster.',
+          translation: 'Это не только дешевле, но и быстрее.',
+        },
+        {
+          id: 'e13',
+          type: 'choice',
+          prompt: 'She had no idea the shop was closing. → Little ___',
+          options: ['she knew the shop was closing.', 'knew she the shop was closing.', 'she did know the shop was closing.', 'did she know the shop was closing.'],
+          answer: 3,
+          explanation: 'Little в значении «совсем не» требует инверсии с did: Little did she know…',
+        },
+        {
+          id: 'e14',
+          type: 'reading',
+          title: 'The night the village went dark',
+          passage:
+            'Rarely does anything unusual happen in Brindle, a village of four hundred people at the end of a long valley road. So when a storm knocked out the power last February, nobody was prepared. No sooner had the lights gone out than the phone network failed as well. Not only were families without heating, but the only road to town was blocked by a fallen tree.\n\nWhat happened next surprised everyone, including the villagers themselves. Within an hour, the owner of the bakery had opened her doors and lit the old wood-fired oven she had not used in years. Little did she know that half the village would spend the night there. Neighbors who had barely spoken in a decade sat side by side, sharing blankets and bread.\n\nOnly when the engineers arrived the next afternoon did people begin to drift home. Some of them, oddly, seemed reluctant to leave. Never before, one elderly farmer said, had he heard so many stories about his own street.\n\nThe council has since bought a generator for the village hall. Under no circumstances, it says, will residents be left in the cold again. Still, many in Brindle hope the bakery oven will be lit every winter, storm or no storm.',
           questions: [
             {
-              prompt: "What is the writer's main argument?",
-              options: [
-                "Email should be banned from workplaces.",
-                "The pressure to reply instantly is mostly self-imposed and does us little good.",
-                "Clients expect much faster replies than before.",
-                "Slow replies are always more professional."
-              ],
-              answer: 1
+              prompt: 'Why was the storm worse than usual for the village?',
+              options: ['The bakery was closed', 'The phones and the road were cut off as well as the power', 'The engineers refused to come'],
+              answer: 1,
             },
             {
-              prompt: "Why does the writer describe his colleague?",
-              options: [
-                "To criticise a lazy employee",
-                "To show how thoroughly people have been conditioned to hurry",
-                "To praise an excellent worker",
-                "To prove that emails are urgent"
-              ],
-              answer: 1
+              prompt: '"Little did she know that half the village would spend the night there" means that the baker…',
+              options: ['did not expect so many people to come', 'knew exactly who would come', 'wanted to close early'],
+              answer: 0,
             },
             {
-              prompt: "What does \"the radical act\" in the last sentence suggest about the writer's tone?",
-              options: [
-                "Angry and bitter",
-                "Gently provocative and a little ironic",
-                "Completely neutral",
-                "Nostalgic and sad"
-              ],
-              answer: 1
-            }
-          ]
-        }
+              prompt: 'How did some villagers feel when the power came back?',
+              options: ['They were angry with the council', 'They were glad to get away from the bakery', 'They were in no hurry to go home'],
+              answer: 2,
+            },
+          ],
+        },
       ],
       summary: [
-        "Отрицательное или ограничительное выражение в начале фразы вызывает инверсию: Never have I…, Not only did she…",
-        "Нет вспомогательного глагола — добавь do / does / did; с perfect переставляй have / had.",
-        "Используй приём точечно: две-три конструкции на текст, иначе звучит искусственно."
-      ]
+        'После never, rarely, seldom, little, not only, only when, not until, no sooner, under no circumstances — инверсия: вспомогательный глагол перед подлежащим.',
+        'Нет вспомогательного — добавь do / does / did: Rarely does she complain.',
+        'С only when / not until инверсия только в главной части.',
+        'Пары: no sooner … than, hardly / scarcely … when.',
+      ],
     },
     {
-      id: "c1-u1-l2",
-      title: "Fronting and discourse markers",
-      topic: "Fronting and discourse markers",
-      theory: "**Fronting** — это вынос слова или группы слов в начало предложения, чтобы подчеркнуть его или связать с предыдущей мыслью. Английский порядок слов жёсткий, поэтому такой вынос сразу заметен и придаёт речи стиль.\n\nОсновные модели:\n- **So + прилагательное + глагол + подлежащее … that** — So exhausted was she that she fell asleep standing up.\n- **Such + be + существительное … that** — Such was the noise that nobody heard the alarm.\n- **Прилагательное / наречие + as + подлежащее + глагол** (уступка) — Strange as it may seem, I enjoyed the delay.\n- **Место + глагол + подлежащее** — Beside the window stood an old oak desk. Здесь подлежащее идёт после глагола.\n\nВторая половина урока — **discourse markers**, слова, которые показывают, как связаны мысли:\n- **Admittedly** — признаю, что… (уступка)\n- **That said / Mind you** — тем не менее, правда, надо сказать (поворот в мысли)\n- **By and large** — в целом, по большей части\n- **To put it bluntly** — если говорить прямо\n- **A case in point** — показательный пример\n\nМаркеры работают как дорожные знаки: Admittedly, … That said, … позволяют сначала уступить собеседнику, а затем вернуть разговор в свою сторону. Это признак зрелой аргументации, поэтому такие слова так любят в эссе и на собеседованиях.\n\nПроверь себя: после вынесенного слова должен быть слышен «вопросный» порядок (was she, stood a desk). Если его нет, фразу стоит перестроить.",
+      id: 'c1-u1-l2',
+      title: 'What I need is… Cleft-предложения',
+      topic: 'Cleft sentences',
+      grammarRef: 'cleft-sentences',
+      theory:
+        'По-русски акцент ставят интонацией или словами «именно», «вот что», «как раз»: «Мне нужен **именно** отдых». В английском порядок слов жёстче, поэтому важную часть выделяют, «расщепляя» предложение на две. Это и есть cleft (от cleave — раскалывать).\n\n**It-cleft:** It is / was + выделенная часть + who / that + остальное.\n- Anna broke the vase → It was **Anna** who broke the vase (а не кто-то другой).\n- The noise bothers me → It\'s **the noise** that bothers me.\nДля людей — who или that, для всего остального — that. Which здесь обычно не используется.\n\n**Wh-cleft:** What + подлежащее + глагол + is / was + выделенная часть.\n- I need a break → What I need **is a break**.\n- What happened was that the car broke down.\n- Если выделяем действие: What she did **was (to) call** the police.\n\n**Похожие конструкции:** All I want is… (всё, что мне нужно, — это…), The thing that… is…, The reason (why) I called is that…, The person who… is…\n\n**Типичные ошибки русскоговорящих:**\n- пропускают глагол be: What I need a break → What I need **is** a break;\n- ставят лишнее it: What I need it is… — неверно;\n- пишут which вместо who: It was Kate which… → It was Kate **who**…\n\nПосле What-части обычно идёт is, даже если дальше множественное: What we need is more people.',
       examples: [
-        [
-          "So exhausted was she that she fell asleep standing up.",
-          "Она так устала, что заснула стоя."
-        ],
-        [
-          "Such was the noise that nobody heard the alarm.",
-          "Шум был такой, что никто не услышал сигнал тревоги."
-        ],
-        [
-          "Strange as it may seem, I actually enjoyed the delay.",
-          "Как ни странно, задержка мне даже понравилась."
-        ],
-        [
-          "Admittedly, the plan is risky; that said, doing nothing is riskier.",
-          "Признаю, план рискованный; но бездействие ещё рискованнее."
-        ],
-        [
-          "Beside the window stood an old oak desk.",
-          "У окна стоял старый дубовый стол."
-        ],
-        [
-          "By and large, the staff were happy with the changes.",
-          "В целом сотрудники остались довольны переменами."
-        ]
+        ['What I need right now is a cup of strong coffee.', 'Сейчас мне нужна именно чашка крепкого кофе.'],
+        ['It was Oliver who found the mistake, not me.', 'Ошибку нашёл Оливер, а не я.'],
+        ["It's the commute that I hate, not the job itself.", 'Меня бесит дорога на работу, а не сама работа.'],
+        ['What happened was that nobody read the email.', 'Случилось вот что: никто не прочитал письмо.'],
+        ['All I did was ask a simple question.', 'Я всего лишь задал простой вопрос.'],
+        ['The reason I called is that I need your advice.', 'Я звоню потому, что мне нужен твой совет.'],
       ],
       vocab: [
-        {
-          word: "admittedly",
-          translation: "признаться, надо признать",
-          example: "Admittedly, I should have asked before borrowing the car."
-        },
-        {
-          word: "that said",
-          translation: "тем не менее",
-          example: "The food was average; that said, the view was unforgettable."
-        },
-        {
-          word: "mind you",
-          translation: "впрочем, правда",
-          example: "It rained all week. Mind you, we spent most of it indoors anyway."
-        },
-        {
-          word: "by and large",
-          translation: "в целом, по большей части",
-          example: "By and large, people prefer a straight answer."
-        },
-        {
-          word: "to put it bluntly",
-          translation: "если говорить прямо",
-          example: "To put it bluntly, the project is out of money."
-        },
-        {
-          word: "a case in point",
-          translation: "показательный пример",
-          example: "The old bridge is a case in point: nobody maintained it for decades."
-        },
-        {
-          word: "for what it's worth",
-          translation: "за что купил, за что продаю",
-          example: "For what it's worth, I think you made the right call."
-        },
-        {
-          word: "all things considered",
-          translation: "учитывая всё",
-          example: "All things considered, the trip went remarkably smoothly."
-        }
+        { word: 'get on someone\'s nerves', ipa: '/ɡet ɑːn ˈsʌmwʌnz ˈnɜːrvz/', translation: 'действовать кому-то на нервы', example: 'His constant humming really gets on my nerves.' },
+        { word: 'point out', ipa: '/ˌpɔɪnt ˈaʊt/', translation: 'указать, обратить внимание', example: 'She pointed out that the numbers did not add up.' },
+        { word: 'priority', ipa: '/praɪˈɔːrəti/', translation: 'приоритет', example: 'Safety is our top priority.' },
+        { word: 'stand out', ipa: '/ˌstænd ˈaʊt/', translation: 'выделяться', example: 'Her application stood out from all the others.' },
+        { word: 'misunderstanding', ipa: '/ˌmɪsʌndərˈstændɪŋ/', translation: 'недоразумение', example: 'It was just a misunderstanding about the date.' },
+        { word: 'clarify', ipa: '/ˈklerəfaɪ/', translation: 'прояснить, уточнить', example: 'Could you clarify what you mean by "soon"?' },
+        { word: 'crucial', ipa: '/ˈkruːʃl/', translation: 'решающий, ключевой', example: 'The first five minutes of an interview are crucial.' },
+        { word: 'genuinely', ipa: '/ˈdʒenjuɪnli/', translation: 'искренне, по-настоящему', example: 'I was genuinely surprised by the result.' },
+        { word: 'bother', ipa: '/ˈbɑːðər/', translation: 'беспокоить, раздражать', example: "It doesn't bother me if you work late." },
+        { word: 'feedback', ipa: '/ˈfiːdbæk/', translation: 'обратная связь, отзыв', example: 'We got very useful feedback from the first users.' },
+        { word: 'take credit for', ipa: '/teɪk ˈkredɪt fɔːr/', translation: 'присвоить себе заслугу', example: 'He always takes credit for other people\'s ideas.' },
+        { word: 'deadline', ipa: '/ˈdedlaɪn/', translation: 'крайний срок, дедлайн', example: 'The deadline for the report is Friday noon.' },
       ],
+      dialogue: {
+        title: 'Who did the work?',
+        context: 'Прия расстроена после совещания. Её коллега Том пытается понять, в чём дело.',
+        lines: [
+          { speaker: 'Tom', text: 'You look annoyed. Is it the deadline?', translation: 'Ты какая-то раздражённая. Из-за сроков?' },
+          { speaker: 'Priya', text: "It isn't the deadline that bothers me. It's the way Mark took credit for our report.", translation: 'Меня беспокоят не сроки. Меня злит то, как Марк присвоил себе наш отчёт.' },
+          { speaker: 'Tom', text: 'So what he did was present it as his own idea?', translation: 'То есть он выдал его за свою идею?' },
+          { speaker: 'Priya', text: "Exactly. What I'd like is a chance to clarify who did what.", translation: 'Именно. Мне бы хотелось прояснить, кто что сделал.' },
+          { speaker: 'Tom', text: 'Maybe it was a misunderstanding. All he said was "our team".', translation: 'Может, это недоразумение. Он ведь сказал только «наша команда».' },
+          { speaker: 'Priya', text: 'The thing that gets on my nerves is that he never mentions names.', translation: 'Меня бесит как раз то, что он никогда не называет имён.' },
+          { speaker: 'Tom', text: 'Then what you should do is ask for feedback in writing. That way everyone\'s work stands out.', translation: 'Тогда попроси письменный отзыв. Так будет видно работу каждого.' },
+          { speaker: 'Priya', text: "It was you who suggested that last time, wasn't it? Fine, I'll do it.", translation: 'Это ведь ты предлагал так сделать в прошлый раз? Ладно, сделаю.' },
+        ],
+      },
       exercises: [
         {
-          id: "e1",
-          type: "choice",
-          prompt: "___ was the demand that the tickets sold out within an hour.",
-          options: [
-            "Such",
-            "So",
-            "Very",
-            "Too"
-          ],
+          id: 'e1',
+          type: 'choice',
+          prompt: '___ I need right now is a long weekend.',
+          options: ['That', 'What', 'Which', 'It'],
+          answer: 1,
+          explanation: 'Wh-cleft начинается с What: What I need is… That и Which так не используются.',
+        },
+        {
+          id: 'e2',
+          type: 'choice',
+          prompt: 'It was my sister ___ found the keys, not me.',
+          options: ['who', 'which', 'what', 'whose'],
           answer: 0,
-          explanation: "Such + be + существительное (the demand): Such was the demand that…"
+          explanation: 'В it-cleft о человеке — who (или that). Which — для вещей, what здесь невозможно.',
         },
         {
-          id: "e2",
-          type: "choice",
-          prompt: "The hotel was lovely. ___, the breakfast was a bit disappointing.",
-          options: [
-            "That said",
-            "Therefore",
-            "As a result",
-            "Likewise"
-          ],
-          answer: 0,
-          explanation: "That said вводит оговорку, смягчающую предыдущую мысль."
+          id: 'e3',
+          type: 'choice',
+          prompt: 'Which sentence is correct?',
+          options: ['What we need it is more time.', 'That we need is more time.', 'What we need more time.', 'What we need is more time.'],
+          answer: 3,
+          explanation: 'Нужна связка is и никакого лишнего it: What we need is more time.',
         },
         {
-          id: "e3",
-          type: "gap",
-          prompt: "So tired ___ he that he forgot his own address.",
-          answers: [
-            "was"
-          ],
-          hint: "глагол to be, прошедшее время"
+          id: 'e4',
+          type: 'gap',
+          prompt: 'What she did ___ call the police immediately.',
+          answers: ['was'],
+          hint: 'глагол to be',
+          explanation: 'What she did was (to) call… — выделяем действие. Связка в прошедшем времени, потому что did.',
         },
         {
-          id: "e4",
-          type: "gap",
-          prompt: "Tempting ___ it was, I turned the offer down.",
-          answers: [
-            "as"
-          ],
-          explanation: "Adjective + as + подлежащее + глагол: уступительный оборот («как ни заманчиво это было»)."
+          id: 'e5',
+          type: 'gap',
+          prompt: 'It ___ in Lisbon that they first met.',
+          answers: ['was'],
+          hint: 'to be в прошедшем времени',
+          explanation: 'It-cleft о прошлом событии: It was … that …',
         },
         {
-          id: "e5",
-          type: "order",
-          prompt: "Собери предложение.",
-          answer: "Such was her talent that nobody doubted she would succeed.",
-          distractors: [
-            "so",
-            "is"
-          ]
+          id: 'e6',
+          type: 'gap',
+          prompt: 'The reason ___ I called is that I need your advice.',
+          answers: ['why', 'that'],
+          hint: 'союзное слово после reason',
+          explanation: 'The reason why / that I called is that… Можно и вовсе без союза: The reason I called…',
         },
         {
-          id: "e6",
-          type: "match",
-          prompt: "Сопоставь маркеры с функцией.",
+          id: 'e7',
+          type: 'order',
+          prompt: 'Собери предложение: «Меня раздражает именно постоянный шум».',
+          answer: 'What annoys me is the constant noise.',
+          distractors: ['it'],
+        },
+        {
+          id: 'e8',
+          type: 'order',
+          prompt: 'Собери предложение: «Принтер починил именно Дэниел».',
+          answer: 'It was Daniel who fixed the printer.',
+          distractors: ['which'],
+        },
+        {
+          id: 'e9',
+          type: 'match',
+          prompt: 'Соедини предложение с переводом.',
           pairs: [
-            [
-              "admittedly",
-              "признаю (уступка)"
-            ],
-            [
-              "that said",
-              "тем не менее"
-            ],
-            [
-              "by and large",
-              "в целом"
-            ],
-            [
-              "to put it bluntly",
-              "если говорить прямо"
-            ],
-            [
-              "a case in point",
-              "показательный пример"
-            ]
-          ]
-        },
-        {
-          id: "e7",
-          type: "listen",
-          audio: "The new gallery is, by and large, impressive. Admittedly, the entrance fee is steep, and the café is overpriced. That said, so powerful is the main exhibition that most visitors forget about both. Mind you, I went on a quiet Tuesday. On a crowded weekend, I suspect, I'd have been far less forgiving.",
-          prompt: "What can we infer about the speaker's visit?",
-          options: [
-            "It was made more pleasant by the lack of crowds.",
-            "The speaker was annoyed by the exhibition.",
-            "The speaker visited on a busy weekend.",
-            "The speaker thinks the café is excellent."
+            ['What I need is sleep.', 'Мне нужен именно сон.'],
+            ['It was Kate who called.', 'Звонила именно Кейт.'],
+            ['All I did was ask.', 'Я всего лишь спросил.'],
+            ['What happened was that the car broke down.', 'Случилось вот что: сломалась машина.'],
+            ['The thing that worries me is the cost.', 'Меня беспокоит вот что — цена.'],
           ],
-          answer: 0
         },
         {
-          id: "e8",
-          type: "dictation",
-          audio: "So convincing was his argument that nobody objected."
+          id: 'e10',
+          type: 'listen',
+          audio: "It wasn't the price that put me off. It was the terrible customer service.",
+          prompt: 'Что оттолкнуло говорящего?',
+          options: ['Цена', 'Плохое обслуживание', 'Долгая доставка', 'Качество товара'],
+          answer: 1,
         },
         {
-          id: "e9",
-          type: "speak",
-          phrase: "Strange as it may seem, I actually agree.",
-          translation: "Как ни странно, я на самом деле согласен."
+          id: 'e11',
+          type: 'dictation',
+          audio: 'What I love about this city is the light.',
         },
         {
-          id: "e10",
-          type: "reading",
-          title: "On being bad at small talk",
-          passage: "I have never been good at small talk. Put me in a room with strangers and a plate of lukewarm canapés, and I will find the one bookshelf and study it as though it held the secret of life. For years I treated this as a defect, something to be corrected like a limp. Tempting as it was to blame my upbringing, I accepted that the problem lay elsewhere: I simply could not see the point of conversations designed to say nothing.\n\nThen a friend, a retired nurse with a gift for putting people at ease, offered a different view. Small talk, she said, is not about information. It is a handshake made of words, a way of signalling that you mean no harm. So gentle is the content that nobody is expected to remember it; so important is the signal that its absence is noticed immediately.\n\nAdmittedly, I remain unconvinced that the weather deserves quite so much attention. That said, I have started to listen differently. Behind the remark about the traffic, there is often an invitation: a person testing whether I am safe to talk to. By and large, I now respond, and, to my surprise, the second or third exchange is frequently far more interesting than I expected. Mind you, I still check the bookshelf first. Old habits die hard, and some of them are worth keeping. A good book, after all, is the best conversation starter of all, provided someone else has read it.",
+          id: 'e12',
+          type: 'speak',
+          phrase: 'What we really need is a clear plan.',
+          translation: 'Что нам действительно нужно, так это чёткий план.',
+        },
+        {
+          id: 'e13',
+          type: 'choice',
+          prompt: 'The noise kept me awake (not the heat). Which sentence puts the emphasis on the noise?',
+          options: ['What kept me awake it was the noise.', 'It is the noise who kept me awake.', 'It was the noise that kept me awake.', 'It was the noise kept me awake that.'],
+          answer: 2,
+          explanation: 'It was + выделяемое + that + остальное. Who — только для людей; лишнее it во wh-cleft — ошибка.',
+        },
+        {
+          id: 'e14',
+          type: 'reading',
+          title: 'What customers actually want',
+          passage:
+            'When Inés Moreno took over a struggling bookshop in a quiet part of town, she assumed that what it needed was a bigger stock. She ordered hundreds of new titles, rearranged the shelves and waited. Sales barely moved.\n\nIt was a regular customer, a retired teacher called Walter, who finally pointed out the problem. “It isn\'t the books that keep people away,” he told her. “It\'s the fact that there\'s nowhere to sit.” What people wanted, it turned out, was not more choice but a reason to stay.\n\nSo Inés did something that her accountant considered reckless. She removed three whole shelves and put in a long wooden table, a kettle and a sign that said “Read before you buy.” What happened next surprised her. People began to linger for an hour or more, and the longer they stayed, the more they bought.\n\nToday the shop hosts reading groups twice a week. All Inés spends on advertising is the cost of a chalkboard outside the door. The thing she is proudest of, she says, is not the profit but the conversations she overhears between strangers. “What I learned,” she adds, “is that a bookshop is really about people, not products.”',
           questions: [
             {
-              prompt: "What changed the writer's attitude to small talk?",
-              options: [
-                "A book about conversation",
-                "A friend's explanation of its social purpose",
-                "A bad experience at a party",
-                "A job as a nurse"
-              ],
-              answer: 1
+              prompt: 'What did Inés first think the shop needed?',
+              options: ['Lower prices', 'More books', 'A café counter'],
+              answer: 1,
             },
             {
-              prompt: "What does the \"handshake made of words\" metaphor imply?",
-              options: [
-                "Small talk is formal and rigid.",
-                "Small talk mainly shows goodwill rather than passes on facts.",
-                "Small talk is physically tiring.",
-                "Small talk should be avoided."
-              ],
-              answer: 1
+              prompt: 'Who identified the real problem?',
+              options: ['Her accountant', 'A reading group', 'A regular customer'],
+              answer: 2,
             },
             {
-              prompt: "What is the overall tone of the text?",
-              options: [
-                "Bitter and defensive",
-                "Self-deprecating and good-humoured",
-                "Formal and academic",
-                "Angry and sarcastic"
-              ],
-              answer: 1
-            }
-          ]
-        }
+              prompt: 'What is Inés proudest of now?',
+              options: ['The conversations in the shop', 'The profit', 'The new wooden table'],
+              answer: 0,
+            },
+          ],
+        },
       ],
       summary: [
-        "So / Such / «adjective + as» выносят акцент вперёд и требуют инверсии: So tired was he…, Such was the noise…",
-        "Admittedly и That said позволяют уступить и тут же вернуть мысль в свою сторону.",
-        "By and large, to put it bluntly, a case in point — готовые блоки, которые делают аргументацию связной."
-      ]
-    }
-  ]
+        'It-cleft: It was Anna who / that… — выделяет человека, вещь, время или место.',
+        'Wh-cleft: What I need is… / What she did was (to) call… — выделяет то, что идёт после is.',
+        'Не теряй is и не добавляй лишнее it: What I need is a break.',
+        'Полезные родственники: All I want is…, The thing that…, The reason (why) … is that…',
+      ],
+    },
+    {
+      id: 'c1-u1-l3',
+      title: 'Strange as it may sound… Вынос в начало и маркеры дискурса',
+      topic: 'Fronting and discourse markers',
+      grammarRef: 'discourse-markers',
+      theory:
+        '**Вынос в начало (fronting).** В нейтральном предложении дополнение стоит после глагола. Если вынести его вперёд, получится контраст: Coffee I can live without; tea I can\'t. — «Без кофе обойдусь, а вот без чая нет». Порядок слов после вынесенной части обычный, инверсии нет.\n\nДве полезные уступительные модели:\n- **Adjective + as + подлежащее + глагол**: Strange as it may sound, I enjoy exams. — «Как ни странно…»\n- **Much as + подлежащее + глагол**: Much as I admire her, I disagree. — «Как бы я ею ни восхищался…»\n\n**Маркеры дискурса** — короткие слова, которые показывают слушателю, куда идёт мысль. В русском это «впрочем», «надо признать», «вообще-то», «в конце концов».\n- **Admittedly / Granted** — признаю довод собеседника: Granted, it\'s expensive.\n- **That said / Mind you / Still** — «и всё же, впрочем»: The hotel was great. Mind you, the breakfast was awful.\n- **As a matter of fact** — «вообще-то», уточняю или поправляю.\n- **After all** — «ведь, в конце концов»: даю довод, с которым трудно спорить.\n- **On top of that** — «вдобавок».\n- **In any case / Anyway** — «в любом случае», возвращаюсь к главному.\n\n**Типичная ошибка.** After all по-русски хочется перевести как «в итоге, наконец». Но в этом значении говорят **in the end** или **finally**: In the end, we took a taxi. After all — это всегда аргумент: Let him rest — after all, he\'s been driving all night.\n\nМаркеры обычно стоят в начале предложения и отделяются запятой.',
+      examples: [
+        ['Strange as it may sound, I actually enjoy long flights.', 'Как ни странно, я люблю долгие перелёты.'],
+        ['Much as I like the idea, we simply cannot afford it.', 'Как бы мне ни нравилась идея, мы просто не можем себе это позволить.'],
+        ['That kind of mistake I will never make again.', 'Такую ошибку я больше никогда не сделаю.'],
+        ['Granted, the course is hard. That said, it is worth it.', 'Согласен, курс сложный. И всё же он того стоит.'],
+        ["Don't blame her. After all, nobody told her about the change.", 'Не вини её. Ей ведь никто не сказал об изменениях.'],
+        ['The flat is tiny. On top of that, the heating barely works.', 'Квартира крошечная. Вдобавок отопление еле работает.'],
+      ],
+      vocab: [
+        { word: 'admittedly', ipa: '/ədˈmɪtɪdli/', translation: 'надо признать', example: 'Admittedly, I should have checked the address first.' },
+        { word: 'mind you', ipa: '/ˈmaɪnd juː/', translation: 'правда, впрочем', example: 'It was a great trip. Mind you, it rained every day.' },
+        { word: 'that said', ipa: '/ˈðæt sed/', translation: 'при этом, и всё же', example: 'The plan is risky. That said, I think we should try it.' },
+        { word: 'granted', ipa: '/ˈɡræntɪd/', translation: 'допустим, согласен', example: 'Granted, he is talented, but he never listens.' },
+        { word: 'as a matter of fact', ipa: '/æz ə ˈmætər əv ˈfækt/', translation: 'вообще-то, на самом деле', example: 'As a matter of fact, I have already read that book.' },
+        { word: 'after all', ipa: '/ˌæftər ˈɑːl/', translation: 'ведь, в конце концов (как довод)', example: 'Let them decide. After all, it is their money.' },
+        { word: 'on top of that', ipa: '/ɑːn ˈtɑːp əv ðæt/', translation: 'вдобавок, к тому же', example: 'We were late, and on top of that we forgot the tickets.' },
+        { word: 'in any case', ipa: '/ɪn ˈeni keɪs/', translation: 'в любом случае', example: 'In any case, we need an answer by Monday.' },
+        { word: 'concede', ipa: '/kənˈsiːd/', translation: 'признать (нехотя), уступить', example: 'He finally conceded that she had a point.' },
+        { word: 'counterargument', ipa: '/ˈkaʊntərˌɑːrɡjumənt/', translation: 'контраргумент', example: 'A good essay deals with the strongest counterargument.' },
+        { word: 'compelling', ipa: '/kəmˈpelɪŋ/', translation: 'убедительный', example: 'The lawyer presented a compelling case.' },
+        { word: 'dismiss', ipa: '/dɪsˈmɪs/', translation: 'отмахнуться, отвергнуть', example: "Don't dismiss the idea just because it's new." },
+        { word: 'skeptical', ipa: '/ˈskeptɪkl/', translation: 'скептически настроенный', example: 'Many experts remain skeptical about the results.' },
+      ],
+      dialogue: {
+        title: 'The four-day week',
+        context: 'Ведущие подкаста Ханна и Кофи обсуждают идею четырёхдневной рабочей недели.',
+        lines: [
+          { speaker: 'Hannah', text: "Today's topic is the four-day working week. Admittedly, I was skeptical at first.", translation: 'Сегодня говорим о четырёхдневной рабочей неделе. Признаюсь, поначалу я была настроена скептически.' },
+          { speaker: 'Kofi', text: 'Granted, it sounds too good to be true. That said, the results of the trials are pretty compelling.', translation: 'Согласен, звучит слишком хорошо, чтобы быть правдой. И всё же результаты экспериментов довольно убедительны.' },
+          { speaker: 'Hannah', text: "The productivity argument I understand. What I can't see is how a hospital would cope.", translation: 'Довод про производительность я понимаю. А вот чего не понимаю, так это как с этим справится больница.' },
+          { speaker: 'Kofi', text: "Fair point. Mind you, nobody's suggesting that nurses simply stay at home on Fridays.", translation: 'Справедливо. Правда, никто не предлагает медсёстрам просто сидеть дома по пятницам.' },
+          { speaker: 'Hannah', text: "As a matter of fact, some people are. I've read the comments.", translation: 'Вообще-то кое-кто предлагает. Я читала комментарии.' },
+          { speaker: 'Kofi', text: "Well, you can't dismiss an idea because of a few comments. After all, every reform has its extreme fans.", translation: 'Ну, нельзя отмахиваться от идеи из-за пары комментариев. В конце концов, у любой реформы есть фанатики.' },
+          { speaker: 'Hannah', text: "True. Strange as it may sound, I'd actually like to try it myself.", translation: 'Верно. Как ни странно, я бы и сама хотела попробовать.' },
+          { speaker: 'Kofi', text: "In any case, after the break we'll hear from a company that has already done it.", translation: 'В любом случае после перерыва мы послушаем компанию, которая уже так работает.' },
+        ],
+      },
+      exercises: [
+        {
+          id: 'e1',
+          type: 'choice',
+          prompt: 'The hotel was cheap and clean. ___, it was a long way from the beach.',
+          options: ['Mind you', 'After all', 'On top of that', 'For example'],
+          answer: 0,
+          explanation: 'Mind you вводит оговорку, минус после плюсов. On top of that добавил бы ещё один плюс, after all — довод.',
+        },
+        {
+          id: 'e2',
+          type: 'choice',
+          prompt: "Don't be too hard on him. ___, he's only been here a week.",
+          options: ['In the end', 'After all', 'On top of that', 'That said'],
+          answer: 1,
+          explanation: 'After all — «ведь, в конце концов»: довод, почему не стоит судить строго. In the end значит «в итоге».',
+        },
+        {
+          id: 'e3',
+          type: 'choice',
+          prompt: '___ as it may seem, the quietest student won the debate.',
+          options: ['Strangely', 'However strange', 'Strange', 'So strange'],
+          answer: 2,
+          explanation: 'Модель «прилагательное + as + it may seem»: Strange as it may seem — «как ни странно».',
+        },
+        {
+          id: 'e4',
+          type: 'gap',
+          prompt: '___ as I admire her work, I cannot agree with this decision.',
+          answers: ['Much'],
+          hint: '«как бы я ни восхищался…»',
+          explanation: 'Much as I admire… — уступка: «как бы я ни восхищался».',
+        },
+        {
+          id: 'e5',
+          type: 'gap',
+          prompt: "I didn't hate the film. ___ a matter of fact, I quite enjoyed it.",
+          answers: ['As'],
+          hint: '«вообще-то»',
+          explanation: 'As a matter of fact — «вообще-то, на самом деле»: поправляем впечатление собеседника.',
+        },
+        {
+          id: 'e6',
+          type: 'gap',
+          prompt: 'The apartment is small and noisy. On top of ___, the rent is ridiculous.',
+          answers: ['that', 'this'],
+          hint: '«вдобавок»',
+          explanation: 'On top of that / this — «вдобавок, к тому же».',
+        },
+        {
+          id: 'e7',
+          type: 'order',
+          prompt: 'Собери предложение: «Как ни странно, я люблю экзамены».',
+          answer: 'Strange as it may sound, I enjoy exams.',
+          distractors: ['though'],
+        },
+        {
+          id: 'e8',
+          type: 'order',
+          prompt: 'Собери предложение с выносом в начало: «Эту ошибку я больше никогда не сделаю».',
+          answer: 'That mistake I will never make again.',
+          distractors: ['it'],
+        },
+        {
+          id: 'e9',
+          type: 'match',
+          prompt: 'Соедини маркер с переводом.',
+          pairs: [
+            ['admittedly', 'надо признать'],
+            ['mind you', 'правда, впрочем'],
+            ['as a matter of fact', 'вообще-то'],
+            ['after all', 'ведь, в конце концов'],
+            ['in any case', 'в любом случае'],
+          ],
+        },
+        {
+          id: 'e10',
+          type: 'listen',
+          audio: 'Granted, the new design looks great. That said, nobody can find the search button.',
+          prompt: 'Что говорящий думает о новом дизайне?',
+          options: ['Он во всём лучше старого', 'Он красивый, но неудобный', 'Он некрасивый, но удобный', 'Он хуже старого во всём'],
+          answer: 1,
+        },
+        {
+          id: 'e11',
+          type: 'dictation',
+          audio: 'Mind you, the weather could have been worse.',
+        },
+        {
+          id: 'e12',
+          type: 'speak',
+          phrase: 'Admittedly, the plan has its weaknesses.',
+          translation: 'Надо признать, у плана есть слабые места.',
+        },
+        {
+          id: 'e13',
+          type: 'choice',
+          prompt: 'Which word fits? "I thought you were annoyed." — "___, I was delighted!"',
+          options: ['After all', 'Granted', 'On the contrary', 'On top of that'],
+          answer: 2,
+          explanation: 'On the contrary — «наоборот»: опровергаем неверное предположение собеседника.',
+        },
+        {
+          id: 'e14',
+          type: 'reading',
+          title: 'In praise of the pointless meeting',
+          passage:
+            'Admittedly, I have spent much of my career complaining about meetings. Long ones I found exhausting; short ones I found pointless. Strange as it may sound, I now think I was wrong, at least partly.\n\nWhat changed my mind was a year of working entirely from home. On paper it was perfect: no commute, no interruptions, no one asking whether I had a minute. That said, by the spring I realized that I had no idea what my colleagues were working on. Problems that would once have been solved in a corridor now took three days and fifteen emails.\n\nGranted, many meetings could be shorter. Mind you, the worst ones are rarely the ones with no agenda; they are the ones where nobody feels free to speak. As a matter of fact, the most useful conversation I had last year started with a question about someone\'s dog.\n\nNone of this means we should go back to five hours of meetings a day. After all, people need time to think. In any case, the real question is not how many meetings we hold, but whether people leave them knowing one another a little better. That, I suspect, is something no email will ever achieve.',
+          questions: [
+            {
+              prompt: "What changed the author's mind about meetings?",
+              options: ['A new manager', 'A year of working from home', 'A book about productivity'],
+              answer: 1,
+            },
+            {
+              prompt: 'According to the author, the worst meetings are those where…',
+              options: ['there is no agenda', 'the discussion lasts over an hour', "people don't feel free to speak"],
+              answer: 2,
+            },
+            {
+              prompt: 'In "After all, people need time to think", the marker introduces…',
+              options: ['a reason the reader will easily accept', 'a surprising new fact', 'a complaint about colleagues'],
+              answer: 0,
+            },
+          ],
+        },
+      ],
+      summary: [
+        'Вынос дополнения вперёд даёт контраст: That mistake I will never make again.',
+        'Strange as it may sound… / Much as I like… — изящные уступки.',
+        'Granted / admittedly — признаю довод; that said / mind you — и всё же; as a matter of fact — вообще-то.',
+        'After all — довод («ведь»), а «в итоге» — in the end.',
+      ],
+    },
+  ],
 };
 export default unit;

@@ -1,459 +1,564 @@
 import type { Unit } from '../../schema';
 
 const unit: Unit = {
-  id: "c1-u2",
-  title: "Hypotheticals",
-  description: "Смешанные условные, инвертированное if, сожаления и пожелания.",
+  id: 'c1-u2',
+  title: 'Hypotheticals. Если бы да кабы',
+  description: 'Говорим о том, что могло бы быть: смешанные условные, инверсия вместо if, сожаления с wish, it\'s time и would rather.',
   lessons: [
     {
-      id: "c1-u2-l1",
-      title: "Mixed conditionals and inverted if",
-      topic: "Mixed conditionals",
-      grammarRef: "mixed-conditionals",
-      theory: "Обычные условные предложения связывают условие и результат в одном времени. **Смешанные условные** соединяют разные временные планы, когда прошлое влияет на настоящее или наоборот.\n\n**Прошлое условие → настоящий результат:** if + Past Perfect, would + инфинитив. If I had taken that job in Lisbon, I would be living by the sea now.\n\n**Настоящее (постоянное) условие → прошлый результат:** if + Past Simple, would have + Participle II. If she weren't so stubborn, she would have accepted help last year.\n\nВ формальной речи if часто убирают и используют **инверсию**:\n- **Had** I known… = If I had known… (третий тип и смешанные)\n- **Were** he more careful… = If he were more careful…\n- **Should** you need anything… = If you need anything… (возможное будущее)\n\nОтрицание при инверсии строится с not после подлежащего: Had we not missed the train, we would be there by now. Стягивать hadn't в начале такой конструкции не принято.\n\n**Что полезно помнить.** В гипотетическом смысле в разговорной речи допустимо и was (If I was you), но в письменном и экзаменационном английском выбирай were. Кроме того, **If it weren't for / But for** значит «если бы не»: But for your help, we would still be lost.\n\nГлавное: сначала определи, к какому времени относится условие, потом к какому результат. Подбери форму для каждой части отдельно.",
+      id: 'c1-u2-l1',
+      title: 'If I had taken that job… Смешанные условные',
+      topic: 'Mixed conditionals',
+      grammarRef: 'mixed-conditionals',
+      theory:
+        'В русском одно «если бы» подходит для любого времени: «Если бы я тогда уехал, сейчас жил бы в Берлине». В английском второй и третий тип условных привязаны ко времени, и когда условие и результат относятся к разным временам, их смешивают.\n\n**1. Прошлое условие → результат сейчас.**\nIf + Past Perfect, would + глагол (сейчас).\n- If I had taken that job, I **would be living** in Berlin now.\n- If she hadn\'t missed the flight, she **would be** here today.\n\n**2. Постоянное положение дел → результат в прошлом.**\nIf + Past Simple (всегда так), would have + V3 (тогда).\n- If I **were** more organized, I wouldn\'t have missed the deadline. — Я в принципе несобранный, поэтому и опоздал.\n- If he **didn\'t speak** Japanese, they wouldn\'t have hired him.\n\nВместо would можно использовать could или might: If we had left earlier, we might be there by now.\n\n**Как выбрать форму.** Задай себе два вопроса: когда условие (тогда или всегда)? когда результат (тогда или сейчас)? Слова now, today, still подсказывают, что результат в настоящем.\n\n**Типичные ошибки:**\n- would в части с if: If I would have known… → If I **had known**…\n- would have с «сейчас»: If I had studied medicine, I would have been a doctor now → I **would be** a doctor now.\n\nВ части с if о «вечном» положении для любого лица лучше were: If I were taller… (в разговоре допустимо и was).',
       examples: [
-        [
-          "If I had taken that job in Lisbon, I would be living by the sea now.",
-          "Если бы я принял ту работу в Лиссабоне, сейчас жил бы у моря."
-        ],
-        [
-          "If she weren't so stubborn, she would have accepted help last year.",
-          "Не будь она так упряма, в прошлом году приняла бы помощь."
-        ],
-        [
-          "Had I known about the delay, I would have booked another flight.",
-          "Знай я о задержке, забронировал бы другой рейс."
-        ],
-        [
-          "Were he more careful, he wouldn't have lost the files.",
-          "Будь он внимательнее, не потерял бы файлы."
-        ],
-        [
-          "Should you need anything, just call reception.",
-          "Если вам что-то понадобится, звоните на ресепшен."
-        ],
-        [
-          "But for your advice, we would still be lost.",
-          "Если бы не ваш совет, мы бы до сих пор плутали."
-        ]
+        ['If I had taken that job, I would be living in Berlin now.', 'Если бы я тогда согласился на ту работу, сейчас жил бы в Берлине.'],
+        ["If you hadn't reminded me, I'd still be waiting at the wrong station.", 'Если бы ты не напомнил, я бы до сих пор ждал не на той станции.'],
+        ["If I were more patient, I wouldn't have shouted at him.", 'Будь я терпеливее, я бы на него не накричал.'],
+        ["If she didn't speak Korean, they wouldn't have sent her to Seoul.", 'Если бы она не говорила по-корейски, её бы не отправили в Сеул.'],
+        ['If we had booked earlier, we could be sitting by the pool right now.', 'Если бы мы забронировали раньше, сейчас могли бы сидеть у бассейна.'],
+        ["If he weren't so stubborn, he would have asked for directions.", 'Не будь он таким упрямым, он бы спросил дорогу.'],
       ],
       vocab: [
-        {
-          word: "hindsight",
-          translation: "взгляд из будущего, «задним умом»",
-          example: "With hindsight, we should have left much earlier."
-        },
-        {
-          word: "in retrospect",
-          translation: "оглядываясь назад",
-          example: "In retrospect, the warning signs were obvious."
-        },
-        {
-          word: "a missed opportunity",
-          translation: "упущенная возможность",
-          example: "Turning down the grant was a missed opportunity."
-        },
-        {
-          word: "to foresee",
-          translation: "предвидеть",
-          example: "Nobody could have foreseen how quickly the market would collapse."
-        },
-        {
-          word: "inevitable",
-          translation: "неизбежный",
-          example: "Given the weather, the cancellation was inevitable."
-        },
-        {
-          word: "to seize an opportunity",
-          translation: "ухватиться за возможность",
-          example: "If she hadn't seized the opportunity, she wouldn't be running her own studio now."
-        },
-        {
-          word: "stubborn",
-          translation: "упрямый",
-          example: "He is far too stubborn to ask for directions."
-        },
-        {
-          word: "come to think of it",
-          translation: "если подумать",
-          example: "Come to think of it, I did see him leaving early."
-        }
+        { word: 'turn down', ipa: '/ˌtɜːrn ˈdaʊn/', translation: 'отказаться (от предложения)', example: 'She turned down the offer because of the long commute.' },
+        { word: 'crossroads', ipa: '/ˈkrɑːsroʊdz/', translation: 'распутье, перекрёсток', example: 'At thirty, I found myself at a crossroads.' },
+        { word: 'settle down', ipa: '/ˌsetl ˈdaʊn/', translation: 'осесть, остепениться', example: 'They traveled for years before they settled down in Porto.' },
+        { word: 'in hindsight', ipa: '/ɪn ˈhaɪndsaɪt/', translation: 'оглядываясь назад, задним числом', example: 'In hindsight, moving in winter was a bad idea.' },
+        { word: 'relocate', ipa: '/ˌriːˈloʊkeɪt/', translation: 'переехать (обычно по работе)', example: 'The company asked him to relocate to Denver.' },
+        { word: 'gap year', ipa: '/ˈɡæp jɪr/', translation: 'год перерыва (обычно между школой и вузом)', example: 'She spent her gap year volunteering in Peru.' },
+        { word: 'drop out', ipa: '/ˌdrɑːp ˈaʊt/', translation: 'бросить (учёбу)', example: 'He dropped out of college to start a business.' },
+        { word: 'scholarship', ipa: '/ˈskɑːlərʃɪp/', translation: 'стипендия, грант на обучение', example: 'She won a full scholarship to study abroad.' },
+        { word: 'fluent', ipa: '/ˈfluːənt/', translation: 'свободно говорящий', example: 'After two years in Lyon, he was fluent in French.' },
+        { word: 'pursue', ipa: '/pərˈsuː/', translation: 'заниматься (делом), добиваться (цели)', example: 'She decided to pursue a career in medicine.' },
+        { word: 'turning point', ipa: '/ˈtɜːrnɪŋ pɔɪnt/', translation: 'поворотный момент', example: 'Meeting that teacher was a turning point in my life.' },
+        { word: 'reckless', ipa: '/ˈrekləs/', translation: 'безрассудный', example: 'It was reckless to drive in that storm.' },
       ],
+      dialogue: {
+        title: 'The job in Madrid',
+        context: 'Однокурсники Лена и Маркус случайно встречаются через много лет после выпуска.',
+        lines: [
+          { speaker: 'Marcus', text: "Lena? I barely recognized you! Didn't you move to Madrid after graduation?", translation: 'Лена? Я тебя едва узнал! Разве ты не переехала в Мадрид после выпуска?' },
+          { speaker: 'Lena', text: 'I almost did. I turned down the job at the last minute.', translation: 'Почти. Я отказалась от той работы в последний момент.' },
+          { speaker: 'Marcus', text: "Really? If you had taken it, you'd be fluent in Spanish by now.", translation: 'Правда? Если бы ты согласилась, сейчас уже свободно говорила бы по-испански.' },
+          { speaker: 'Lena', text: "Probably. But if I had gone, I wouldn't be running my own studio today.", translation: 'Наверное. Но если бы я уехала, сейчас у меня не было бы своей студии.' },
+          { speaker: 'Marcus', text: 'So it was a turning point. In hindsight, do you regret anything?', translation: 'Значит, это был поворотный момент. Оглядываясь назад, ты о чём-нибудь жалеешь?' },
+          { speaker: 'Lena', text: 'Not really. If I were a more adventurous person, I would have gone without thinking twice.', translation: 'Не особо. Будь я авантюристкой, уехала бы не раздумывая.' },
+          { speaker: 'Marcus', text: "I'm the opposite. If I weren't so reckless, I wouldn't have dropped out of law school.", translation: 'А я наоборот. Не будь я таким безрассудным, не бросил бы юрфак.' },
+          { speaker: 'Lena', text: "And if you hadn't dropped out, you wouldn't be the best chef in the city.", translation: 'А если бы не бросил, не был бы сейчас лучшим поваром в городе.' },
+        ],
+      },
       exercises: [
         {
-          id: "e1",
-          type: "choice",
-          prompt: "If I ___ harder at school, I would have a better job now.",
+          id: 'e1',
+          type: 'choice',
+          prompt: 'If I had saved more money last year, I ___ on vacation right now.',
+          options: ['would have been', 'would be', 'will be', 'had been'],
+          answer: 1,
+          explanation: 'Условие в прошлом (had saved), результат сейчас (right now) → would be.',
+        },
+        {
+          id: 'e2',
+          type: 'choice',
+          prompt: 'If she ___ afraid of flying, she would have visited us in Canada years ago.',
+          options: ["weren't", "hadn't", "wouldn't be", "isn't"],
+          answer: 0,
+          explanation: 'Страх полётов — постоянная черта (weren\'t), а результат в прошлом (would have visited).',
+        },
+        {
+          id: 'e3',
+          type: 'choice',
+          prompt: 'Which sentence is correct?',
           options: [
-            "studied",
-            "had studied",
-            "would study",
-            "would have studied"
+            'If I would have known about the party, I would be there now.',
+            'If I had known about the party, I would be there now.',
+            'If I knew about the party yesterday, I would be there now.',
+            'If I had known about the party, I am there now.',
           ],
           answer: 1,
-          explanation: "Условие в прошлом (Past Perfect), результат в настоящем (would + инфинитив)."
+          explanation: 'В части с if о прошлом — Past Perfect (had known), без would. Результат сейчас — would be.',
         },
         {
-          id: "e2",
-          type: "choice",
-          prompt: "Which sentence means the same as \"Had they warned us, we would have left earlier\"?",
-          options: [
-            "If they had warned us, we would have left earlier.",
-            "If they warned us, we would leave earlier.",
-            "If they hadn't warned us, we would have left earlier.",
-            "They warned us, so we left earlier."
-          ],
-          answer: 0
+          id: 'e4',
+          type: 'gap',
+          prompt: "If he hadn't missed the train, he ___ in the meeting right now.",
+          answers: ['would be sitting', 'could be sitting', 'might be sitting'],
+          hint: '(sit) — действие в процессе прямо сейчас',
+          explanation: 'Прошлое условие → процесс сейчас: would be sitting (можно could / might be sitting).',
         },
         {
-          id: "e3",
-          type: "gap",
-          prompt: "If Maya ___ so shy, she would have asked for the promotion last year.",
-          answers: [
-            "weren't",
-            "wasn't"
-          ],
-          hint: "to be, отрицание, Past Simple"
+          id: 'e5',
+          type: 'gap',
+          prompt: 'If I ___ better with numbers, I would have become an accountant.',
+          answers: ['were', 'was'],
+          hint: '(be) — я в принципе не силён в цифрах',
+          explanation: 'Постоянное положение дел → Past Simple: If I were (was) better… Результат в прошлом — would have become.',
         },
         {
-          id: "e4",
-          type: "gap",
-          prompt: "___ you require further information, please contact our office.",
-          answers: [
-            "Should"
-          ],
-          hint: "формальное «если вдруг»"
+          id: 'e6',
+          type: 'gap',
+          prompt: 'We ___ lost now if you had listened to the GPS.',
+          answers: ["wouldn't be", 'would not be'],
+          hint: '(not / be)',
+          explanation: 'Прошлое условие (had listened) → результат сейчас: wouldn\'t be.',
         },
         {
-          id: "e5",
-          type: "order",
-          prompt: "Собери предложение.",
-          answer: "Had she left earlier she would not be stuck in traffic now.",
-          distractors: [
-            "if",
-            "has"
-          ]
+          id: 'e7',
+          type: 'order',
+          prompt: 'Собери предложение: «Если бы она изучала право, она была бы юристом».',
+          answer: 'If she had studied law, she would be a lawyer.',
+          alternatives: ['She would be a lawyer if she had studied law.'],
+          distractors: ['have'],
         },
         {
-          id: "e6",
-          type: "match",
-          prompt: "Сопоставь выражения с переводом.",
+          id: 'e8',
+          type: 'order',
+          prompt: 'Собери предложение: «Не будь она такой упрямой, она бы извинилась».',
+          answer: "If she weren't so stubborn, she would have apologized.",
+          distractors: ['had'],
+        },
+        {
+          id: 'e9',
+          type: 'match',
+          prompt: 'Соедини начало и конец предложения.',
           pairs: [
-            [
-              "Were I you",
-              "На твоём месте"
-            ],
-            [
-              "Had I known",
-              "Знай я об этом"
-            ],
-            [
-              "Should you need",
-              "Если вдруг вам понадобится"
-            ],
-            [
-              "If it weren't for",
-              "Если бы не"
-            ],
-            [
-              "in retrospect",
-              "оглядываясь назад"
-            ]
-          ]
-        },
-        {
-          id: "e7",
-          type: "listen",
-          audio: "Do you ever regret not moving abroad? Sometimes. If I'd accepted that offer in Oslo, I'd probably be fluent in Norwegian by now. But you'd have missed meeting Tom. True. Had I gone, we'd never have met, and I wouldn't be so happy today. So, no, not really.",
-          prompt: "What does the speaker conclude?",
-          options: [
-            "Staying was ultimately the right decision.",
-            "Moving abroad would have been better.",
-            "Learning Norwegian is too difficult.",
-            "Tom should move to Oslo."
+            ["If I hadn't moved to Oslo,", "I wouldn't speak Norwegian."],
+            ['If he were more patient,', "he wouldn't have shouted at the kids."],
+            ['If we had booked earlier,', "we'd be sitting by the pool now."],
+            ["If you weren't allergic to cats,", 'you would have adopted that kitten.'],
           ],
-          answer: 0
         },
         {
-          id: "e8",
-          type: "dictation",
-          audio: "Had we left sooner we would be home by now."
+          id: 'e10',
+          type: 'listen',
+          audio: "If Sam hadn't broken his leg in March, he would be running the marathon today.",
+          prompt: 'Что верно о Сэме?',
+          options: ['Сегодня он бежит марафон', 'Он не бежит марафон из-за травмы', 'Он сломал ногу на марафоне', 'Он навсегда бросил бег'],
+          answer: 1,
         },
         {
-          id: "e9",
-          type: "speak",
-          phrase: "If we hadn't met I wouldn't be here.",
-          translation: "Если бы мы не встретились, меня бы здесь не было."
+          id: 'e11',
+          type: 'dictation',
+          audio: 'If I were taller, I would have joined the team.',
+          alternatives: ['If I was taller, I would have joined the team.'],
         },
         {
-          id: "e10",
-          type: "reading",
-          title: "Interview: the road not taken",
-          passage: "Interviewer: Looking back, is there a decision you would change?\n\nDr Voss: Several, though I try not to dwell. If I had accepted the posting in Nairobi in my thirties, I would probably be a rather different person now, perhaps a more adventurous one. Instead I stayed in the capital because my father was ill. Had I known how little time he had left, I might have chosen the same, but I would have chosen it more consciously.\n\nInterviewer: Is that what regret means to you?\n\nDr Voss: Regret is a fair word, though I prefer \"unfinished business\". Were I to give advice to young diplomats, it would be this: nobody can calculate every outcome. Should you find yourself paralysed by the fear of choosing wrongly, remember that not choosing is also a choice, and usually the poorest one.\n\nInterviewer: You sound at peace with it.\n\nDr Voss: Not entirely. If I weren't so stubborn, I would have written to my old mentor years ago. He died last spring, and I never told him how much he mattered. That one stings. But for him, I would never have joined the service at all. So I try to pass on what he gave me, which is probably the closest thing to an apology I can manage now. And yes, I do sometimes wonder what Nairobi would have been like. I suspect I'd have loved it, and I suspect I'd have missed home.",
+          id: 'e12',
+          type: 'speak',
+          phrase: "If I had taken that job, I'd be living abroad now.",
+          translation: 'Если бы я тогда согласился на ту работу, сейчас жил бы за границей.',
+        },
+        {
+          id: 'e13',
+          type: 'choice',
+          prompt: '"If Olga spoke French, she would have been hired." What is true?',
+          options: [
+            'Olga speaks French and was hired.',
+            'Olga is learning French to be hired.',
+            "Olga doesn't speak French and wasn't hired.",
+            'Olga will be hired next year.',
+          ],
+          answer: 2,
+          explanation: 'spoke — нереальное настоящее (она не говорит), would have been hired — нереальное прошлое (её не взяли).',
+        },
+        {
+          id: 'e14',
+          type: 'reading',
+          title: 'Two letters',
+          passage:
+            'Tomás Ruiz still keeps the two letters in a drawer. They arrived on the same morning, fifteen years ago: one offered him a place at a famous music school abroad, the other a scholarship to study engineering at home. He was nineteen, and he chose engineering.\n\n“If I had gone to music school, I would probably be playing in an orchestra somewhere now,” he says, smiling. “Or I would be teaching scales to bored teenagers. Nobody knows.” What he does know is that his choice shaped everything else. If he hadn\'t stayed, he wouldn\'t have met his wife, who sat next to him in a first-year physics lecture. And if he weren\'t such a careful person by nature, he admits, he might have chosen differently.\n\nIn hindsight, Tomás doesn\'t see the decision as a sacrifice. He still plays the cello every evening, and last year he performed with a local amateur orchestra for the first time. “If I were a professional, I would have to play whatever I was told,” he says. “This way, music remains a pleasure rather than a job.”\n\nHis daughter, who is now nineteen herself, recently asked him which letter she should open first if she ever got two. His answer: “The one that scares you more.”',
           questions: [
             {
-              prompt: "Why did Dr Voss turn down the posting in Nairobi?",
-              options: [
-                "She disliked travelling",
-                "Her father was ill",
-                "She was offered another job",
-                "Her mentor advised against it"
-              ],
-              answer: 1
+              prompt: 'What did Tomás study?',
+              options: ['Music', 'Engineering', 'Physics teaching'],
+              answer: 1,
             },
             {
-              prompt: "What does Dr Voss suggest about indecision?",
-              options: [
-                "It is safer than making a mistake.",
-                "Avoiding a choice is itself a choice, and often a poor one.",
-                "It is the mark of a good diplomat.",
-                "It is impossible to avoid."
-              ],
-              answer: 1
+              prompt: 'What does Tomás say about his personality?',
+              options: ['He is reckless and regrets it', 'He is shy and avoided auditions', 'He is careful, and that influenced his choice'],
+              answer: 2,
             },
             {
-              prompt: "What can we infer about her relationship with her mentor?",
-              options: [
-                "They quarrelled seriously.",
-                "She is sorry she never thanked him properly.",
-                "He disapproved of her career.",
-                "She barely remembers him."
-              ],
-              answer: 1
-            }
-          ]
-        }
+              prompt: 'How does he feel about the decision now?',
+              options: ['He is at peace with it', 'He sees it as a painful sacrifice', 'He wants his daughter to study music'],
+              answer: 0,
+            },
+          ],
+        },
       ],
       summary: [
-        "Смешанное условное: прошлое условие даёт настоящий результат (had done → would do), или наоборот (were → would have done).",
-        "В формальной речи if заменяют инверсией: Had I known…, Were he…, Should you need…",
-        "If it weren't for / But for — «если бы не»: удобно для благодарностей и объяснений."
-      ]
+        'Прошлое условие → результат сейчас: If I had taken the job, I would be living in Berlin now.',
+        'Постоянное условие → результат в прошлом: If I were more organized, I wouldn\'t have missed it.',
+        'В части с if нет would; вместо would можно could / might.',
+        'Слова now, today, still подсказывают: результат в настоящем.',
+      ],
     },
     {
-      id: "c1-u2-l2",
-      title: "Wishes, regrets and \"it's time\"",
-      topic: "Wish, if only, it's time, would rather",
-      theory: "Когда мы хотим выразить сожаление или недовольство, английский сдвигает время на шаг назад, как и в условных предложениях. Прошедшее время здесь описывает **нереальность**, а не прошлое.\n\n**wish / if only + Past Simple** — сожаление о настоящем: I wish I could speak Italian. If only I lived closer.\n\n**wish / if only + Past Perfect** — сожаление о прошлом: If only I had listened to her advice. I wish we had never sold the house.\n\n**wish + would** — раздражение, желание изменить чужое поведение (не своё): I wish you wouldn't leave your shoes in the hallway. Для самого себя would не используют: нельзя I wish I would stop worrying, говорим I wish I could stop worrying.\n\n**It's (high / about) time + Past Simple** — «давно пора»: It's high time we left. Смысл настоящий или будущий, форма прошедшая.\n\n**would rather + подлежащее + Past Simple** — предпочтение, чтобы другой что-то сделал или не сделал: I'd rather you didn't mention it. Если подлежащее одно, остаётся инфинитив: I'd rather stay.\n\n**as if / as though + Past** — «как будто»: She acts as though she owned the place.\n\nВ форме to be допустимо were для всех лиц (I wish I were taller), но в разговорной речи часто слышишь was.\n\nТакие конструкции звучат живо и эмоционально, поэтому они незаменимы в рассказах о себе, письмах и интервью.",
+      id: 'c1-u2-l2',
+      title: 'Had I known… Инверсия в условных',
+      topic: 'Inverted conditionals',
+      grammarRef: 'mixed-conditionals',
+      theory:
+        'В официальных письмах, объявлениях и аккуратной речи if часто убирают и ставят вспомогательный глагол в начало. Смысл не меняется, но звучит формальнее. По-русски похожий приём: «Знай я заранее…», «Будь я на твоём месте…».\n\n**Should + подлежащее + глагол** — реальное будущее, «если вдруг»:\n- If you have any questions… → **Should you have** any questions, please contact us.\n\n**Were + подлежащее (+ to + глагол)** — нереальное настоящее или маловероятное будущее:\n- If I were you… → **Were I** you, I would wait.\n- If the company collapsed… → **Were the company to collapse**, thousands would lose their jobs.\n\n**Had + подлежащее + V3** — нереальное прошлое (третий и смешанный тип):\n- If I had known… → **Had I known**, I would have called.\n- Had we left earlier, we would be there by now.\n\n**Отрицание.** Not ставится после подлежащего, без сокращения:\n- **Had I not** seen the sign… (а не Hadn\'t I seen…)\n- **Were it not for** your help… = If it weren\'t for your help… — «если бы не твоя помощь»\n- **Had it not been for** the map… = If it hadn\'t been for the map…\n\n**Типичные ошибки:**\n- оставлять if вместе с инверсией: If had I known — нельзя;\n- сокращать отрицание: Hadn\'t I known — нельзя;\n- путать Should (реальное «если вдруг») и Were (нереальное).\n\nВ повседневном разговоре чаще говорят просто if, а инверсия — для писем, правил и эффектной речи.',
       examples: [
-        [
-          "I wish I could speak Italian; it would make travelling so much easier.",
-          "Хотел бы я говорить по-итальянски, это сильно упростило бы поездки."
-        ],
-        [
-          "If only I had listened to her advice.",
-          "Если бы только я послушал её совета."
-        ],
-        [
-          "It's high time we left; the last bus goes at eleven.",
-          "Давно пора уходить, последний автобус в одиннадцать."
-        ],
-        [
-          "I'd rather you didn't mention it to anyone.",
-          "Я бы предпочёл, чтобы ты никому об этом не говорил."
-        ],
-        [
-          "I wish you wouldn't leave your shoes in the hallway.",
-          "Хотелось бы, чтобы ты не оставлял обувь в коридоре."
-        ],
-        [
-          "She acts as though she owned the place.",
-          "Она ведёт себя так, будто хозяйка здесь она."
-        ]
+        ['Should you need any assistance, please call reception.', 'Если вам понадобится помощь, позвоните на ресепшен.'],
+        ['Had I known about the strike, I would have taken the car.', 'Знай я о забастовке, поехал бы на машине.'],
+        ['Were I in your position, I would ask for a refund.', 'Будь я на твоём месте, я бы потребовал вернуть деньги.'],
+        ['Were the price to rise again, many customers would leave.', 'Если цена снова вырастет, многие клиенты уйдут.'],
+        ['Had it not been for the guide, we would have gotten completely lost.', 'Если бы не проводник, мы бы совсем заблудились.'],
+        ['Were it not for the noise, this would be the perfect apartment.', 'Если бы не шум, это была бы идеальная квартира.'],
       ],
       vocab: [
-        {
-          word: "wishful thinking",
-          translation: "принятие желаемого за действительное",
-          example: "Expecting the train to be on time is wishful thinking."
-        },
-        {
-          word: "high time",
-          translation: "давно пора",
-          example: "It's high time the council fixed that road."
-        },
-        {
-          word: "would rather",
-          translation: "предпочёл бы",
-          example: "I'd rather you told me the truth now than later."
-        },
-        {
-          word: "to nag",
-          translation: "пилить, донимать",
-          example: "I wish my brother wouldn't nag me about my diet."
-        },
-        {
-          word: "wistful",
-          translation: "с тихой грустью",
-          example: "She gave a wistful smile at the old photographs."
-        },
-        {
-          word: "to make amends",
-          translation: "загладить вину",
-          example: "He sent flowers to make amends for forgetting the birthday."
-        },
-        {
-          word: "to lament",
-          translation: "сокрушаться",
-          example: "Critics lament that nobody reads long articles any more."
-        },
-        {
-          word: "to dwell on",
-          translation: "зацикливаться на",
-          example: "There is no point dwelling on what might have been."
-        }
+        { word: 'notify', ipa: '/ˈnoʊtɪfaɪ/', translation: 'уведомить, известить', example: 'Please notify us of any change of address.' },
+        { word: 'refund', ipa: '/ˈriːfʌnd/', translation: 'возврат денег', example: 'I asked for a full refund.' },
+        { word: 'cancel', ipa: '/ˈkænsl/', translation: 'отменить', example: 'Our flight was canceled because of fog.' },
+        { word: 'liable', ipa: '/ˈlaɪəbl/', translation: 'несущий ответственность', example: 'The hotel is not liable for items left in the room.' },
+        { word: 'insurance policy', ipa: '/ɪnˈʃʊrəns ˌpɑːləsi/', translation: 'страховой полис', example: 'Check whether your insurance policy covers skiing.' },
+        { word: 'claim', ipa: '/kleɪm/', translation: 'требовать (выплату), заявлять права', example: 'You can claim the cost of the taxi.' },
+        { word: 'delay', ipa: '/dɪˈleɪ/', translation: 'задержка', example: 'We apologize for the delay.' },
+        { word: 'inconvenience', ipa: '/ˌɪnkənˈviːniəns/', translation: 'неудобство', example: 'Sorry for any inconvenience this may cause.' },
+        { word: 'reschedule', ipa: '/ˌriːˈskedʒuːl/', translation: 'перенести (на другое время)', example: 'Can we reschedule the call for Thursday?' },
+        { word: 'waive', ipa: '/weɪv/', translation: 'не взимать (плату), отказаться (от права)', example: 'The bank agreed to waive the fee.' },
+        { word: 'terms and conditions', ipa: '/ˌtɜːrmz ən kənˈdɪʃnz/', translation: 'условия (договора, услуги)', example: 'Nobody reads the terms and conditions.' },
+        { word: 'assistance', ipa: '/əˈsɪstəns/', translation: 'помощь, содействие', example: 'Passengers needing assistance should contact the staff.' },
       ],
+      dialogue: {
+        title: 'A claim for a canceled flight',
+        context: 'Грейс звонит в страховую компанию: её рейс отменили, и она хочет вернуть деньги за неиспользованный отель.',
+        lines: [
+          { speaker: 'Ben', text: 'Good afternoon, Northway Insurance. How can I help?', translation: 'Добрый день, страховая компания «Нортвей». Чем могу помочь?' },
+          { speaker: 'Grace', text: "Hi. My flight to Lima was canceled, and I'd like to claim for the hotel I couldn't use.", translation: 'Здравствуйте. Мой рейс в Лиму отменили, и я хочу получить компенсацию за отель, в который не попала.' },
+          { speaker: 'Ben', text: "I'm sorry for the inconvenience. Had you notified us within two days, it would be quite simple.", translation: 'Простите за неудобства. Если бы вы известили нас в течение двух дней, всё было бы довольно просто.' },
+          { speaker: 'Grace', text: 'I tried! Had your phone line been open on Sunday, I would have called immediately.', translation: 'Я пыталась! Работай ваша линия в воскресенье, я бы позвонила сразу.' },
+          { speaker: 'Ben', text: 'I understand. Were it not for the time limit, I could approve the refund right now. Let me check with my manager.', translation: 'Понимаю. Если бы не ограничение по сроку, я мог бы одобрить возврат прямо сейчас. Сейчас уточню у руководителя.' },
+          { speaker: 'Ben', text: "Good news: we'll waive the time limit this once. Should you need any further assistance, just reply to our email.", translation: 'Хорошие новости: на этот раз мы закроем глаза на срок. Если понадобится ещё помощь, просто ответьте на наше письмо.' },
+          { speaker: 'Grace', text: 'Thank you. Were I to have the same problem again, what should I do first?', translation: 'Спасибо. Если со мной снова такое случится, что делать в первую очередь?' },
+          { speaker: 'Ben', text: "Use our app — it's open day and night. Had we told you that earlier, we'd both have saved some time.", translation: 'Пользуйтесь нашим приложением — оно работает круглосуточно. Скажи мы вам это раньше, оба сэкономили бы время.' },
+        ],
+      },
       exercises: [
         {
-          id: "e1",
-          type: "choice",
-          prompt: "It's high time you ___ your own decisions.",
+          id: 'e1',
+          type: 'choice',
+          prompt: '___ you need any help, please contact reception.',
+          options: ['Had', 'Should', 'Were', 'Would'],
+          answer: 1,
+          explanation: 'Реальная ситуация в будущем («если вдруг понадобится») → Should you need…',
+        },
+        {
+          id: 'e2',
+          type: 'choice',
+          prompt: '___ I known about the traffic, I would have taken the train.',
+          options: ['Should', 'Were', 'Had', 'Did'],
+          answer: 2,
+          explanation: 'Нереальное прошлое: If I had known → Had I known.',
+        },
+        {
+          id: 'e3',
+          type: 'choice',
+          prompt: 'Which sentence is correct?',
           options: [
-            "make",
-            "made",
-            "will make",
-            "have made"
+            "Hadn't I seen the sign, I would have turned left.",
+            'Had I not seen the sign, I would have turned left.',
+            'If had I not seen the sign, I would have turned left.',
+            'Had not I seen the sign, I would have turned left.',
           ],
           answer: 1,
-          explanation: "It's (high) time + Past Simple: форма прошедшая, смысл настоящий."
+          explanation: 'В инверсии отрицание не сокращается и стоит после подлежащего: Had I not seen… If вместе с инверсией не используется.',
         },
         {
-          id: "e2",
-          type: "choice",
-          prompt: "I wish my neighbours ___ so much noise at night. (It really annoys me.)",
-          options: [
-            "wouldn't make",
-            "don't make",
-            "haven't made",
-            "won't make"
-          ],
-          answer: 0,
-          explanation: "Для раздражения чужим поведением используем wish + would."
+          id: 'e4',
+          type: 'gap',
+          prompt: '___ it not for your help, we would be in serious trouble.',
+          answers: ['Were'],
+          hint: '«если бы не твоя помощь» (сейчас)',
+          explanation: 'Were it not for… = If it weren\'t for… — «если бы не…». Had понадобилось бы с been: Had it not been for…',
         },
         {
-          id: "e3",
-          type: "gap",
-          prompt: "If only I ___ taken the earlier train; now we are late.",
-          answers: [
-            "had"
-          ],
-          hint: "сожаление о прошлом"
+          id: 'e5',
+          type: 'gap',
+          prompt: 'Had the company ___ in new technology, it would still be in business.',
+          answers: ['invested'],
+          hint: '(invest)',
+          explanation: 'Had + подлежащее + V3: Had the company invested… Смешанный тип: результат сейчас (would still be).',
         },
         {
-          id: "e4",
-          type: "gap",
-          prompt: "I'd rather you ___ smoke in the flat.",
-          answers: [
-            "didn't"
-          ],
-          hint: "отрицание, Past Simple"
+          id: 'e6',
+          type: 'gap',
+          prompt: 'Were the government ___ raise taxes again, many small shops would close.',
+          answers: ['to'],
+          hint: 'одно короткое слово',
+          explanation: 'Were + подлежащее + to + глагол — маловероятное будущее: «если правительство вдруг снова поднимет налоги».',
         },
         {
-          id: "e5",
-          type: "order",
-          prompt: "Собери предложение.",
-          answer: "She talks as though she had met every celebrity.",
-          distractors: [
-            "has",
-            "will"
-          ]
+          id: 'e7',
+          type: 'order',
+          prompt: 'Собери предложение: «Если у вас возникнут вопросы, позвоните нам».',
+          answer: 'Should you have any questions, please call us.',
+          distractors: ['if'],
         },
         {
-          id: "e6",
-          type: "match",
-          prompt: "Сопоставь выражения с переводом.",
+          id: 'e8',
+          type: 'order',
+          prompt: 'Собери предложение: «Выйди мы раньше, успели бы на паром».',
+          answer: 'Had we left earlier, we would have caught the ferry.',
+          distractors: ['did'],
+        },
+        {
+          id: 'e9',
+          type: 'match',
+          prompt: 'Соедини инверсию с обычным вариантом с if.',
           pairs: [
-            [
-              "wishful thinking",
-              "принятие желаемого за действительное"
-            ],
-            [
-              "high time",
-              "давно пора"
-            ],
-            [
-              "would rather",
-              "предпочёл бы"
-            ],
-            [
-              "make amends",
-              "загладить вину"
-            ],
-            [
-              "wistful",
-              "с тихой грустью"
-            ]
-          ]
-        },
-        {
-          id: "e7",
-          type: "listen",
-          audio: "I wish I'd kept up the piano. When I was twelve, I hated practising, and Mum, bless her, said I could stop. Now I sit through concerts thinking, if only I'd carried on. It's about time I did something about it, so I've booked lessons. I'd rather start badly at forty than never start at all.",
-          prompt: "What can we infer about the speaker?",
-          options: [
-            "Regrets giving up piano but is now taking action",
-            "Dislikes concerts and music",
-            "Is blaming their mother for the situation",
-            "Plans to become a professional pianist"
+            ['Should the price rise,', 'If the price rises,'],
+            ['Were I you,', 'If I were you,'],
+            ['Had she called,', 'If she had called,'],
+            ['Were it not for the rain,', "If it weren't for the rain,"],
+            ['Had it not been for the map,', "If it hadn't been for the map,"],
           ],
-          answer: 0
         },
         {
-          id: "e8",
-          type: "dictation",
-          audio: "I wish I had never sold that guitar."
+          id: 'e10',
+          type: 'listen',
+          audio: 'Should your luggage arrive damaged, please report it at the desk before leaving the airport.',
+          prompt: 'Что нужно сделать, если багаж повреждён?',
+          options: ['Позвонить в авиакомпанию из дома', 'Сообщить у стойки, не выходя из аэропорта', 'Написать письмо в течение недели', 'Ничего: компенсации не будет'],
+          answer: 1,
         },
         {
-          id: "e9",
-          type: "speak",
-          phrase: "It's high time we started the meeting.",
-          translation: "Давно пора начинать встречу."
+          id: 'e11',
+          type: 'dictation',
+          audio: 'Had I known, I would have called you.',
         },
         {
-          id: "e10",
-          type: "reading",
-          title: "In defence of wishful thinking",
-          passage: "We are usually told to be realistic, as though wishing were a kind of laziness. I have never quite believed it. Every invention I can name began with someone muttering, \"I wish there were a way to do this.\" If nobody had wished for a quicker road, we would still be walking.\n\nOf course, there is a difference between wishing and hoping, and the language knows it. When I say \"I wish I had more time\", I am confessing that I have not; when I say \"I hope I have time\", I am still negotiating with the future. The first is a small, honest act of mourning. The second is a plan.\n\nThe trouble starts when wishes turn into complaints. \"I wish he would listen\" is harmless once. Repeated every day for ten years, it becomes a habit that allows us to avoid the difficult conversation. It is high time we noticed the difference between a wish that moves us and a wish that merely soothes us.\n\nI would rather meet someone who regrets a few things than someone who claims to regret nothing. The first has at least looked at their own life. If only more of us did that without flinching. So here is my modest proposal: keep the wishes, but give each one a deadline. Wishes with deadlines have a curious way of turning into appointments in the diary, and appointments, unlike wishes, tend to get kept by someone.",
+          id: 'e12',
+          type: 'speak',
+          phrase: 'Were I in your position, I would accept the offer.',
+          translation: 'Будь я на твоём месте, я бы принял предложение.',
+        },
+        {
+          id: 'e13',
+          type: 'choice',
+          prompt: '"If you change your mind, let me know." Choose the formal version.',
+          options: [
+            'Had you changed your mind, let me know.',
+            'Were you change your mind, let me know.',
+            'Should you change your mind, let me know.',
+            'Would you change your mind, let me know.',
+          ],
+          answer: 2,
+          explanation: 'Реальное будущее с оттенком «если вдруг» → Should you change…',
+        },
+        {
+          id: 'e14',
+          type: 'reading',
+          title: 'A letter to residents',
+          passage:
+            'Dear Residents,\n\nAs many of you will be aware, the elevator in Building B was out of service for most of last week. We would like to apologize for the inconvenience this caused, particularly to elderly residents and families with young children.\n\nHad the replacement part been available locally, the repair would have taken a single day. Unfortunately, it had to be ordered from the manufacturer, and the delivery was delayed by a national holiday. Were it not for the patience of our residents and the help of several volunteers, who carried shopping upstairs for their neighbors, the situation would have been far more difficult.\n\nTo prevent this from happening again, we have arranged to keep the most common spare parts on site. Should the elevator break down in the future, a technician will be on call day and night, and residents with limited mobility will be offered help with stairs.\n\nAs a gesture of goodwill, we will waive the maintenance fee for this month. This will appear automatically on your next statement; there is no need to claim it.\n\nShould you have any further questions, please do not hesitate to contact the management office.\n\nYours sincerely,\nRuth Calloway\nBuilding Manager',
           questions: [
             {
-              prompt: "What is the writer's attitude towards wishing?",
-              options: [
-                "It is a harmful form of laziness.",
-                "It can be valuable, as long as it leads somewhere.",
-                "It is something only inventors should do.",
-                "It is always the same as hoping."
-              ],
-              answer: 1
+              prompt: 'Why did the repair take so long?',
+              options: ['The technician was ill', 'The part had to come from the manufacturer', 'Residents did not let the technician in'],
+              answer: 1,
             },
             {
-              prompt: "According to the writer, what is the difference between wishing and hoping?",
-              options: [
-                "Wishing admits a present lack; hoping is still open to the future.",
-                "Wishing is formal; hoping is informal.",
-                "Wishing is about the past only.",
-                "There is no real difference."
-              ],
-              answer: 0
+              prompt: 'What will residents receive?',
+              options: ['No maintenance fee this month, automatically', 'A refund they must claim by phone', 'A brand-new elevator'],
+              answer: 0,
             },
             {
-              prompt: "What is the tone of the final suggestion?",
-              options: [
-                "Angry",
-                "Light and slightly humorous",
-                "Completely serious and academic",
-                "Hopeless"
-              ],
-              answer: 1
-            }
-          ]
-        }
+              prompt: '"Were it not for the patience of our residents…" means that…',
+              options: ['residents were impatient', 'residents caused the delay', "residents' patience made things easier"],
+              answer: 2,
+            },
+          ],
+        },
       ],
       summary: [
-        "wish / if only + Past Simple — о настоящем; + Past Perfect — о прошлом; + would — раздражение чужим поведением.",
-        "It's (high) time и would rather + подлежащее требуют Past Simple при настоящем смысле.",
-        "as if / as though + Past показывает нереальность: She acts as though she owned the place."
-      ]
-    }
-  ]
+        'Should you need… = If you need… — реальное «если вдруг», для писем и объявлений.',
+        'Were I you… / Were the price to rise… — нереальное или маловероятное.',
+        'Had I known… = If I had known… — нереальное прошлое.',
+        'Отрицание: Had I not…, Were it not for…, Had it not been for… — без сокращений и без if.',
+      ],
+    },
+    {
+      id: 'c1-u2-l3',
+      title: "I wish… It's time… I'd rather… Сожаления и желания",
+      topic: "wish, it's time, would rather",
+      grammarRef: 'wishes',
+      theory:
+        'Все эти конструкции говорят о нереальном, поэтому после них время «сдвигается» на шаг назад — как в условных.\n\n**I wish / If only** (If only — эмоциональнее, «вот бы…»):\n- о настоящем → Past Simple: I wish I **had** more time. — Жаль, что у меня мало времени.\n- о прошлом → Past Perfect: I wish I **hadn\'t said** that. — Зря я это сказал.\n- о чужом поведении, которое раздражает → would: I wish you **would stop** interrupting. — Перестань уже перебивать!\nWould после wish не используют о себе (I wish I would…) и о состояниях (I wish it would be warmer → I wish it **were** warmer).\n\n**It\'s (high / about) time** — «пора»:\n- It\'s time **to go**. — просто пора.\n- It\'s time we **went**. — пора бы уже (с упрёком), после подлежащего — Past Simple.\n\n**Would rather** — «предпочёл бы»:\n- о себе → инфинитив без to: I\'d rather **stay** in tonight.\n- о другом человеке → подлежащее + Past Simple: I\'d rather you **didn\'t** smoke here. — Я бы предпочёл, чтобы ты здесь не курил.\n\n**Типичные ошибки русскоговорящих:**\n- I wish I have… → I wish I **had**…\n- It\'s time we leave → It\'s time we **left**.\n- I\'d rather you don\'t… → I\'d rather you **didn\'t**…\n- I\'d rather to stay → I\'d rather **stay** (без to).\n\nПрошедшая форма здесь не значит прошлое — она значит «не по-настоящему». Это тот же сдвиг, что и в «если бы».',
+      examples: [
+        ['I wish I had more time to read.', 'Жаль, что у меня мало времени на чтение.'],
+        ["I wish I hadn't lent him my car.", 'Зря я одолжил ему машину.'],
+        ['I wish you would stop leaving the door open.', 'Перестань уже оставлять дверь открытой.'],
+        ["If only we'd bought tickets earlier!", 'Вот бы мы купили билеты пораньше!'],
+        ["It's high time we fixed that leaking tap.", 'Давно пора починить этот подтекающий кран.'],
+        ["I'd rather walk than wait for the bus.", 'Я лучше пройдусь пешком, чем буду ждать автобус.'],
+        ["I'd rather you didn't tell anyone yet.", 'Я бы предпочёл, чтобы ты пока никому не говорил.'],
+      ],
+      vocab: [
+        { word: 'roommate', ipa: '/ˈruːmmeɪt/', translation: 'сосед (соседка) по квартире', example: 'My roommate works nights, so the place is quiet.' },
+        { word: 'tidy up', ipa: '/ˌtaɪdi ˈʌp/', translation: 'прибраться', example: 'Can you tidy up before the guests arrive?' },
+        { word: 'chores', ipa: '/tʃɔːrz/', translation: 'домашние дела', example: 'We split the chores between the three of us.' },
+        { word: 'leave something lying around', ipa: '/liːv ˈsʌmθɪŋ ˈlaɪɪŋ əˈraʊnd/', translation: 'разбрасывать что-то где попало', example: 'He leaves his socks lying around the living room.' },
+        { word: 'nag', ipa: '/næɡ/', translation: 'пилить, ворчать', example: "I don't want to nag, but the trash needs taking out." },
+        { word: 'put up with', ipa: '/pʊt ˈʌp wɪð/', translation: 'терпеть, мириться', example: "I can't put up with the noise any longer." },
+        { word: 'considerate', ipa: '/kənˈsɪdərət/', translation: 'внимательный к другим, тактичный', example: 'It was very considerate of you to call.' },
+        { word: 'pet peeve', ipa: '/ˌpet ˈpiːv/', translation: 'то, что особенно бесит', example: 'My pet peeve is people who talk during films.' },
+        { word: 'take turns', ipa: '/teɪk ˈtɜːrnz/', translation: 'делать по очереди', example: 'We take turns cooking dinner.' },
+        { word: 'the last straw', ipa: '/ðə ˌlæst ˈstrɑː/', translation: 'последняя капля', example: 'When he ate my birthday cake, that was the last straw.' },
+        { word: 'sort something out', ipa: '/ˌsɔːrt ˈsʌmθɪŋ ˈaʊt/', translation: 'уладить, разобраться', example: "Let's sort this out before it gets worse." },
+        { word: 'hold a grudge', ipa: '/hoʊld ə ˈɡrʌdʒ/', translation: 'держать обиду', example: 'She never holds a grudge for long.' },
+      ],
+      dialogue: {
+        title: 'A talk about the dishes',
+        context: 'Зои и Арджун снимают квартиру вместе. Зои решает поговорить о домашних делах.',
+        lines: [
+          { speaker: 'Zoe', text: "Arjun, can we talk? I'd rather sort this out now than hold a grudge.", translation: 'Арджун, можно поговорить? Я лучше улажу всё сейчас, чем буду копить обиду.' },
+          { speaker: 'Arjun', text: 'Uh-oh. Is it the dishes again?', translation: 'Ой-ой. Опять посуда?' },
+          { speaker: 'Zoe', text: "Partly. I wish you wouldn't leave your plates lying around the living room. It's my biggest pet peeve.", translation: 'Отчасти. Хорошо бы ты перестал оставлять тарелки по всей гостиной. Меня это бесит больше всего.' },
+          { speaker: 'Arjun', text: "Fair enough. To be honest, I wish I hadn't agreed to do all the cooking. I never have time to clean afterwards.", translation: 'Справедливо. Честно говоря, зря я согласился взять на себя всю готовку. После неё у меня не остаётся времени на уборку.' },
+          { speaker: 'Zoe', text: "Then it's time we changed the system. We could take turns: one cooks, the other tidies up.", translation: 'Тогда пора поменять систему. Давай по очереди: один готовит, другой убирает.' },
+          { speaker: 'Arjun', text: "Deal. Although I'd rather you didn't cook on Fridays. Your curry nearly set off the fire alarm.", translation: 'Договорились. Правда, я бы предпочёл, чтобы по пятницам готовила не ты. От твоего карри чуть не сработала пожарная сигнализация.' },
+          { speaker: 'Zoe', text: 'That was one time! If only you would let me forget it.', translation: 'Это было один раз! Вот бы ты дал мне об этом забыть.' },
+          { speaker: 'Arjun', text: "Never. But seriously, thanks for not nagging. You're a very considerate roommate.", translation: 'Ни за что. А если серьёзно, спасибо, что не пилишь. Ты очень тактичная соседка.' },
+        ],
+      },
+      exercises: [
+        {
+          id: 'e1',
+          type: 'choice',
+          prompt: 'I wish I ___ so much at the party last night.',
+          options: ["didn't eat", "hadn't eaten", "wouldn't eat", "don't eat"],
+          answer: 1,
+          explanation: 'Сожаление о прошлом → wish + Past Perfect: hadn\'t eaten.',
+        },
+        {
+          id: 'e2',
+          type: 'choice',
+          prompt: "It's high time you ___ a proper job.",
+          options: ['found', 'find', 'will find', 'have found'],
+          answer: 0,
+          explanation: "It's (high) time + подлежащее + Past Simple: It's high time you found…",
+        },
+        {
+          id: 'e3',
+          type: 'choice',
+          prompt: "I'd rather you ___ my laptop without asking.",
+          options: ["don't use", "won't use", "haven't used", "didn't use"],
+          answer: 3,
+          explanation: "Would rather + другой человек + Past Simple: I'd rather you didn't use…",
+        },
+        {
+          id: 'e4',
+          type: 'choice',
+          prompt: 'Which sentence is WRONG?',
+          options: ['I wish I were taller.', 'I wish I would be taller.', 'I wish I was taller.', 'If only I were taller.'],
+          answer: 1,
+          explanation: 'Would после wish не используют о себе и о состояниях. Правильно: I wish I were (was) taller.',
+        },
+        {
+          id: 'e5',
+          type: 'choice',
+          prompt: 'My neighbor plays the drums at midnight. I wish he ___ playing so late.',
+          options: ['will stop', 'stops', 'would stop', 'has stopped'],
+          answer: 2,
+          explanation: 'Раздражение чужой привычкой и желание, чтобы человек изменился → wish + would.',
+        },
+        {
+          id: 'e6',
+          type: 'gap',
+          prompt: "It's time we ___ home. The last bus leaves in ten minutes.",
+          answers: ['went'],
+          hint: '(go)',
+          explanation: "It's time + подлежащее + Past Simple: It's time we went. Можно и It's time to go, но здесь уже есть we.",
+        },
+        {
+          id: 'e7',
+          type: 'gap',
+          prompt: "I'd rather ___ in tonight, if you don't mind.",
+          answers: ['stay'],
+          hint: '(stay)',
+          explanation: 'Would rather о себе → глагол без to: I\'d rather stay.',
+        },
+        {
+          id: 'e8',
+          type: 'order',
+          prompt: 'Собери предложение: «Жаль, что я не научился плавать в детстве».',
+          answer: 'I wish I had learned to swim as a child.',
+          distractors: ['would'],
+        },
+        {
+          id: 'e9',
+          type: 'order',
+          prompt: 'Собери предложение: «Давно пора тебе прибраться в комнате».',
+          answer: "It's about time you tidied up your room.",
+          alternatives: ["It's about time you tidied your room up."],
+          distractors: ['tidy'],
+        },
+        {
+          id: 'e10',
+          type: 'match',
+          prompt: 'Соедини выражение с переводом.',
+          pairs: [
+            ['the last straw', 'последняя капля'],
+            ['a pet peeve', 'то, что особенно бесит'],
+            ['put up with', 'терпеть, мириться'],
+            ['take turns', 'делать по очереди'],
+            ['hold a grudge', 'держать обиду'],
+          ],
+        },
+        {
+          id: 'e11',
+          type: 'listen',
+          audio: "Honestly, I'd rather we ate at home tonight. I'm exhausted, and that restaurant is always so loud.",
+          prompt: 'Чего хочет говорящий?',
+          options: ['Поужинать в ресторане', 'Поужинать дома', 'Лечь спать без ужина', 'Заказать еду в офис'],
+          answer: 1,
+        },
+        {
+          id: 'e12',
+          type: 'dictation',
+          audio: 'If only I had listened to my mother.',
+        },
+        {
+          id: 'e13',
+          type: 'speak',
+          phrase: "It's time we sorted this out properly.",
+          translation: 'Пора нам как следует с этим разобраться.',
+        },
+        {
+          id: 'e14',
+          type: 'reading',
+          title: 'Ask Nadia: “My roommate never cleans”',
+          passage:
+            'Dear Nadia,\nI share an apartment with an old friend from college, and I\'m starting to wish I had never suggested it. She\'s kind and funny, but she leaves her things lying around everywhere: shoes in the hallway, mugs on every shelf, wet towels on the sofa. I\'ve done all the chores for months. I\'d rather not lose a friend over dirty mugs, but I can\'t put up with this much longer. What should I do?\n— Tired in Toronto\n\nDear Tired,\nFirst, it\'s time you stopped doing everything yourself. As long as the apartment stays clean, your friend has no reason to notice the problem. I suspect she has no idea how you feel; most of us don\'t see our own mess.\n\nSecond, talk to her before you reach the last straw. Choose a calm moment, not the evening you find another towel on the sofa. Instead of saying “You never clean,” try “I wish we could share the chores more fairly.” People react far better to a request than to an accusation.\n\nFinally, agree on something concrete. Many roommates take turns week by week; others divide jobs according to what each person hates least. Whatever you choose, write it down.\n\nOld friendships are worth protecting. If only more people had this conversation early, there would be far fewer ruined friendships — and far fewer wet towels.\n— Nadia',
+          questions: [
+            {
+              prompt: "What is the writer's main worry?",
+              options: ['Paying more rent', 'Losing the friendship', 'Moving to another city'],
+              answer: 1,
+            },
+            {
+              prompt: 'Why does Nadia advise the writer to stop doing all the chores?',
+              options: ['To punish her friend', 'Because cleaning takes too long', 'So that her friend notices the problem'],
+              answer: 2,
+            },
+            {
+              prompt: 'How does Nadia suggest starting the conversation?',
+              options: ['With a request about sharing the chores', "With a list of the friend's faults", 'With a written complaint'],
+              answer: 0,
+            },
+          ],
+        },
+      ],
+      summary: [
+        'I wish + Past Simple — о настоящем; I wish + Past Perfect — о прошлом; I wish you would… — о чужом поведении.',
+        "It's time to go / It's time we went — после подлежащего Past Simple.",
+        "I'd rather stay (о себе), I'd rather you didn't… (о другом).",
+        'Прошедшая форма здесь значит «нереально», а не «в прошлом».',
+      ],
+    },
+  ],
 };
 export default unit;
