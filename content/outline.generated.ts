@@ -1767,51 +1767,198 @@ const outline: LevelOutline[] = [
  },
  {
   "level": "C2",
-  "title": "C2: точность, регистр и нюанс",
-  "description": "Расщеплённые предложения для смыслового акцента, номинализация и смена регистра, идиомы и фразовые глаголы, смягчение утверждений и тонкие оттенки значения слов.",
+  "title": "C2 — В совершенстве",
+  "description": "6 юнитов: тонкая настройка акцента и стиля, коннотация, ирония, идиоматика, сослагательное наклонение, академический и профессиональный голос, риторика и игра слов.",
   "units": [
    {
     "id": "c2-u1",
-    "title": "Focus",
-    "description": "Как расставлять акценты: cleft sentences, номинализация и выбор регистра.",
+    "title": "Focus. Фокус и акцент",
+    "description": "Учимся расставлять акценты, как носитель: cleft-предложения, инверсия и вынос для стиля, эллипсис в живой речи.",
     "file": "c2/c2-u01",
     "lessons": [
      {
       "id": "c2-u1-l1",
-      "title": "Cleft sentences",
+      "title": "Cleft sentences: all types",
       "topic": "Cleft sentences",
       "grammarRef": "cleft-sentences",
-      "exercises": 10,
-      "words": 8
+      "exercises": 13,
+      "words": 12
      },
      {
       "id": "c2-u1-l2",
-      "title": "Nominalisation and register",
-      "topic": "Nominalisation and register",
-      "exercises": 10,
-      "words": 8
+      "title": "Inversion and fronting for style",
+      "topic": "Inversion and fronting",
+      "grammarRef": "inversion",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "c2-u1-l3",
+      "title": "Ellipsis in everyday speech",
+      "topic": "Ellipsis in speech",
+      "grammarRef": "ellipsis-substitution",
+      "exercises": 14,
+      "words": 11
      }
     ]
    },
    {
     "id": "c2-u2",
-    "title": "Nuance",
-    "description": "Идиомы и фразовые глаголы, смягчение высказываний и тонкие оттенки значения.",
+    "title": "Nuance. Оттенки смысла",
+    "description": "Учимся смягчать высказывания, выбирать слово с нужной окраской и понимать преуменьшение и иронию.",
     "file": "c2/c2-u02",
     "lessons": [
      {
       "id": "c2-u2-l1",
-      "title": "Idioms and idiomatic phrasal verbs",
-      "topic": "Idioms and phrasal verbs",
-      "exercises": 10,
-      "words": 8
+      "title": "Hedging and softening",
+      "topic": "Hedging",
+      "grammarRef": "hedging",
+      "exercises": 13,
+      "words": 12
      },
      {
       "id": "c2-u2-l2",
-      "title": "Hedging, softening and connotation",
-      "topic": "Hedging and connotation",
-      "exercises": 10,
-      "words": 9
+      "title": "Connotation and near synonyms",
+      "topic": "Connotation",
+      "grammarRef": "connotation",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "c2-u2-l3",
+      "title": "Understatement and irony",
+      "topic": "Understatement and irony",
+      "grammarRef": "connotation",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "c2-u3",
+    "title": "Idiomatic English. Живой идиоматичный английский",
+    "description": "Учимся уместно пользоваться идиомами, различать тонкие значения фразовых глаголов и устойчивые пары вроде by and large.",
+    "file": "c2/c2-u03",
+    "lessons": [
+     {
+      "id": "c2-u3-l1",
+      "title": "Idioms in context",
+      "topic": "Idioms",
+      "grammarRef": "idioms",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "c2-u3-l2",
+      "title": "Phrasal verbs: subtle meanings",
+      "topic": "Phrasal verbs",
+      "grammarRef": "phrasal-verbs",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "c2-u3-l3",
+      "title": "Binomials and fixed expressions",
+      "topic": "Binomials and fixed expressions",
+      "grammarRef": "collocations",
+      "exercises": 13,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "c2-u4",
+    "title": "Fine grammar. Тонкая грамматика",
+    "description": "Сослагательное наклонение, нереальное прошлое после as if и suppose, абсолютные и причастные обороты.",
+    "file": "c2/c2-u04",
+    "lessons": [
+     {
+      "id": "c2-u4-l1",
+      "title": "Subjunctive: insist that he be",
+      "topic": "Subjunctive",
+      "grammarRef": "subjunctive",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "c2-u4-l2",
+      "title": "As if, as though, suppose: the unreal past",
+      "topic": "Unreal past",
+      "grammarRef": "unreal-past",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "c2-u4-l3",
+      "title": "Absolute and participle constructions",
+      "topic": "Participle clauses",
+      "grammarRef": "participle-clauses",
+      "exercises": 15,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "c2-u5",
+    "title": "Professional voice. Профессиональный голос",
+    "description": "Академический стиль, ссылки на источники с позицией автора и язык уверенной презентации.",
+    "file": "c2/c2-u05",
+    "lessons": [
+     {
+      "id": "c2-u5-l1",
+      "title": "Academic style",
+      "topic": "Nominalization",
+      "grammarRef": "nominalisation",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "c2-u5-l2",
+      "title": "Citing sources and taking a stance",
+      "topic": "Reporting verbs and stance",
+      "grammarRef": "register",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "c2-u5-l3",
+      "title": "The language of presentations",
+      "topic": "Signposting in presentations",
+      "grammarRef": "discourse-markers",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "c2-u6",
+    "title": "Rhetoric. Риторика",
+    "description": "Приёмы убеждения, конверсия и редкие аффиксы, а также юмор, игра слов и намеренная смена регистра.",
+    "file": "c2/c2-u06",
+    "lessons": [
+     {
+      "id": "c2-u6-l1",
+      "title": "Rhetorical devices of persuasion",
+      "topic": "Rhetorical devices",
+      "grammarRef": "discourse-markers",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "c2-u6-l2",
+      "title": "Word formation: conversion and rare affixes",
+      "topic": "Conversion and affixes",
+      "grammarRef": "word-formation",
+      "exercises": 15,
+      "words": 13
+     },
+     {
+      "id": "c2-u6-l3",
+      "title": "Humor, wordplay and register shifts",
+      "topic": "Humor and register",
+      "grammarRef": "register",
+      "exercises": 14,
+      "words": 13
      }
     ]
    }
