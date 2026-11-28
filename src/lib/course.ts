@@ -1,7 +1,7 @@
 import { courses } from '../../content';
 import type { Lesson, LevelCourse, Unit } from '../../content/schema';
 import { offerConfig } from '../config/offers';
-import { addXp, markLevelsDone, unlockAchievements, XP, type Achievement } from './progress';
+import { addXp, markLevelsDone, PASS_SCORE, unlockAchievements, XP, type Achievement } from './progress';
 import { cardId, newCard } from './srs';
 import type { AppState, Level } from './store';
 
@@ -25,7 +25,7 @@ export function findLesson(id: string): LessonRef | null {
 /** Первый непройденный урок уровня (или первый урок уровня, если всё пройдено). */
 export function nextLessonFor(state: AppState, level: Level): Lesson | null {
   const lessons = courses.find(c => c.level === level)?.units.flatMap(u => u.lessons) ?? [];
-  return lessons.find(l => !state.lessons[l.id]) ?? lessons[0] ?? null;
+  return lessons.find(l => (state.lessons[l.id]?.score ?? -1) < PASS_SCORE) ?? lessons[0] ?? null;
 }
 
 /** Учёт ошибок подряд по теме; true — пора мягко предложить разобрать тему с преподавателем. */

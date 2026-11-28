@@ -41,13 +41,16 @@ export function todayXp(state: AppState, today: string): number {
 
 /* ---------- Курс ---------- */
 
+/** Урок засчитывается в прогресс уровня, если пройден хотя бы на столько */
+export const PASS_SCORE = 0.6;
+
 export function lessonsOf(level: Level) {
   return courses.find(c => c.level === level)?.units.flatMap(u => u.lessons) ?? [];
 }
 
 export function levelProgress(state: AppState, level: Level): { done: number; total: number } {
   const lessons = lessonsOf(level);
-  return { done: lessons.filter(l => state.lessons[l.id]).length, total: lessons.length };
+  return { done: lessons.filter(l => (state.lessons[l.id]?.score ?? -1) >= PASS_SCORE).length, total: lessons.length };
 }
 
 export function isLevelComplete(state: AppState, level: Level): boolean {

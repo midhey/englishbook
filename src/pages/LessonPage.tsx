@@ -201,6 +201,9 @@ function LessonRunner({ lessonId }: { lessonId: string }) {
           <strong>+{completion.newWords}</strong> слов в словарь
         </li>
       </ul>
+      {percent < 60 && (
+        <p className="muted">Урок засчитывается в прогресс уровня от 60%. Перечитай объяснение и попробуй ещё раз — второй заход всегда легче.</p>
+      )}
       <section className="card">
         <h2 className="card__title">Что запомнить</h2>
         <ul className="checklist">

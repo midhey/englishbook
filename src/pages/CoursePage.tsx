@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { courses } from '../../content';
-import { levelProgress } from '../lib/progress';
+import { levelProgress, PASS_SCORE } from '../lib/progress';
 import { useAppState } from '../lib/store';
 import { LEVEL_NAMES } from '../lib/labels';
 import { nextLessonFor } from '../lib/course';
@@ -73,18 +73,19 @@ export function CoursePage() {
                   <ol className="lessons">
                     {unit.lessons.map(lesson => {
                       const result = state.lessons[lesson.id];
+                      const passed = (result?.score ?? -1) >= PASS_SCORE;
                       return (
                         <li key={lesson.id}>
-                          <Link to={`/lesson/${lesson.id}`} className={`lesson-link${result ? ' is-done' : ''}`}>
+                          <Link to={`/lesson/${lesson.id}`} className={`lesson-link${passed ? ' is-done' : ''}`}>
                             <span className="lesson-link__mark" aria-hidden="true">
-                              {result ? '✓' : '○'}
+                              {passed ? '✓' : result ? '◐' : '○'}
                             </span>
                             <span>
                               {lesson.title}
                               <span className="small muted"> · {lesson.topic}</span>
                             </span>
                             {result && <span className="small muted lesson-link__score">{Math.round(result.score * 100)}%</span>}
-                            <span className="visually-hidden">{result ? '(пройден)' : ''}</span>
+                            <span className="visually-hidden">{passed ? '(пройден)' : result ? '(стоит повторить)' : ''}</span>
                           </Link>
                         </li>
                       );
