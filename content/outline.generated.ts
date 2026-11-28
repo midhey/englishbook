@@ -786,78 +786,390 @@ const outline: LevelOutline[] = [
  },
  {
   "level": "B1",
-  "title": "B1 — Intermediate",
-  "description": "Ты уже можешь поддержать простой разговор. Теперь учимся рассказывать о своём опыте, строить предположения, давать советы и говорить о работе и учёбе.",
+  "title": "B1 — Средний",
+  "description": "12 юнитов: опыт и достижения, истории в прошлом, будущее и условия, модальные глаголы, пассив, придаточные, косвенная речь и вежливые вопросы. Говорим о работе, учёбе, новостях и деньгах.",
   "units": [
    {
     "id": "b1-u1",
-    "title": "Experiences",
-    "description": "Рассказываем о жизненном опыте и о том, что происходило в прошлом: present perfect, past simple, past continuous.",
+    "title": "Life experience. Жизненный опыт",
+    "description": "Учимся рассказывать о своём опыте и достижениях: Present Perfect или Past Simple, Present Perfect Continuous, for и since.",
     "file": "b1/b1-u01",
     "lessons": [
      {
       "id": "b1-u1-l1",
-      "title": "Have you ever...? Present perfect or past simple",
-      "topic": "Present perfect vs past simple",
+      "title": "Have you ever...? Present Perfect или Past Simple",
+      "topic": "Present Perfect vs Past Simple",
       "grammarRef": "present-perfect",
-      "exercises": 10,
-      "words": 8
+      "exercises": 14,
+      "words": 11
      },
      {
       "id": "b1-u1-l2",
-      "title": "What were you doing? Past continuous",
-      "topic": "Past continuous",
-      "grammarRef": "past-continuous",
-      "exercises": 10,
-      "words": 8
+      "title": "I've been waiting for ages! Present Perfect Continuous",
+      "topic": "Present Perfect Continuous",
+      "grammarRef": "present-perfect-continuous",
+      "exercises": 14,
+      "words": 11
+     },
+     {
+      "id": "b1-u1-l3",
+      "title": "For, since и достижения",
+      "topic": "for и since, достижения",
+      "grammarRef": "present-perfect-continuous",
+      "exercises": 12,
+      "words": 12
      }
     ]
    },
    {
     "id": "b1-u2",
-    "title": "What if",
-    "description": "Говорим о возможном и невозможном, даём советы и обсуждаем правила: условные предложения и модальные глаголы.",
+    "title": "Stories. Истории",
+    "description": "Учимся рассказывать истории: Past Continuous для фона, when и while для двух действий и связки first, then, eventually.",
     "file": "b1/b1-u02",
     "lessons": [
      {
       "id": "b1-u2-l1",
-      "title": "If it rains... First and second conditionals",
-      "topic": "First and second conditionals",
-      "grammarRef": "conditionals",
-      "exercises": 10,
-      "words": 8
+      "title": "What were you doing? Past Continuous",
+      "topic": "Past Continuous",
+      "grammarRef": "past-continuous",
+      "exercises": 14,
+      "words": 11
      },
      {
       "id": "b1-u2-l2",
-      "title": "You should, you must, you might: modal verbs",
-      "topic": "Modal verbs: advice, obligation, possibility",
-      "grammarRef": "modal-verbs",
-      "exercises": 10,
-      "words": 8
+      "title": "When the phone rang... when и while",
+      "topic": "Past Continuous + Past Simple: when / while",
+      "grammarRef": "past-continuous",
+      "exercises": 14,
+      "words": 11
+     },
+     {
+      "id": "b1-u2-l3",
+      "title": "First, then, eventually: рассказываем историю",
+      "topic": "Слова-связки в рассказе",
+      "grammarRef": "linking-words",
+      "exercises": 14,
+      "words": 12
      }
     ]
    },
    {
     "id": "b1-u3",
-    "title": "Work, study and how things are made",
-    "description": "Описываем процессы и говорим о работе и учёбе: passive voice и полезная лексика.",
+    "title": "The future. Будущее",
+    "description": "Говорим о планах, договорённостях и прогнозах, учимся строить фразы с when, as soon as, until и рассказывать о карьере.",
     "file": "b1/b1-u03",
     "lessons": [
      {
       "id": "b1-u3-l1",
-      "title": "How is it made? Passive voice",
-      "topic": "Passive voice (present and past)",
-      "grammarRef": "passive-voice",
-      "exercises": 10,
-      "words": 8
+      "title": "Will, going to или Present Continuous?",
+      "topic": "Future forms: will, going to, Present Continuous",
+      "grammarRef": "future-forms",
+      "exercises": 14,
+      "words": 11
      },
      {
       "id": "b1-u3-l2",
-      "title": "Work and study life",
-      "topic": "Work and study vocabulary",
+      "title": "When I get there... when, as soon as, until",
+      "topic": "Future time clauses",
+      "grammarRef": "future-time-clauses",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "b1-u3-l3",
+      "title": "Карьера и планы на жизнь",
+      "topic": "Планы на будущее: карьера",
+      "grammarRef": "future-time-clauses",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b1-u4",
+    "title": "Conditions. Условия",
+    "description": "Учимся говорить о реальных и воображаемых ситуациях: zero, first и second conditional, а также unless, in case и as long as.",
+    "file": "b1/b1-u04",
+    "lessons": [
+     {
+      "id": "b1-u4-l1",
+      "title": "If it rains... Zero и first conditional",
+      "topic": "Zero and first conditional",
+      "grammarRef": "conditionals",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "b1-u4-l2",
+      "title": "If I won a million... Second conditional",
+      "topic": "Second conditional",
+      "grammarRef": "conditionals",
+      "exercises": 14,
+      "words": 11
+     },
+     {
+      "id": "b1-u4-l3",
+      "title": "Unless, in case, as long as",
+      "topic": "unless, in case, as long as",
+      "grammarRef": "conditionals",
+      "exercises": 15,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b1-u5",
+    "title": "Modals. Модальные глаголы",
+    "description": "Учимся говорить об обязанностях и советах, строить догадки и вежливо просить с помощью модальных глаголов.",
+    "file": "b1/b1-u05",
+    "lessons": [
+     {
+      "id": "b1-u5-l1",
+      "title": "Must, have to, should: rules and advice",
+      "topic": "must, have to, should",
+      "grammarRef": "modal-verbs",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u5-l2",
+      "title": "It must be, it can't be: making guesses",
+      "topic": "Modals of deduction",
+      "grammarRef": "modals-of-deduction",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u5-l3",
+      "title": "Could you…? Would you mind…? Polite requests",
+      "topic": "Polite requests",
+      "grammarRef": "modal-verbs",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b1-u6",
+    "title": "How things are made. Как всё устроено",
+    "description": "Осваиваем страдательный залог: рассказываем, как делают вещи, что строят и ремонтируют и кто что изобрёл.",
+    "file": "b1/b1-u06",
+    "lessons": [
+     {
+      "id": "b1-u6-l1",
+      "title": "It is made, it was made: passive in Present and Past Simple",
+      "topic": "Passive: Present and Past Simple",
       "grammarRef": "passive-voice",
-      "exercises": 10,
-      "words": 10
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u6-l2",
+      "title": "It's being repaired: passive in other tenses and with modals",
+      "topic": "Passive: other tenses and modals",
+      "grammarRef": "passive-voice",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u6-l3",
+      "title": "Inventions and how things work",
+      "topic": "Passive: inventions and processes",
+      "grammarRef": "passive-voice",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b1-u7",
+    "title": "People and places. Люди и места",
+    "description": "Учимся точно описывать людей, вещи и места с помощью придаточных: who, which, that, where, whose, when.",
+    "file": "b1/b1-u07",
+    "lessons": [
+     {
+      "id": "b1-u7-l1",
+      "title": "The man who lives next door: who, which, that",
+      "topic": "Relative clauses: who, which, that",
+      "grammarRef": "relative-clauses",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u7-l2",
+      "title": "The town where I grew up: where, whose, when",
+      "topic": "Relative clauses: where, whose, when",
+      "grammarRef": "relative-clauses",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u7-l3",
+      "title": "Describing people and places precisely",
+      "topic": "Describing people and places",
+      "grammarRef": "relative-clauses",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b1-u8",
+    "title": "Verb patterns. Глагол + глагол",
+    "description": "Разбираемся, когда после глагола нужен -ing, а когда to, учимся говорить о цели и рассказывать о своих увлечениях.",
+    "file": "b1/b1-u08",
+    "lessons": [
+     {
+      "id": "b1-u8-l1",
+      "title": "I enjoy cooking, I decided to cook: gerund or infinitive",
+      "topic": "Gerund or infinitive after verbs",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u8-l2",
+      "title": "I came here to study: to for purpose and after adjectives",
+      "topic": "Infinitive of purpose; adjective + to",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u8-l3",
+      "title": "Hobbies and free time",
+      "topic": "Verb patterns: hobbies",
+      "grammarRef": "gerund-infinitive",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b1-u9",
+    "title": "Money and quantity. Деньги и количество",
+    "description": "Сравниваем цены и товары точнее, говорим «оба», «ни один», «любой» и учимся спокойно решать денежные вопросы в магазине.",
+    "file": "b1/b1-u09",
+    "lessons": [
+     {
+      "id": "b1-u9-l1",
+      "title": "Much cheaper, the more… the better",
+      "topic": "Усиление сравнения: much, a bit, the more… the better",
+      "grammarRef": "comparatives",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "b1-u9-l2",
+      "title": "All, both, neither, either, none",
+      "topic": "all, both, neither, either, none",
+      "grammarRef": "quantifiers",
+      "exercises": 12,
+      "words": 12
+     },
+     {
+      "id": "b1-u9-l3",
+      "title": "Money and shopping",
+      "topic": "Деньги и покупки",
+      "grammarRef": "quantifiers",
+      "exercises": 12,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "b1-u10",
+    "title": "News and messages. Новости и сообщения",
+    "description": "Учимся пересказывать чужие слова и вопросы, различать say и tell и понимать язык новостей.",
+    "file": "b1/b1-u10",
+    "lessons": [
+     {
+      "id": "b1-u10-l1",
+      "title": "She said she was busy: reported statements",
+      "topic": "Косвенная речь: утверждения",
+      "grammarRef": "reported-speech",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u10-l2",
+      "title": "Say or tell? Reported questions",
+      "topic": "say / tell, косвенные вопросы",
+      "grammarRef": "reported-speech",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "b1-u10-l3",
+      "title": "News and media",
+      "topic": "Новости и медиа",
+      "grammarRef": "reported-speech",
+      "exercises": 12,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "b1-u11",
+    "title": "Polite conversation. Вежливый разговор",
+    "description": "Поддерживаем светскую беседу с разделительными вопросами, вежливо спрашиваем через косвенные вопросы и уточняем информацию в поездке.",
+    "file": "b1/b1-u11",
+    "lessons": [
+     {
+      "id": "b1-u11-l1",
+      "title": "It's lovely, isn't it? Question tags",
+      "topic": "Разделительные вопросы",
+      "grammarRef": "question-tags",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "b1-u11-l2",
+      "title": "Could you tell me where…? Indirect questions",
+      "topic": "Косвенные вопросы",
+      "grammarRef": "indirect-questions",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "b1-u11-l3",
+      "title": "On the road: asking and checking",
+      "topic": "В поездке: спросить и уточнить",
+      "grammarRef": "indirect-questions",
+      "exercises": 12,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "b1-u12",
+    "title": "Work and study. Работа и учёба",
+    "description": "Говорим о старых привычках и новых условиях, оцениваем учёбу через so, such, too, enough и готовимся к собеседованию с фразовыми глаголами.",
+    "file": "b1/b1-u12",
+    "lessons": [
+     {
+      "id": "b1-u12-l1",
+      "title": "Used to, be used to, get used to",
+      "topic": "used to / be used to / get used to",
+      "grammarRef": "used-to",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u12-l2",
+      "title": "So, such, too, enough",
+      "topic": "so, such, too, enough",
+      "grammarRef": "so-such-too-enough",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "b1-u12-l3",
+      "title": "Job interview: phrasal verbs",
+      "topic": "Фразовые глаголы о работе",
+      "grammarRef": "phrasal-verbs",
+      "exercises": 12,
+      "words": 13
      }
     ]
    }

@@ -2,437 +2,442 @@ import type { Unit } from '../../schema';
 
 const unit: Unit = {
   id: "b1-u1",
-  title: "Experiences",
-  description: "Рассказываем о жизненном опыте и о том, что происходило в прошлом: present perfect, past simple, past continuous.",
+  title: "Life experience. Жизненный опыт",
+  description: "Учимся рассказывать о своём опыте и достижениях: Present Perfect или Past Simple, Present Perfect Continuous, for и since.",
   lessons: [
     {
       id: "b1-u1-l1",
-      title: "Have you ever...? Present perfect or past simple",
-      topic: "Present perfect vs past simple",
+      title: "Have you ever...? Present Perfect или Past Simple",
+      topic: "Present Perfect vs Past Simple",
       grammarRef: "present-perfect",
-      theory: "Когда мы говорим о прошлом, нужно выбрать: **past simple** или **present perfect**. Главный вопрос: названо ли конкретное время?\n\n**Past simple** — действие закончено в определённый момент: *yesterday, last year, in 2019, two days ago*. Мы знаем, когда это случилось.\n\n**Present perfect** (have/has + третья форма глагола) — важен результат или опыт к настоящему моменту, а время не названо или ещё не закончилось: *ever, never, already, yet, just, recently, today*.\n\nС периодом, который длится до сих пор, используем **for** (как долго) и **since** (с какого момента):\n\n- I have lived here **for** five years.\n- I have lived here **since** 2020.\n\nПолезная схема: сначала спрашиваем опыт (**Have you ever been to Rome?**), а когда выясняем подробности, переходим на past simple (**When did you go? Did you like it?**).\n\nСлова **been** и **gone** различаются: *She has been to Paris* — она там побывала и вернулась; *She has gone to Paris* — она уехала и сейчас там.\n\nНе волнуйся, если сначала будешь путаться: найди в предложении слово-подсказку, и выбор станет проще.",
+      theory: "С Present Perfect ты уже знаком. Теперь главное — уверенно выбирать между ним и Past Simple. В русском в обоих случаях одно прошедшее время («я был в Риме»), поэтому выбор приходится делать по смыслу.\n\n**Past Simple** — действие закончилось в законченный период. Время названо или понятно из контекста: yesterday, last summer, in 2015, two years ago, when I was a child. Вопрос **When...?** — всегда Past Simple.\n\n**Present Perfect** (have/has + V3) — есть связь с настоящим:\n\n- опыт за жизнь без указания времени: I've climbed a volcano;\n- период ещё не закончился: today, this week, so far, in my life;\n- результат важен сейчас: I've lost my keys, I can't get in.\n\nОбычная схема разговора: начинаем с Present Perfect, а подробности рассказываем в Past Simple.\n\n- Have you ever been to Georgia? — Yes, I have. I **went** there in 2019. It **was** amazing.\n\n**Типичная ошибка:** ставить Present Perfect рядом с точным временем. Неверно: I have seen him yesterday. Верно: **I saw him yesterday.** Слова ago, last, yesterday, in + год — сигнал Past Simple.\n\nЕщё одна ловушка — **for** с законченным периодом: I **lived** in Portugal for a year (больше там не живу) — Past Simple. А I**'ve lived** here for a year — живу до сих пор.\n\nПосле **This is the first time...** всегда Present Perfect: This is the first time I've tried oysters.",
       examples: [
-        [
-          "I have visited three countries this year.",
-          "В этом году я побывал в трёх странах."
-        ],
-        [
-          "We visited Lisbon last summer.",
-          "Прошлым летом мы были в Лиссабоне."
-        ],
-        [
-          "Have you ever tried octopus?",
-          "Ты когда-нибудь пробовал осьминога?"
-        ],
-        [
-          "She has worked here since March.",
-          "Она работает здесь с марта."
-        ],
-        [
-          "My brother has just called me.",
-          "Мне только что позвонил брат."
-        ]
+        ["Have you ever been to Georgia?", "Ты когда-нибудь был в Грузии?"],
+        ["Yes, I went there two years ago.", "Да, я ездил туда два года назад."],
+        ["I've visited four new cities so far this year.", "В этом году я уже побывал в четырёх новых городах."],
+        ["She lived in Portugal for a year after university.", "После университета она год жила в Португалии."],
+        ["When did you learn to swim?", "Когда ты научился плавать?"],
+        ["This is the first time I've tried oysters.", "Я впервые пробую устриц."],
+        ["We haven't seen each other since school.", "Мы не виделись со школы."]
       ],
       vocab: [
-        {
-          word: "experience",
-          translation: "опыт",
-          example: "Teaching kids is a great experience."
-        },
-        {
-          word: "abroad",
-          translation: "за границей",
-          example: "My cousin has studied abroad twice."
-        },
-        {
-          word: "ever",
-          translation: "когда-либо",
-          example: "Have you ever met a famous person?"
-        },
-        {
-          word: "never",
-          translation: "никогда",
-          example: "I have never seen snow in person."
-        },
-        {
-          word: "already",
-          translation: "уже",
-          example: "They have already left the office."
-        },
-        {
-          word: "yet",
-          translation: "ещё; уже (в вопросах)",
-          example: "I haven't read the message yet."
-        },
-        {
-          word: "recently",
-          translation: "недавно",
-          example: "We have recently moved to a new flat."
-        },
-        {
-          word: "since",
-          translation: "с (какого-то момента)",
-          example: "He has played the guitar since he was ten."
-        }
+        { word: "experience", ipa: "/ɪkˈspɪriəns/", translation: "опыт; случай, впечатление", example: "Living in a dorm was a great experience." },
+        { word: "abroad", ipa: "/əˈbrɔːd/", translation: "за границей; за границу", example: "Have you ever worked abroad?" },
+        { word: "adventure", ipa: "/ədˈventʃər/", translation: "приключение", example: "Our trip to the mountains was a real adventure." },
+        { word: "memorable", ipa: "/ˈmemərəbəl/", translation: "запоминающийся", example: "It was the most memorable day of my life." },
+        { word: "unforgettable", ipa: "/ˌʌnfərˈɡetəbəl/", translation: "незабываемый", example: "We had an unforgettable week in Altai." },
+        { word: "once", ipa: "/wʌns/", translation: "один раз; однажды", example: "I've been on a plane only once." },
+        { word: "twice", ipa: "/twaɪs/", translation: "дважды", example: "She has failed her driving test twice." },
+        { word: "recently", ipa: "/ˈriːsəntli/", translation: "недавно, в последнее время", example: "Have you read any good books recently?" },
+        { word: "so far", ipa: "/soʊ ˈfɑːr/", translation: "пока что, на данный момент", example: "So far, everything has gone well." },
+        { word: "lifetime", ipa: "/ˈlaɪftaɪm/", translation: "(вся) жизнь", example: "It was the trip of a lifetime." },
+        { word: "try something new", ipa: "/ˌtraɪ ˌsʌmθɪŋ ˈnuː/", translation: "попробовать что-то новое", example: "I want to try something new this summer." }
       ],
+      dialogue: {
+        title: "Have you ever lived abroad?",
+        context: "Лена и Маркус знакомятся на курсах фотографии и болтают в перерыве.",
+        lines: [
+          { speaker: "Marcus", text: "So, Lena, have you ever lived abroad?", translation: "Лена, а ты когда-нибудь жила за границей?" },
+          { speaker: "Lena", text: "Yes, I have. I lived in Portugal for a year after university.", translation: "Да. После университета я год жила в Португалии." },
+          { speaker: "Marcus", text: "Really? What did you do there?", translation: "Правда? И чем ты там занималась?" },
+          { speaker: "Lena", text: "I worked at a small hotel near the ocean. It was an unforgettable year.", translation: "Работала в маленьком отеле у океана. Это был незабываемый год." },
+          { speaker: "Marcus", text: "I've never lived abroad, but I've traveled a lot recently.", translation: "Я никогда не жил за границей, но в последнее время много путешествую." },
+          { speaker: "Lena", text: "Where have you been this year?", translation: "Где ты побывал в этом году?" },
+          { speaker: "Marcus", text: "I've been to Turkey and Armenia so far. I went to Yerevan in May.", translation: "Пока что в Турции и Армении. В Ереван я ездил в мае." },
+          { speaker: "Lena", text: "Did you like it?", translation: "Тебе понравилось?" },
+          { speaker: "Marcus", text: "I loved it! I tried so many new dishes there.", translation: "Очень! Я попробовал там столько новых блюд." },
+          { speaker: "Lena", text: "Lucky you. I haven't traveled anywhere this year.", translation: "Везёт тебе. А я в этом году никуда не ездила." }
+        ]
+      },
       exercises: [
         {
-          id: "e1",
-          type: "choice",
-          prompt: "I ___ to Italy twice in my life.",
-          options: [
-            "went",
-            "have been",
-            "was going"
-          ],
+          id: "e1", type: "choice",
+          prompt: "We ___ to Kazan three years ago.",
+          options: ["have moved", "moved", "have been moving"],
           answer: 1,
-          explanation: "Время не названо, важен опыт, поэтому present perfect."
+          explanation: "Three years ago — точное время в прошлом, поэтому Past Simple."
         },
         {
-          id: "e2",
-          type: "choice",
-          prompt: "We ___ the new museum last Sunday.",
-          options: [
-            "have visited",
-            "visited",
-            "have been visiting"
-          ],
+          id: "e2", type: "choice",
+          prompt: "So far this year, Nadia ___ four books in Spanish.",
+          options: ["has finished", "finished", "was finishing"],
+          answer: 0,
+          explanation: "So far this year — период ещё идёт, нужен Present Perfect."
+        },
+        {
+          id: "e3", type: "gap",
+          prompt: "When ___ you start working here?",
+          answers: ["did"],
+          hint: "вспомогательный глагол",
+          explanation: "Вопрос с When всегда в Past Simple: When did you start...?"
+        },
+        {
+          id: "e4", type: "gap",
+          prompt: "Kevin ___ never seen the ocean, but he wants to go next summer.",
+          answers: ["has"],
+          hint: "have или has?",
+          explanation: "Опыт до сих пор, подлежащее he — has never seen."
+        },
+        {
+          id: "e5", type: "gap",
+          prompt: "I ___ my arm when I was nine.",
+          answers: ["broke"],
+          hint: "break",
+          explanation: "When I was nine — законченный момент в прошлом: Past Simple, broke."
+        },
+        {
+          id: "e6", type: "choice",
+          prompt: "— Have you ever eaten durian? — Yes, I ___ it last spring in Thailand.",
+          options: ["have tried", "tried", "was trying"],
           answer: 1,
-          explanation: "Last Sunday — конкретное время, нужен past simple."
+          explanation: "Ответ про опыт начинается с Present Perfect, но подробности с last spring — уже Past Simple."
         },
         {
-          id: "e3",
-          type: "gap",
-          prompt: "My neighbor has lived in Kazan ___ 2019.",
-          answers: [
-            "since"
-          ],
-          hint: "с какого момента",
-          explanation: "Since + точка отсчёта (год, месяц, день)."
+          id: "e7", type: "choice",
+          prompt: "This is the first time I ___ a cake myself.",
+          options: ["have baked", "baked", "bake"],
+          answer: 0,
+          explanation: "После This is the first time... всегда Present Perfect."
         },
         {
-          id: "e4",
-          type: "gap",
-          prompt: "Have you ___ tried Georgian food?",
-          answers: [
-            "ever"
-          ],
-          hint: "когда-либо",
-          explanation: "В вопросах об опыте используем ever."
-        },
-        {
-          id: "e5",
-          type: "match",
-          prompt: "Подбери перевод к каждому слову.",
+          id: "e8", type: "match",
+          prompt: "Подбери перевод.",
           pairs: [
-            [
-              "never",
-              "никогда"
-            ],
-            [
-              "already",
-              "уже"
-            ],
-            [
-              "recently",
-              "недавно"
-            ],
-            [
-              "abroad",
-              "за границей"
-            ],
-            [
-              "since",
-              "с (момента)"
-            ]
+            ["abroad", "за границей"],
+            ["memorable", "запоминающийся"],
+            ["so far", "пока что"],
+            ["twice", "дважды"],
+            ["adventure", "приключение"]
           ]
         },
         {
-          id: "e6",
-          type: "order",
+          id: "e9", type: "order",
+          prompt: "Собери вопрос.",
+          answer: "Have you ever been to Mexico?",
+          distractors: ["went"]
+        },
+        {
+          id: "e10", type: "order",
           prompt: "Собери предложение.",
-          answer: "I have never eaten sushi.",
-          distractors: [
-            "ate"
-          ]
+          answer: "I haven't seen her since Monday.",
+          distractors: ["didn't"]
         },
         {
-          id: "e7",
-          type: "listen",
-          audio: "Anna: Have you ever been to Prague? Tom: Yes, I went there in 2021. We stayed for a week and walked everywhere.",
-          prompt: "When did Tom visit Prague?",
-          options: [
-            "In 2021",
-            "Last week",
-            "He has never been there"
-          ],
-          answer: 0
+          id: "e11", type: "listen",
+          audio: "Have I ever worked abroad? Yes, I have. After university I spent two years in Canada. I taught English to teenagers there, and I really loved it.",
+          prompt: "What did the speaker do in Canada?",
+          options: ["Studied at university", "Taught English", "Worked at a hotel"],
+          answer: 1
         },
         {
-          id: "e8",
-          type: "dictation",
-          audio: "I have just finished my report."
+          id: "e12", type: "dictation",
+          audio: "She has never flown in a small plane."
         },
         {
-          id: "e9",
-          type: "speak",
-          phrase: "Have you ever lost your keys?",
-          translation: "Ты когда-нибудь терял ключи?"
+          id: "e13", type: "speak",
+          phrase: "I've been to Spain, but I haven't seen Madrid.",
+          translation: "Я был в Испании, но Мадрид не видел."
         },
         {
-          id: "e10",
-          type: "reading",
-          title: "Maya's big plan",
-          passage: "Maya is twenty-eight and works as a nurse in Leeds. She loves traveling, but she has never taken a long vacation. Instead, she has visited many places on short trips. She has been to Spain three times, and she has seen the mountains of Wales more often than she can count. Last year she went to Norway for four days. She took a night train, walked along a fjord and tried smoked fish for the first time. \"It was cold, but I loved every minute,\" she says. Since then, she has saved a little money every month. Her plan is to visit Japan next spring. She has already bought a guidebook, and she has started learning basic phrases, but she hasn't booked her flights yet. Her friend Dan has been to Japan twice. He has promised to send her a list of his favorite small towns. Maya has never eaten real ramen in Tokyo, so that is the first thing on her list. \"I have waited a long time for this trip,\" she says. \"I want to do it properly.\"",
+          id: "e14", type: "reading",
+          title: "A year of firsts",
+          passage: "Last January, Sofia made a promise to herself: one new experience every month. Twelve months later, she has kept it. \"I have done more this year than in the previous five,\" she laughs. In February she took a pottery class, and in April she went camping alone for the first time. The summer was the busiest part. She learned to paddleboard on a lake near her town and volunteered at a music festival. Not everything went well. In October she tried rock climbing and fell on her first day, so her knee still hurts sometimes. \"That was the only real disaster,\" she says. So far, her favorite experience has been a night train across the country, because she met people from all over the world. Has she finished? Not quite. December has just started, and she hasn't decided what to do yet. Her friends have suggested ice skating, but Sofia wants something more unusual. \"I've never sung on a stage,\" she says. \"Maybe that's next.\"",
           questions: [
-            {
-              prompt: "What has Maya never done?",
-              options: [
-                "Taken a long vacation",
-                "Visited Spain",
-                "Traveled by train"
-              ],
-              answer: 0
-            },
-            {
-              prompt: "When did Maya go to Norway?",
-              options: [
-                "Last year",
-                "Next spring",
-                "Three years ago"
-              ],
-              answer: 0
-            },
-            {
-              prompt: "What has Maya not done yet?",
-              options: [
-                "Bought a guidebook",
-                "Booked her flights",
-                "Started learning phrases"
-              ],
-              answer: 1
-            }
+            { prompt: "What did Sofia do in April?", options: ["She took a pottery class", "She went camping alone", "She tried rock climbing"], answer: 1 },
+            { prompt: "What has been her favorite experience so far?", options: ["Paddleboarding on a lake", "A night train trip", "Singing on a stage"], answer: 1 },
+            { prompt: "What is true about December?", options: ["She has already chosen an activity", "She hasn't decided yet", "She has gone ice skating"], answer: 1 }
           ]
         }
       ],
       summary: [
-        "Есть конкретное время (yesterday, in 2019, last week) — past simple.",
-        "Опыт или результат без времени (ever, never, already, just) — present perfect: have/has + V3.",
-        "For — как долго, since — с какого момента."
+        "Точное время в прошлом (yesterday, ago, last, in 2019) или вопрос When...? — Past Simple.",
+        "Опыт без времени, незаконченный период (today, so far, this year) — Present Perfect: have/has + V3.",
+        "Разговор начинаем с Present Perfect, детали рассказываем в Past Simple.",
+        "This is the first time + Present Perfect."
       ]
     },
     {
       id: "b1-u1-l2",
-      title: "What were you doing? Past continuous",
-      topic: "Past continuous",
-      grammarRef: "past-continuous",
-      theory: "**Past continuous** показывает, что действие было в процессе в какой-то момент прошлого. Форма: **was / were + глагол с -ing**.\n\n- I **was cooking** at six o'clock.\n- They **were watching** TV all evening.\n- She **wasn't sleeping** when I called.\n- **Were** you **working** yesterday at noon?\n\nЭто время часто используется в паре с past simple. Длинное действие (фон) — past continuous, короткое событие, которое его прервало, — past simple:\n\n- I **was walking** home when it **started** to rain.\n\nСлова-связки: **while** (пока) обычно стоит перед длинным действием, **when** — перед коротким событием.\n\n- **While** we **were eating**, the lights went out.\n- We were eating **when** the lights went out.\n\nЕсли два длинных действия шли одновременно, оба ставим в past continuous: *While I was cooking, he was setting the table.*\n\nИ ещё: past continuous описывает обстановку в рассказе — погоду, шум, настроение. Благодаря этому история звучит живо.\n\nГлаголы состояния (know, like, want) обычно в continuous не употребляем.",
+      title: "I've been waiting for ages! Present Perfect Continuous",
+      topic: "Present Perfect Continuous",
+      grammarRef: "present-perfect-continuous",
+      theory: "**Present Perfect Continuous** — have/has + been + глагол с -ing. Это время показывает действие, которое началось в прошлом и продолжается до сих пор или только что закончилось, и видны его следы.\n\n- I've been learning Spanish for two years. — Я учу испанский два года (и продолжаю).\n- You're out of breath! Have you been running? — Ты что, бегал?\n\nВ русском здесь обычно настоящее время: «Я жду тебя уже час». **Типичная ошибка** — перевести дословно: I am waiting for you for an hour. Если в русской фразе есть «уже час», «с утра», «давно» — в английском нужен Perfect: **I've been waiting for you for an hour.**\n\nОтрицание и вопрос:\n\n- I haven't been sleeping well lately.\n- How long have you been working here?\n\n**Continuous или простой Present Perfect?**\n\n- Continuous — процесс и длительность (How long?): I've been painting the kitchen all day. Руки в краске, и работа, может быть, ещё не закончена.\n- Simple — результат и количество (How many? How much?): I've painted two rooms. Готово.\n\nГлаголы состояния — know, like, want, believe, own, have в значении «иметь» — в Continuous не ставим: I've known Tom for ten years (не have been knowing).",
       examples: [
-        [
-          "I was cooking dinner when the phone rang.",
-          "Я готовил ужин, когда зазвонил телефон."
-        ],
-        [
-          "At nine last night we were watching a film.",
-          "Вчера в девять вечера мы смотрели фильм."
-        ],
-        [
-          "While she was driving, her son was sleeping.",
-          "Пока она вела машину, её сын спал."
-        ],
-        [
-          "It wasn't raining when we left.",
-          "Дождя не было, когда мы вышли."
-        ],
-        [
-          "What were you doing at eight?",
-          "Что ты делал в восемь?"
-        ]
+        ["I've been waiting for you for an hour!", "Я жду тебя уже час!"],
+        ["How long have you been learning the guitar?", "Сколько ты уже учишься играть на гитаре?"],
+        ["It's been raining since the morning.", "Дождь идёт с самого утра."],
+        ["Your eyes are red. Have you been crying?", "У тебя красные глаза. Ты плакал?"],
+        ["We've been renovating the kitchen all month.", "Мы весь месяц ремонтируем кухню."],
+        ["I've written three emails this morning.", "Сегодня утром я написал три письма."],
+        ["I've known Asel since we were kids.", "Я знаю Асель с детства."]
       ],
       vocab: [
-        {
-          word: "suddenly",
-          translation: "вдруг",
-          example: "Suddenly, the door opened."
-        },
-        {
-          word: "meanwhile",
-          translation: "тем временем",
-          example: "Meanwhile, the kids were playing outside."
-        },
-        {
-          word: "while",
-          translation: "пока",
-          example: "Don't talk while I am working."
-        },
-        {
-          word: "notice",
-          translation: "замечать",
-          example: "I didn't notice the sign."
-        },
-        {
-          word: "asleep",
-          translation: "спящий",
-          example: "The baby was asleep on the sofa."
-        },
-        {
-          word: "noise",
-          translation: "шум",
-          example: "There was a strange noise in the kitchen."
-        },
-        {
-          word: "ring",
-          translation: "звонить (о телефоне, звонке)",
-          example: "The bell rang at noon."
-        },
-        {
-          word: "power cut",
-          translation: "отключение электричества",
-          example: "We had a power cut last night."
-        }
+        { word: "lately", ipa: "/ˈleɪtli/", translation: "в последнее время", example: "I've been feeling tired lately." },
+        { word: "exhausted", ipa: "/ɪɡˈzɔːstɪd/", translation: "вымотанный, без сил", example: "After the move we were completely exhausted." },
+        { word: "practice", ipa: "/ˈpræktɪs/", translation: "упражняться, репетировать", example: "She practices the piano every evening." },
+        { word: "renovate", ipa: "/ˈrenəveɪt/", translation: "ремонтировать (дом, квартиру)", example: "They are renovating an old house in the village." },
+        { word: "train", ipa: "/treɪn/", translation: "тренироваться", example: "He trains at the pool three times a week." },
+        { word: "for ages", ipa: "/fər ˈeɪdʒɪz/", translation: "целую вечность, очень долго", example: "I haven't seen you for ages!" },
+        { word: "all morning", ipa: "/ˌɔːl ˈmɔːrnɪŋ/", translation: "всё утро", example: "The baby has been crying all morning." },
+        { word: "sore", ipa: "/sɔːr/", translation: "больной, ноющий (о мышцах, горле)", example: "My legs are sore after the hike." },
+        { word: "mess", ipa: "/mes/", translation: "беспорядок, бардак", example: "Sorry about the mess in the hall." },
+        { word: "out of breath", ipa: "/ˌaʊt əv ˈbreθ/", translation: "запыхавшийся", example: "I ran up the stairs and was out of breath." },
+        { word: "get used to", ipa: "/ˌɡet ˈjuːst tə/", translation: "привыкать к", example: "I'm slowly getting used to the new schedule." }
       ],
+      dialogue: {
+        title: "You look exhausted!",
+        context: "Таня встречает в парке соседа Раджа, который явно только что пробежал много километров.",
+        lines: [
+          { speaker: "Tanya", text: "Hi, Raj! You look exhausted. What have you been doing?", translation: "Привет, Радж! Ты весь вымотанный. Чем ты занимался?" },
+          { speaker: "Raj", text: "I've been training for a half marathon. I've just come back from a long run.", translation: "Готовлюсь к полумарафону. Только что вернулся с длинной пробежки." },
+          { speaker: "Tanya", text: "Wow! How long have you been running today?", translation: "Ого! И сколько ты сегодня бежал?" },
+          { speaker: "Raj", text: "About two hours. And I've been training like this for three months.", translation: "Около двух часов. И тренируюсь так уже три месяца." },
+          { speaker: "Tanya", text: "No wonder your legs are sore.", translation: "Неудивительно, что у тебя болят ноги." },
+          { speaker: "Raj", text: "Yes, and I haven't been sleeping well lately.", translation: "Да, и сплю я в последнее время плохо." },
+          { speaker: "Tanya", text: "Maybe you've been doing too much.", translation: "Может, ты перестарался?" },
+          { speaker: "Raj", text: "Maybe. But the race is on Sunday, so I can't stop now.", translation: "Может быть. Но забег уже в воскресенье, так что сейчас останавливаться нельзя." }
+        ]
+      },
       exercises: [
         {
-          id: "e1",
-          type: "choice",
-          prompt: "At nine o'clock last night, I ___ a film.",
-          options: [
-            "watched",
-            "was watching",
-            "have watched"
-          ],
+          id: "e1", type: "choice",
+          prompt: "I ___ Mark since we were at school.",
+          options: ["have been knowing", "have known", "am knowing"],
           answer: 1,
-          explanation: "Действие шло в конкретный момент прошлого."
+          explanation: "Know — глагол состояния, в Continuous не ставится: have known."
         },
         {
-          id: "e2",
-          type: "choice",
-          prompt: "While we ___ dinner, the lights went out.",
-          options: [
-            "ate",
-            "were eating",
-            "are eating"
-          ],
-          answer: 1
+          id: "e2", type: "choice",
+          prompt: "Your eyes are red. ___ crying?",
+          options: ["Have you been", "Did you been", "Are you been"],
+          answer: 0,
+          explanation: "Видны следы недавнего действия — Present Perfect Continuous: Have you been crying?"
         },
         {
-          id: "e3",
-          type: "gap",
-          prompt: "She was reading a book ___ I came in.",
-          answers: [
-            "when"
-          ],
-          hint: "короткое событие",
-          explanation: "When ставим перед коротким действием."
+          id: "e3", type: "gap",
+          prompt: "We've been ___ for the bus for twenty minutes.",
+          answers: ["waiting"],
+          hint: "wait",
+          explanation: "После have been — глагол с -ing."
         },
         {
-          id: "e4",
-          type: "gap",
-          prompt: "They ___ playing football when it started to rain.",
-          answers: [
-            "were"
-          ],
-          hint: "was или were?"
+          id: "e4", type: "gap",
+          prompt: "How long have you ___ learning the piano?",
+          answers: ["been"],
+          explanation: "Форма вопроса: How long + have you + been + V-ing?"
         },
         {
-          id: "e5",
-          type: "match",
+          id: "e5", type: "choice",
+          prompt: "I've ___ three emails this morning, so I can take a break now.",
+          options: ["been writing", "written", "writing"],
+          answer: 1,
+          explanation: "Названо количество (три письма) — результат, поэтому простой Present Perfect."
+        },
+        {
+          id: "e6", type: "choice",
+          prompt: "She's tired because she ___ since eight o'clock.",
+          options: ["has been studying", "is studying", "have been studying"],
+          answer: 0,
+          explanation: "Действие длится с восьми утра до сих пор — has been studying (she — has)."
+        },
+        {
+          id: "e7", type: "gap",
+          prompt: "I have ___ Anna for ages. We met at kindergarten.",
+          answers: ["known"],
+          hint: "know",
+          explanation: "Know не употребляется в Continuous, поэтому have known."
+        },
+        {
+          id: "e8", type: "match",
           prompt: "Подбери перевод.",
           pairs: [
-            [
-              "while",
-              "пока"
-            ],
-            [
-              "suddenly",
-              "вдруг"
-            ],
-            [
-              "meanwhile",
-              "тем временем"
-            ],
-            [
-              "notice",
-              "замечать"
-            ],
-            [
-              "asleep",
-              "спящий"
-            ]
+            ["lately", "в последнее время"],
+            ["exhausted", "без сил"],
+            ["sore", "ноющий, больной"],
+            ["mess", "беспорядок"],
+            ["for ages", "целую вечность"]
           ]
         },
         {
-          id: "e6",
-          type: "order",
-          prompt: "Собери предложение.",
-          answer: "I was waiting for the bus when you called.",
-          distractors: [
-            "am"
-          ]
+          id: "e9", type: "order",
+          prompt: "Собери вопрос.",
+          answer: "How long have you been living here?",
+          distractors: ["are"]
         },
         {
-          id: "e7",
-          type: "listen",
-          audio: "Tom: Why didn't you answer my call? Anna: Sorry, I was cooking dinner and the music was loud. I only saw your message later.",
-          prompt: "What was Anna doing when Tom called?",
-          options: [
-            "Cooking dinner",
-            "Sleeping",
-            "Driving home"
-          ],
+          id: "e10", type: "order",
+          prompt: "Собери вопрос.",
+          answer: "Why have you been ignoring my messages?",
+          distractors: ["did"]
+        },
+        {
+          id: "e11", type: "listen",
+          audio: "Sorry I'm late! Have you been waiting long? — Not really, only about ten minutes. I've been reading the menu. The mushroom soup looks good.",
+          prompt: "How long has the person been waiting?",
+          options: ["About ten minutes", "About an hour", "Since the morning"],
           answer: 0
         },
         {
-          id: "e8",
-          type: "dictation",
-          audio: "What were you doing at eight?"
+          id: "e12", type: "dictation",
+          audio: "I haven't been sleeping well lately."
         },
         {
-          id: "e9",
-          type: "speak",
-          phrase: "I was walking home when it rained.",
-          translation: "Я шёл домой, когда пошёл дождь."
+          id: "e13", type: "speak",
+          phrase: "We've been renovating our apartment since spring.",
+          translation: "Мы ремонтируем квартиру с весны."
         },
         {
-          id: "e10",
-          type: "reading",
-          title: "The night of the power cut",
-          passage: "Last Friday evening was strange in our building. At about eight o'clock I was cooking pasta, and my roommate Ivan was practicing the guitar in the next room. Outside, it was raining heavily and the wind was blowing hard. Suddenly, everything went dark. The music stopped, the fridge stopped humming, and for a moment nobody said anything. Then I heard Ivan laughing. \"Are you still cooking?\" he asked. I was standing in the kitchen with a spoon in my hand, and I could not see the pot at all. We found two candles and a flashlight. While Ivan was looking for matches, I was calling the neighbors on the floor above. They were sitting on the stairs with a lamp and a deck of cards. We joined them, and soon half of the building was playing cards by candlelight. The lights came back at ten, just when we were starting a new game. Nobody was happy to stop, to be honest. It was one of the best evenings we have had in that old building.",
+          id: "e14", type: "reading",
+          title: "Notes from a noisy apartment",
+          passage: "Oleg and his wife, Dina, have been renovating their old apartment since March. \"It has been the longest spring of my life,\" Oleg writes on his blog. They have been sleeping in the living room for six weeks because the bedroom is full of boxes and paint. Dina has been working on the kitchen. She has painted the walls twice, and she has been looking for the right tiles for almost a month. Oleg has been fixing the bathroom, but it hasn't been easy. \"I've watched about fifty videos online, and I still don't understand the pipes,\" he says. Their neighbors haven't been happy either. Someone has been leaving angry notes on the door because of the noise. Last week Oleg finally called a professional plumber, who fixed the problem in an hour. \"I've been doing it the hard way,\" Oleg admits. The couple are exhausted, but the apartment is starting to look great. They hope to finish by the end of June.",
           questions: [
-            {
-              prompt: "What was Ivan doing before the power cut?",
-              options: [
-                "Playing the guitar",
-                "Cooking pasta",
-                "Calling the neighbors"
-              ],
-              answer: 0
-            },
-            {
-              prompt: "What were the neighbors doing on the stairs?",
-              options: [
-                "Cooking",
-                "Playing cards",
-                "Sleeping"
-              ],
-              answer: 1
-            },
-            {
-              prompt: "How did people feel when the lights came back?",
-              options: [
-                "They were angry",
-                "They did not want to stop playing",
-                "They went to bed at once"
-              ],
-              answer: 1
-            }
+            { prompt: "How long have Oleg and Dina been sleeping in the living room?", options: ["For six weeks", "Since last week", "For a year"], answer: 0 },
+            { prompt: "What has Dina been looking for?", options: ["A plumber", "The right tiles", "A new apartment"], answer: 1 },
+            { prompt: "Who solved the problem with the pipes?", options: ["Oleg", "A neighbor", "A plumber"], answer: 2 }
           ]
         }
       ],
       summary: [
-        "Past continuous: was/were + V-ing — действие шло в определённый момент прошлого.",
-        "Длинное действие — past continuous, короткое событие — past simple: I was walking when it started to rain.",
-        "While — перед длинным действием, when — перед коротким событием."
+        "Present Perfect Continuous: have/has + been + V-ing — действие длится до сих пор или только что закончилось.",
+        "«Я жду уже час» — I've been waiting for an hour, а не I am waiting.",
+        "Процесс и How long? — Continuous; результат и How many? — простой Present Perfect.",
+        "Know, like, want, believe в Continuous не ставим."
+      ]
+    },
+    {
+      id: "b1-u1-l3",
+      title: "For, since и достижения",
+      topic: "for и since, достижения",
+      grammarRef: "present-perfect-continuous",
+      theory: "Когда говоришь, как долго что-то длится до сих пор, нужны **for** и **since**.\n\n- **for** + отрезок времени: for three years, for a long time, for ages, for a week;\n- **since** + точка отсчёта: since 2018, since Monday, since my birthday, since I moved here.\n\nПроверка простая: если можно спросить «сколько?» — for; если «с какого момента?» — since.\n\nПосле since может стоять целое предложение в Past Simple: I've worked here **since I left** school.\n\nПолезная конструкция: **It's been** two years **since** I last saw her. — Прошло два года с тех пор, как я её видел.\n\n**Типичные ошибки русскоговорящих:**\n\n- I work here for three years. — неверно: «работаю уже три года» по-английски **I've worked / I've been working** here for three years.\n- since three years — неверно: с отрезком времени только **for**.\n\nКогда говоришь о достижениях, помни разницу:\n\n- результат, количество — Present Perfect: I've run three marathons. I've raised $500.\n- сколько времени уходит на дело — Continuous: I've been training for a year.\n\nИ помни: **for** с Past Simple — законченный период: I studied in Tomsk for five years (учёба уже закончилась).",
+      examples: [
+        ["I've had this bike since 2017.", "Этот велосипед у меня с 2017 года."],
+        ["They've been married for twenty years.", "Они женаты двадцать лет."],
+        ["She's been volunteering since she moved here.", "Она работает волонтёром с тех пор, как переехала сюда."],
+        ["It's been ages since we last met.", "Мы сто лет не виделись."],
+        ["I've finally achieved my goal: I've run a marathon!", "Я наконец достиг цели: пробежал марафон!"],
+        ["He studied in Tomsk for five years.", "Он пять лет учился в Томске."]
+      ],
+      vocab: [
+        { word: "achievement", ipa: "/əˈtʃiːvmənt/", translation: "достижение", example: "Learning to swim at sixty is a real achievement." },
+        { word: "achieve", ipa: "/əˈtʃiːv/", translation: "достигать", example: "She has achieved a lot in a short time." },
+        { word: "goal", ipa: "/ɡoʊl/", translation: "цель", example: "My goal is to read twenty books this year." },
+        { word: "award", ipa: "/əˈwɔːrd/", translation: "награда, премия", example: "Their team won an award for the best design." },
+        { word: "degree", ipa: "/dɪˈɡriː/", translation: "учёная степень, диплом", example: "He has a degree in chemistry." },
+        { word: "volunteer", ipa: "/ˌvɑːlənˈtɪr/", translation: "волонтёр; работать волонтёром", example: "I volunteer at a dog shelter on weekends." },
+        { word: "raise money", ipa: "/ˌreɪz ˈmʌni/", translation: "собирать деньги (на благое дело)", example: "We're raising money for the local library." },
+        { word: "be proud of", ipa: "/bi ˈpraʊd əv/", translation: "гордиться", example: "I'm really proud of my little sister." },
+        { word: "succeed", ipa: "/səkˈsiːd/", translation: "добиться успеха, суметь", example: "He succeeded on his third try." },
+        { word: "effort", ipa: "/ˈefərt/", translation: "усилие, старание", example: "It took a lot of effort, but we did it." },
+        { word: "milestone", ipa: "/ˈmaɪlstoʊn/", translation: "важный этап, веха", example: "Her first salary was an important milestone." },
+        { word: "give up", ipa: "/ˌɡɪv ˈʌp/", translation: "сдаться, бросить", example: "Don't give up, you're almost there!" }
+      ],
+      dialogue: {
+        title: "Long time no see!",
+        context: "Ольга и Павел учились вместе и случайно встретились в аэропорту спустя несколько лет.",
+        lines: [
+          { speaker: "Olga", text: "Pavel! I haven't seen you since graduation! What have you been doing?", translation: "Павел! Я тебя не видела с выпускного! Чем ты занимаешься?" },
+          { speaker: "Pavel", text: "Lots of things! I've been working as an engineer for five years now.", translation: "Много чем! Уже пять лет работаю инженером." },
+          { speaker: "Olga", text: "Congratulations! Do you still live in Samara?", translation: "Поздравляю! Ты всё ещё живёшь в Самаре?" },
+          { speaker: "Pavel", text: "No, I've lived in Kazan since 2021. What about you?", translation: "Нет, с 2021 года живу в Казани. А ты?" },
+          { speaker: "Olga", text: "I got my master's degree last year, and I've been volunteering at a language school since then.", translation: "В прошлом году я получила магистерский диплом и с тех пор волонтёрю в языковой школе." },
+          { speaker: "Pavel", text: "That's great. You should be proud of yourself.", translation: "Здорово. Можешь собой гордиться." },
+          { speaker: "Olga", text: "I am! And I've finally achieved my big goal: I've run a marathon.", translation: "Горжусь! И я наконец достигла большой цели: пробежала марафон." },
+          { speaker: "Pavel", text: "Wow. I've been trying to start running for ages, but I always give up after a week.", translation: "Ничего себе. А я целую вечность пытаюсь начать бегать, но через неделю всегда бросаю." }
+        ]
+      },
+      exercises: [
+        {
+          id: "e1", type: "gap",
+          prompt: "I've had this bike ___ 2017.",
+          answers: ["since"],
+          hint: "for или since?",
+          explanation: "2017 — точка отсчёта, поэтому since."
+        },
+        {
+          id: "e2", type: "gap",
+          prompt: "They have been married ___ twenty years.",
+          answers: ["for"],
+          hint: "for или since?",
+          explanation: "Twenty years — отрезок времени, поэтому for."
+        },
+        {
+          id: "e3", type: "choice",
+          prompt: "Mila has been volunteering at the animal shelter ___ she moved to Perm.",
+          options: ["for", "since", "during"],
+          answer: 1,
+          explanation: "После since может стоять предложение в Past Simple: since she moved."
+        },
+        {
+          id: "e4", type: "choice",
+          prompt: "How long ___ here?",
+          options: ["do you work", "have you worked", "are you working"],
+          answer: 1,
+          explanation: "Вопрос «сколько уже?» о периоде до сих пор — Present Perfect, а не Present Simple."
+        },
+        {
+          id: "e5", type: "choice",
+          prompt: "It's been five years ___ I last saw my cousin.",
+          options: ["since", "for", "ago"],
+          answer: 0,
+          explanation: "Конструкция It's been + срок + since + Past Simple."
+        },
+        {
+          id: "e6", type: "gap",
+          prompt: "I ___ in Moscow for two years, but then I moved to Kazan.",
+          answers: ["lived"],
+          hint: "live",
+          explanation: "Период закончился (потом переехал) — Past Simple, даже с for."
+        },
+        {
+          id: "e7", type: "match",
+          prompt: "Составь словосочетания.",
+          pairs: [
+            ["raise", "money for charity"],
+            ["run", "your own business"],
+            ["win", "a scholarship"],
+            ["set", "a new record"],
+            ["be proud", "of yourself"]
+          ]
+        },
+        {
+          id: "e8", type: "order",
+          prompt: "Собери предложение.",
+          answer: "She has been working here since she graduated.",
+          distractors: ["for"]
+        },
+        {
+          id: "e9", type: "listen",
+          audio: "My grandmother started painting when she was seventy. She has been painting for eleven years now, and last month she won her first award at a local art show.",
+          prompt: "How old is the grandmother now?",
+          options: ["Seventy", "Seventy-seven", "Eighty-one"],
+          answer: 2
+        },
+        {
+          id: "e10", type: "dictation",
+          audio: "I have been saving money since January."
+        },
+        {
+          id: "e11", type: "speak",
+          phrase: "I've been learning English for three years.",
+          translation: "Я учу английский три года."
+        },
+        {
+          id: "e12", type: "reading",
+          title: "Never too late",
+          passage: "Amira has worked as an accountant for twenty years, but her friends know her for something else. Three years ago she could not run for more than five minutes. Then her doctor told her to exercise more, and she joined a beginners' running club. \"At first I wanted to give up every week,\" she remembers. She has been running with the club since then, and she has achieved more than she ever expected. She has completed six half marathons, and last October she finished her first full marathon in just under five hours. She has also raised over three thousand dollars for a children's hospital. \"The money for the hospital is my real achievement,\" she says. For about a year now, Amira has been training new members of the club. She tells them to set small goals and to be proud of every step. Her next milestone? \"I've always wanted to run in the mountains,\" she says. \"I've been looking at races in Colorado.\"",
+          questions: [
+            { prompt: "Why did Amira start running?", options: ["Her doctor told her to exercise more", "Her friends invited her", "She wanted to raise money"], answer: 0 },
+            { prompt: "How long has she been running with the club?", options: ["For about a year", "For about three years", "Since last October"], answer: 1 },
+            { prompt: "What does Amira call her real achievement?", options: ["Her first full marathon", "The money for the hospital", "Training new members"], answer: 1 }
+          ]
+        }
+      ],
+      summary: [
+        "For + отрезок (for two years), since + точка отсчёта (since 2018, since I moved).",
+        "«Работаю уже три года» — I've worked / I've been working here for three years.",
+        "Достижения и количество — Present Perfect (I've run three marathons), длительность усилий — Continuous.",
+        "It's been + срок + since...: It's been ages since we met."
       ]
     }
   ]
