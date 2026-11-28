@@ -1,0 +1,258 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { tutor } from '../../content/tutor';
+import { ExerciseView } from '../components/exercises/Exercises';
+import { EXERCISE_TITLES } from '../lib/labels';
+import { ListenButton } from '../components/ListenButton';
+import { RichText } from '../components/RichText';
+import { TutorOffer } from '../components/TutorOffer';
+import { completeLesson, findLesson, registerAttempt, resetTopic, type LessonCompletion } from '../lib/course';
+import { dayKey } from '../lib/dates';
+import { fillTemplate } from '../lib/offers';
+import { nextLevel } from '../lib/placementResult';
+import { getState, setState } from '../lib/store';
+import { track } from '../lib/track';
+import { usePageTitle } from '../lib/usePageTitle';
+import { NotFound } from './StaticPages';
+
+type Step = { name: 'theory' } | { name: 'exercise'; index: number } | { name: 'summary'; completion: LessonCompletion; correct: number };
+
+export function LessonPage() {
+  const { id = '' } = useParams();
+  const ref = findLesson(id);
+  usePageTitle(ref ? `${ref.lesson.title} — урок ${ref.course.level}` : 'Урок не найден');
+  if (!ref) return <NotFound />;
+  return <LessonRunner key={id} lessonId={id} />;
+}
+
+function LessonRunner({ lessonId }: { lessonId: string }) {
+  const { lesson, unit, course, next } = findLesson(lessonId)!;
+  const [step, setStep] = useState<Step>({ name: 'theory' });
+  const [checked, setChecked] = useState(false);
+  const [lastCorrect, setLastCorrect] = useState(false);
+  const [struggleTopic, setStruggleTopic] = useState<string | null>(null);
+  const results = useRef<boolean[]>([]);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const total = lesson.exercises.length;
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [step]);
+
+  const onChecked = (correct: boolean) => {
+      if (step.name !== 'exercise') return;
+      const exercise = lesson.exercises[step.index]!;
+      results.current[step.index] = correct;
+      setChecked(true);
+      setLastCorrect(correct);
+      const topic = exercise.topic ?? lesson.topic;
+      const { state, struggling } = registerAttempt(getState(), topic, correct);
+      setState(() => (struggling ? resetTopic(state, topic) : state));
+      if (struggling) setStruggleTopic(topic);
+  };
+
+  const goNext = () => {
+    if (step.name === 'theory') {
+      setStep({ name: 'exercise', index: 0 });
+      return;
+    }
+    if (step.name !== 'exercise') return;
+    setChecked(false);
+    setStruggleTopic(null);
+    if (step.index + 1 < total) {
+      setStep({ name: 'exercise', index: step.index + 1 });
+      return;
+    }
+    const correct = results.current.filter(Boolean).length;
+    const completion = completeLesson(getState(), lesson, correct, total, dayKey());
+    setState(() => completion.state);
+    track({ name: 'lesson_done', lesson: lesson.id });
+    setStep({ name: 'summary', completion, correct });
+  };
+
+  const crumbs = (
+    <nav className="crumbs small" aria-label="Навигация">
+      <Link to="/course">Курс</Link> › <Link to={`/course#${course.level.toLowerCase()}`}>{course.level}</Link> › <span>{unit.title}</span>
+    </nav>
+  );
+
+  if (step.name === 'theory') {
+    return (
+      <div className="container page page--narrow">
+        {crumbs}
+        <p className="hand">{lesson.topic}</p>
+        <h1 tabIndex={-1} ref={headingRef} className="focus-heading">
+          {lesson.title}
+        </h1>
+        <div className="prose theory">
+          <RichText text={lesson.theory} />
+        </div>
+        <h2>Примеры</h2>
+        <ul className="examples">
+          {lesson.examples.map(([en, ru]) => (
+            <li key={en}>
+              <ListenButton text={en} compact slow={false} />
+              <span>
+                <span lang="en" className="examples__en">
+                  {en}
+                </span>
+                <span className="muted small examples__ru">{ru}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        {lesson.vocab.length > 0 && (
+          <details className="card vocab-preview">
+            <summary>Слова урока ({lesson.vocab.length}) — попадут в твой словарь</summary>
+            <ul>
+              {lesson.vocab.map(v => (
+                <li key={v.word}>
+                  <b lang="en">{v.word}</b> — {v.translation}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {lesson.grammarRef && (
+          <p className="small">
+            Подробнее о теме — в справочнике: <a href={`/grammar/${lesson.grammarRef}/`}>статья с примерами и тренажёром</a>.
+          </p>
+        )}
+        <p className="row">
+          <button type="button" className="btn btn--accent btn--large" onClick={goNext}>
+            К практике ({total}) →
+          </button>
+        </p>
+      </div>
+    );
+  }
+
+  if (step.name === 'exercise') {
+    const exercise = lesson.exercises[step.index]!;
+    return (
+      <div className="container page page--narrow">
+        {crumbs}
+        <div className="test-progress" aria-hidden="true">
+          <div className="test-progress__bar" style={{ width: `${(step.index / total) * 100}%` }} />
+        </div>
+        <p className="muted small">
+          Упражнение {step.index + 1} из {total}
+        </p>
+        <section className="card stack exercise" aria-labelledby="ex-title">
+          <h1 id="ex-title" className="question__title focus-heading" tabIndex={-1} ref={headingRef}>
+            {EXERCISE_TITLES[exercise.type]}
+          </h1>
+          <ExerciseView key={exercise.id} exercise={exercise} onChecked={onChecked} checked={checked} />
+          {checked && (
+            <div className="row">
+              <button type="button" className="btn btn--accent" onClick={goNext} autoFocus>
+                {step.index + 1 < total ? 'Дальше →' : 'Завершить урок →'}
+              </button>
+            </div>
+          )}
+        </section>
+        {checked && !lastCorrect && struggleTopic && (
+          <TutorOffer
+            kind="struggle"
+            limited
+            dismissible
+            variant="inline"
+            title={fillTemplate(tutor.offers.struggle.title, { topic: struggleTopic })}
+            text={tutor.offers.struggle.text}
+            context={{ place: 'struggle', topic: struggleTopic, level: course.level }}
+          />
+        )}
+        {checked && exercise.type === 'speak' && (
+          <TutorOffer
+            kind="speaking"
+            limited
+            dismissible
+            variant="inline"
+            title={tutor.offers.speaking.title}
+            text={tutor.offers.speaking.text}
+            context={{ place: 'speaking', level: course.level }}
+          />
+        )}
+      </div>
+    );
+  }
+
+  const { completion, correct } = step;
+  const percent = Math.round((correct / total) * 100);
+  const levelDone = completion.newlyDoneLevels[0];
+  return (
+    <div className="container page page--narrow">
+      {crumbs}
+      <p className="hand">{percent === 100 ? 'Perfect!' : percent >= 70 ? 'Well done!' : 'Good effort!'}</p>
+      <h1 tabIndex={-1} ref={headingRef} className="focus-heading">
+        Урок пройден: {percent}%
+      </h1>
+      <ul className="stats-row">
+        <li>
+          <strong>+{completion.xp}</strong> XP
+        </li>
+        <li>
+          <strong>
+            {correct}/{total}
+          </strong>{' '}
+          верно
+        </li>
+        <li>
+          <strong>+{completion.newWords}</strong> слов в словарь
+        </li>
+      </ul>
+      <section className="card">
+        <h2 className="card__title">Что запомнить</h2>
+        <ul className="checklist">
+          {lesson.summary.map(s => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </section>
+      {completion.unlocked.length > 0 && (
+        <p className="achievement-toast" role="status">
+          Новое достижение: {completion.unlocked.map(a => `${a.icon} ${a.title}`).join(', ')}
+        </p>
+      )}
+      {levelDone && (
+        <>
+          <TutorOffer
+            kind="levelDone"
+            title={fillTemplate(tutor.offers.levelDone.title, { level: levelDone })}
+            text={fillTemplate(tutor.offers.levelDone.text, { level: levelDone, next: nextLevel(levelDone) ?? 'C2+' })}
+            context={{ place: 'level-done', level: levelDone }}
+          />
+          <p>
+            <Link className="btn btn--ghost" to={`/certificate/${levelDone.toLowerCase()}`}>
+              🏅 Получить сертификат {levelDone}
+            </Link>
+          </p>
+        </>
+      )}
+      <div className="row">
+        {next ? (
+          <Link className="btn btn--accent btn--large" to={`/lesson/${next.id}`}>
+            Следующий урок →
+          </Link>
+        ) : (
+          <Link className="btn btn--accent" to="/course">
+            К курсу
+          </Link>
+        )}
+        <Link className="btn btn--ghost" to="/vocab">
+          Повторить слова
+        </Link>
+        <button
+          type="button"
+          className="btn btn--link"
+          onClick={() => {
+            results.current = [];
+            setStep({ name: 'theory' });
+          }}
+        >
+          Пройти ещё раз
+        </button>
+      </div>
+    </div>
+  );
+}

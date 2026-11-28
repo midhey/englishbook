@@ -1,3 +1,4 @@
+import type { Exercise } from '../../content/schema';
 import type { Level, Skill } from './store';
 
 export const SKILL_LABELS: Record<Skill, string> = {
@@ -23,4 +24,15 @@ export const LEVEL_DESCRIPTIONS: Record<Level, string> = {
   B2: 'Свободно говоришь на большинство тем, понимаешь сложные тексты и фильмы без адаптации.',
   C1: 'Гибко пользуешься языком в работе и учёбе, улавливаешь подтекст и оттенки.',
   C2: 'Понимаешь практически всё и выражаешься точно, как образованный носитель.',
+};
+
+export const EXERCISE_TITLES: Record<Exercise['type'], string> = {
+  choice: 'Выбери ответ',
+  gap: 'Впиши слово',
+  order: 'Собери предложение',
+  match: 'Соедини пары',
+  listen: 'Аудирование',
+  dictation: 'Диктант',
+  speak: 'Произношение',
+  reading: 'Чтение',
 };
