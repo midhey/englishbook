@@ -144,7 +144,136 @@ const outline: ItTrackOutline[] = [
   "level": "B1",
   "levelLabel": "B1",
   "description": "Дейли без запинок, планирование и оценки, ретро, созвоны с иностранными коллегами, вежливые уточнения и возражения, сообщения в Slack, письма и задачи в трекере.",
-  "units": []
+  "units": [
+   {
+    "id": "it-team-u1",
+    "title": "Daily stand-up. Дейли",
+    "description": "Учимся коротко и понятно рассказывать на дейли, что сделано вчера и что в планах на сегодня, давать статус задачи и просить о помощи, когда застрял.",
+    "file": "it/team/it-team-u01",
+    "lessons": [
+     {
+      "id": "it-team-u1-l1",
+      "title": "Yesterday, today, blockers",
+      "topic": "Past Simple, Present Continuous, going to",
+      "grammarRef": "past-simple",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-team-u1-l2",
+      "title": "Status updates",
+      "topic": "Present Perfect: already, just, yet",
+      "grammarRef": "present-perfect",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-team-u1-l3",
+      "title": "Blockers and asking for help",
+      "topic": "can, could, should в просьбах и советах",
+      "grammarRef": "modal-verbs",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "it-team-u2",
+    "title": "Agile rituals. Планирование и ретро",
+    "description": "Учимся оценивать задачи на планировании, предлагать улучшения на ретро и договариваться о приоритетах и сроках, когда всё не помещается в спринт.",
+    "file": "it/team/it-team-u02",
+    "lessons": [
+     {
+      "id": "it-team-u2-l1",
+      "title": "Sprint planning and estimates",
+      "topic": "will, should, might, going to в оценках",
+      "grammarRef": "future-forms",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-team-u2-l2",
+      "title": "Retrospective",
+      "topic": "should, could, let's в предложениях",
+      "grammarRef": "modal-verbs",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-team-u2-l3",
+      "title": "Priorities and deadlines",
+      "topic": "First Conditional: if + Present Simple, will",
+      "grammarRef": "conditionals",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "it-team-u3",
+    "title": "Video calls. Созвоны",
+    "description": "Начинаем созвон без неловкости, справляемся с выключенным микрофоном и зависшим экраном, вежливо переспрашиваем и перебиваем, спорим без резкости и подводим итоги встречи.",
+    "file": "it/team/it-team-u03",
+    "lessons": [
+     {
+      "id": "it-team-u3-l1",
+      "title": "Starting a call",
+      "topic": "Present Continuous на созвоне",
+      "grammarRef": "present-continuous",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "it-team-u3-l2",
+      "title": "Clarifying and interrupting",
+      "topic": "Косвенные вопросы и вежливые уточнения",
+      "grammarRef": "indirect-questions",
+      "exercises": 15,
+      "words": 12
+     },
+     {
+      "id": "it-team-u3-l3",
+      "title": "Agreeing, disagreeing, wrapping up",
+      "topic": "Связки but, however, although, so",
+      "grammarRef": "linking-words",
+      "exercises": 15,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "it-team-u4",
+    "title": "Written communication. Переписка",
+    "description": "Пишем в рабочий чат коротко и по делу, разбираемся с FYI, ASAP и PTAL, составляем вежливые письма и напоминания, оформляем тикеты и user stories с понятными критериями приёмки.",
+    "file": "it/team/it-team-u04",
+    "lessons": [
+     {
+      "id": "it-team-u4-l1",
+      "title": "Chat messages",
+      "topic": "Повелительное наклонение в рабочем чате",
+      "grammarRef": "imperatives",
+      "exercises": 16,
+      "words": 13
+     },
+     {
+      "id": "it-team-u4-l2",
+      "title": "Work emails",
+      "topic": "Модальные глаголы в вежливых просьбах",
+      "grammarRef": "modal-verbs",
+      "exercises": 16,
+      "words": 12
+     },
+     {
+      "id": "it-team-u4-l3",
+      "title": "Tickets and user stories",
+      "topic": "should, must, be able to в требованиях",
+      "grammarRef": "modal-verbs",
+      "exercises": 16,
+      "words": 12
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "code",
