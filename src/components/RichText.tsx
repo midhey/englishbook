@@ -1,10 +1,12 @@
 import { Fragment, type ReactNode } from 'react';
 
-/** markdown-lite: абзацы через пустую строку, **жирный**, списки «- ». Без HTML — безопасно. */
+/** markdown-lite: абзацы через пустую строку, **жирный**, *курсив* (примеры в объяснениях), списки «- ». Без HTML — безопасно. */
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : <Fragment key={i}>{part}</Fragment>,
-  );
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).map((part, i) => {
+    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.length > 2 && part.startsWith('*') && part.endsWith('*') && !part.startsWith('**')) return <em key={i}>{part.slice(1, -1)}</em>;
+    return <Fragment key={i}>{part}</Fragment>;
+  });
 }
 
 export function RichText({ text }: { text: string }) {
