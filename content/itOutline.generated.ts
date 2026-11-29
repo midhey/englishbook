@@ -418,7 +418,136 @@ const outline: ItTrackOutline[] = [
   "level": "B1",
   "levelLabel": "B1–B2",
   "description": "Резюме и профиль, «расскажите о себе», поведенческое и техническое интервью, разговор об оффере, демо и презентации, фидбек на 1:1, повышение и работа с зарубежными клиентами.",
-  "units": []
+  "units": [
+   {
+    "id": "it-career-u1",
+    "title": "CV and profile. Резюме",
+    "description": "Пишем резюме глаголами действия, рассказываем о себе на собеседовании и показываем достижения в цифрах.",
+    "file": "it/career/it-career-u01",
+    "lessons": [
+     {
+      "id": "it-career-u1-l1",
+      "title": "Writing a CV",
+      "topic": "Past Simple: action verbs in a CV",
+      "grammarRef": "past-simple",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "it-career-u1-l2",
+      "title": "Tell me about yourself",
+      "topic": "Present Perfect: talking about your experience",
+      "grammarRef": "present-perfect",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-career-u1-l3",
+      "title": "Achievements with numbers",
+      "topic": "Comparatives: results and numbers",
+      "grammarRef": "comparatives",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "it-career-u2",
+    "title": "Job interview. Собеседование",
+    "description": "Отвечаем на поведенческие вопросы по схеме STAR, рассуждаем вслух на техническом интервью, задаём вопросы интервьюеру и обсуждаем оффер.",
+    "file": "it/career/it-career-u02",
+    "lessons": [
+     {
+      "id": "it-career-u2-l1",
+      "title": "Behavioral questions and STAR",
+      "topic": "Past Simple and Past Continuous: telling a work story",
+      "grammarRef": "past-continuous",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-career-u2-l2",
+      "title": "Technical interview: thinking aloud",
+      "topic": "Second conditional: thinking aloud",
+      "grammarRef": "conditionals",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "it-career-u2-l3",
+      "title": "Questions to the interviewer and the offer",
+      "topic": "Indirect questions: asking politely",
+      "grammarRef": "indirect-questions",
+      "exercises": 14,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "it-career-u3",
+    "title": "Demos and presentations. Демо и выступления",
+    "description": "Строим демо с понятными связками, сравниваем варианты решений и спокойно отвечаем на вопросы аудитории, а потом пересказываем их команде.",
+    "file": "it/career/it-career-u03",
+    "lessons": [
+     {
+      "id": "it-career-u3-l1",
+      "title": "Structuring a demo",
+      "topic": "Signposting и linking words в демо",
+      "grammarRef": "linking-words",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "it-career-u3-l2",
+      "title": "Proposals and trade-offs",
+      "topic": "Сравнения и компромиссы",
+      "grammarRef": "comparatives",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "it-career-u3-l3",
+      "title": "Handling questions",
+      "topic": "Вопросы аудитории и косвенная речь",
+      "grammarRef": "reported-speech",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "it-career-u4",
+    "title": "Growing at work. Рост и коммуникация",
+    "description": "Даём и принимаем фидбек на 1:1, говорим о целях и повышении с Future Continuous и Future Perfect и общаемся с международной командой и клиентами в нужном регистре.",
+    "file": "it/career/it-career-u04",
+    "lessons": [
+     {
+      "id": "it-career-u4-l1",
+      "title": "One-on-ones and feedback",
+      "topic": "Фидбек и модальные глаголы",
+      "grammarRef": "modal-verbs",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "it-career-u4-l2",
+      "title": "Goals and promotion",
+      "topic": "Future Continuous и Future Perfect",
+      "grammarRef": "future-continuous-perfect",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "it-career-u4-l3",
+      "title": "International teams and clients",
+      "topic": "Регистр, часовые пояса и small talk",
+      "grammarRef": "register",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   }
+  ]
  }
 ];
 export default outline;
