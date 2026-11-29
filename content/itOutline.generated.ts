@@ -281,7 +281,136 @@ const outline: ItTrackOutline[] = [
   "level": "B1",
   "levelLabel": "B1–B2",
   "description": "Баг-репорты, комментарии в код-ревью и ответы на них, коммиты и пул-реквесты, README и документация API, рассказ об архитектуре, инциденты и постмортемы.",
-  "units": []
+  "units": [
+   {
+    "id": "it-code-u1",
+    "title": "Bug reports. Баг-репорты",
+    "description": "Пишем баг-репорты, по которым ошибку можно воспроизвести с первого раза: шаги, ожидаемый и фактический результат, точные описания и разбор приоритетов.",
+    "file": "it/code/it-code-u01",
+    "lessons": [
+     {
+      "id": "it-code-u1-l1",
+      "title": "Steps to reproduce",
+      "topic": "Императив и Present Simple в баг-репорте",
+      "grammarRef": "imperatives",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-code-u1-l2",
+      "title": "Describing bugs precisely",
+      "topic": "when, after, every time: придаточные времени",
+      "grammarRef": "future-time-clauses",
+      "exercises": 13,
+      "words": 12
+     },
+     {
+      "id": "it-code-u1-l3",
+      "title": "Triage and severity",
+      "topic": "Present Perfect в триаже багов",
+      "grammarRef": "present-perfect",
+      "exercises": 13,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "it-code-u2",
+    "title": "Code review. Код-ревью",
+    "description": "Пишем вежливые и понятные комментарии в ревью, спокойно отвечаем на замечания, оформляем коммиты и пул-реквесты и говорим о git по-английски.",
+    "file": "it/code/it-code-u02",
+    "lessons": [
+     {
+      "id": "it-code-u2-l1",
+      "title": "Writing review comments",
+      "topic": "Модальные глаголы в комментариях к ревью",
+      "grammarRef": "modal-verbs",
+      "exercises": 14,
+      "words": 13
+     },
+     {
+      "id": "it-code-u2-l2",
+      "title": "Responding to review",
+      "topic": "Past Simple в ответах на ревью",
+      "grammarRef": "past-simple",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-code-u2-l3",
+      "title": "Git and pull requests",
+      "topic": "Повелительное наклонение в коммитах и git-командах",
+      "grammarRef": "imperatives",
+      "exercises": 14,
+      "words": 13
+     }
+    ]
+   },
+   {
+    "id": "it-code-u3",
+    "title": "Documentation. Документация",
+    "description": "Пишем README и инструкции по установке, объясняем пассивом, как устроена система, читаем и пишем документацию API и changelog.",
+    "file": "it/code/it-code-u03",
+    "lessons": [
+     {
+      "id": "it-code-u3-l1",
+      "title": "README and instructions",
+      "topic": "Повелительное наклонение в инструкциях",
+      "grammarRef": "imperatives",
+      "exercises": 13,
+      "words": 11
+     },
+     {
+      "id": "it-code-u3-l2",
+      "title": "Explaining how it works",
+      "topic": "Пассивный залог в описании систем",
+      "grammarRef": "passive-voice",
+      "exercises": 14,
+      "words": 12
+     },
+     {
+      "id": "it-code-u3-l3",
+      "title": "API docs and changelogs",
+      "topic": "Пассив в Present Perfect: has been added, has been removed",
+      "grammarRef": "passive-voice",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   },
+   {
+    "id": "it-code-u4",
+    "title": "Architecture and production. Архитектура и прод",
+    "description": "Рассказываем, из чего состоит система и кто за что отвечает, описываем инциденты и дежурства, пишем постмортемы без поиска виноватых.",
+    "file": "it/code/it-code-u04",
+    "lessons": [
+     {
+      "id": "it-code-u4-l1",
+      "title": "Describing architecture",
+      "topic": "Придаточные определительные: the service that handles…",
+      "grammarRef": "relative-clauses",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "it-code-u4-l2",
+      "title": "Incidents and on-call",
+      "topic": "Past Continuous и Past Simple: we were deploying when…",
+      "grammarRef": "past-continuous",
+      "exercises": 13,
+      "words": 13
+     },
+     {
+      "id": "it-code-u4-l3",
+      "title": "Postmortems",
+      "topic": "should have / could have / might have + V3",
+      "grammarRef": "modal-perfects",
+      "exercises": 13,
+      "words": 12
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "career",
