@@ -65,3 +65,12 @@
   англоязычной Википедии с `license: 'CC BY-SA 4.0'` (факты пересказываем, не копируем).
 - **Никаких цитат, субтитров и реплик из фильма**: диалог — новая сцена с героями или текст о сюжете (`speaker: ''`).
 - Написание и IPA — американские на всех уровнях (правила записи IPA — DECISIONS.md, «Кино»).
+
+## Английский для IT (`content/it/`)
+- План и темы — `content/it/SYLLABUS.md`. Треки: `basics`, `team`, `code`, `career` (порядок — `IT_TRACKS` в `content/checks.ts`).
+- `content/it/<track>/meta.ts` — `ItTrackMeta` (id, title, рекомендуемый `level`, подпись `levelLabel`, description).
+- Юнит — `content/it/<track>/it-<track>-uNN.ts`, id `it-<track>-u<N>`, уроки `it-<track>-u<N>-l<M>`; ровно 4 юнита по 3 урока.
+- Урок — как в основном курсе (все требования выше, reading — в каждом уроке) плюс `phrases`: **4–8 «готовых фраз для
+  работы»** [английский, русский]. Ситуации — реальная работа в IT, термины технически корректны.
+- В `listen`, `dictation`, `speak` — без цифр, символов и кода: синтезатор и распознавание их не поймут.
+- После правки — `npm run outline` (обновит `content/itOutline.generated.ts`), проверка — `node scripts/validate-content.mjs`.
