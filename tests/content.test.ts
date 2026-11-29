@@ -1,9 +1,9 @@
-import { courses } from '../content';
-import { fullCourses, unitFiles } from '../content/fullCourse';
+import { courses, itTracks } from '../content';
+import { fullCourses, fullItTracks, unitFiles } from '../content/fullCourse';
 import { grammarArticles } from '../content/grammarArticles';
 import { placementQuestions } from '../content/placementBank';
-import { courseStructureProblems, exerciseProblems, filmUnitProblems, grammarProblems } from '../content/checks';
-import { grammarArticleSchema, levelCourseSchema, placementQuestionSchema } from '../content/schema';
+import { courseStructureProblems, exerciseProblems, filmUnitProblems, grammarProblems, IT_TRACKS, itUnitProblems } from '../content/checks';
+import { grammarArticleSchema, itTrackMetaSchema, levelCourseSchema, placementQuestionSchema, unitSchema } from '../content/schema';
 
 function issues(result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }) {
   return result.success ? [] : result.error!.issues.map(i => `${i.path.join('.')}: ${i.message}`);
@@ -96,6 +96,62 @@ describe('courses', () => {
 
       it('ends with a film unit of 8 film lessons', () => {
         expect(filmUnitProblems(course)).toEqual([]);
+      });
+    });
+  }
+});
+
+describe('IT tracks', () => {
+  const outlineOf = (units: typeof fullItTracks[number]['units']) =>
+    units.map(u => ({
+      id: u.id,
+      title: u.title,
+      description: u.description,
+      file: unitFiles[u.id],
+      lessons: u.lessons.map(l => ({
+        id: l.id,
+        title: l.title,
+        topic: l.topic,
+        ...(l.grammarRef ? { grammarRef: l.grammarRef } : {}),
+        exercises: l.exercises.length,
+        words: l.vocab.length,
+      })),
+    }));
+
+  it('has the planned tracks in order', () => {
+    expect(fullItTracks.map(t => t.id)).toEqual([...IT_TRACKS]);
+  });
+
+  it('itOutline.generated.ts is up to date (run `npm run outline` after editing content)', () => {
+    expect(itTracks).toEqual(fullItTracks.map(({ units, ...meta }) => ({ ...meta, units: outlineOf(units) })));
+  });
+
+  it('lesson ids are unique across the course and IT tracks', () => {
+    const ids = [...fullCourses, ...fullItTracks].flatMap(c => c.units.flatMap(u => u.lessons.map(l => l.id)));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  for (const track of fullItTracks) {
+    describe(track.id, () => {
+      it('meta and units match the schema', () => {
+        const { units, ...meta } = track;
+        expect(issues(itTrackMetaSchema.safeParse(meta))).toEqual([]);
+        expect(units.flatMap(u => issues(unitSchema.safeParse(u)).map(m => `${u.id} ${m}`))).toEqual([]);
+      });
+
+      it('units meet the lesson structure (ids, exercises, vocab, phrases)', () => {
+        expect(track.units.flatMap((u, i) => itUnitProblems(u, track.id, i + 1))).toEqual([]);
+      });
+
+      it('exercises are well-formed and unambiguous', () => {
+        expect(track.units.flatMap(exerciseProblems)).toEqual([]);
+      });
+
+      it('links only to existing grammar articles', () => {
+        const slugs = new Set(grammarArticles.map(a => a.slug));
+        for (const lesson of track.units.flatMap(u => u.lessons)) {
+          if (lesson.grammarRef) expect(slugs.has(lesson.grammarRef), `${lesson.id} → ${lesson.grammarRef}`).toBe(true);
+        }
       });
     });
   }

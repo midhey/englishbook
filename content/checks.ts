@@ -1,4 +1,4 @@
-import type { GrammarArticle, Level, LevelCourse, Unit } from './schema';
+import type { GrammarArticle, ItTrack, Level, LevelCourse, Unit } from './schema';
 
 /**
  * Проверки качества контента сверх zod-схем. Используются в tests/content.test.ts и в scripts/validate-content.mjs
@@ -46,10 +46,9 @@ export function exerciseProblems(unit: Unit): string[] {
   return out;
 }
 
-/** Требования полного курса к юниту: номер, число уроков, состав каждого урока */
-export function unitStructureProblems(unit: Unit, level: Level, position: number): string[] {
+/** Требования полного курса к юниту: id (`a1-u4`, `it-team-u2`), число уроков, состав каждого урока */
+export function unitStructureProblems(unit: Unit, expectedUnitId: string): string[] {
   const out: string[] = [];
-  const expectedUnitId = `${level.toLowerCase()}-u${position}`;
   if (unit.id !== expectedUnitId) out.push(`${unit.id}: expected id ${expectedUnitId}`);
   if (unit.lessons.length < MIN_LESSONS_PER_UNIT) out.push(`${unit.id}: ${unit.lessons.length} lessons, need ≥ ${MIN_LESSONS_PER_UNIT}`);
   if (!unit.lessons.some(l => l.exercises.some(e => e.type === 'reading'))) out.push(`${unit.id}: no reading exercise in the unit`);
@@ -94,7 +93,32 @@ export function courseStructureProblems(course: LevelCourse): string[] {
   const out: string[] = [];
   const min = MIN_UNITS[course.level];
   if (course.units.length < min) out.push(`${course.level}: ${course.units.length} units, need ≥ ${min}`);
-  course.units.forEach((u, i) => out.push(...unitStructureProblems(u, course.level, i + 1)));
+  course.units.forEach((u, i) => out.push(...unitStructureProblems(u, `${course.level.toLowerCase()}-u${i + 1}`)));
+  return out;
+}
+
+/* ---------- Английский для IT ---------- */
+
+export const IT_TRACKS = ['basics', 'team', 'code', 'career'] as const;
+export const IT_UNITS_PER_TRACK = 4;
+export const IT_PHRASES = { min: 4, max: 8 };
+
+/** Урок IT: всё как в основном курсе + 4–8 готовых фраз для работы, 8–14 слов */
+export function itUnitProblems(unit: Unit, track: string, position: number): string[] {
+  const out = unitStructureProblems(unit, `it-${track}-u${position}`);
+  if (unit.kind) out.push(`${unit.id}: IT units have no kind`);
+  for (const lesson of unit.lessons) {
+    const n = lesson.phrases?.length ?? 0;
+    if (n < IT_PHRASES.min || n > IT_PHRASES.max) out.push(`${lesson.id}: ${n} work phrases, need ${IT_PHRASES.min}–${IT_PHRASES.max}`);
+    if (lesson.vocab.length > 14) out.push(`${lesson.id}: ${lesson.vocab.length} vocab items, IT lesson needs 8–14`);
+  }
+  return out;
+}
+
+export function itTrackProblems(track: ItTrack): string[] {
+  const out: string[] = [];
+  if (track.units.length !== IT_UNITS_PER_TRACK) out.push(`${track.id}: ${track.units.length} units, need ${IT_UNITS_PER_TRACK}`);
+  track.units.forEach((u, i) => out.push(...itUnitProblems(u, track.id, i + 1)));
   return out;
 }
 

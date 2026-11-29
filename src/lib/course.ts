@@ -1,5 +1,5 @@
-import { courses } from '../../content';
-import type { Lesson, LessonOutline, LevelOutline, UnitOutline } from '../../content/schema';
+import { courses, itTracks } from '../../content';
+import type { ItTrackOutline, Lesson, LessonOutline, LevelOutline, UnitOutline } from '../../content/schema';
 import { offerConfig } from '../config/offers';
 import { addXp, markLevelsDone, PASS_SCORE, unlockAchievements, XP, type Achievement } from './progress';
 import { cardId, newCard } from './srs';
@@ -9,18 +9,37 @@ import type { AppState, Level } from './store';
 export interface LessonRef {
   lesson: LessonOutline;
   unit: UnitOutline;
+  /** Уровень урока; для урока IT — трек (у него тоже есть level — рекомендуемый уровень) */
   course: LevelOutline;
+  /** Трек «Английский для IT», если урок из этого раздела */
+  track: ItTrackOutline | null;
   index: number;
   prev: LessonOutline | null;
   next: LessonOutline | null;
 }
 
-const flat = courses.flatMap(course => course.units.flatMap(unit => unit.lessons.map(lesson => ({ lesson, unit, course }))));
+type FlatLesson = { lesson: LessonOutline; unit: UnitOutline; course: LevelOutline; track: ItTrackOutline | null };
+
+// Курс и IT — отдельные цепочки: «следующий урок» не перескакивает из C2 в IT и из одного трека в другой
+const chains: FlatLesson[][] = [
+  courses.flatMap(course => course.units.flatMap(unit => unit.lessons.map(lesson => ({ lesson, unit, course, track: null })))),
+  ...itTracks.map(track => track.units.flatMap(unit => unit.lessons.map(lesson => ({ lesson, unit, course: track, track })))),
+];
 
 export function findLesson(id: string): LessonRef | null {
-  const index = flat.findIndex(x => x.lesson.id === id);
-  if (index < 0) return null;
-  return { ...flat[index]!, index, prev: flat[index - 1]?.lesson ?? null, next: flat[index + 1]?.lesson ?? null };
+  for (const flat of chains) {
+    const index = flat.findIndex(x => x.lesson.id === id);
+    if (index < 0) continue;
+    return { ...flat[index]!, index, prev: flat[index - 1]?.lesson ?? null, next: flat[index + 1]?.lesson ?? null };
+  }
+  return null;
+}
+
+/** Прогресс трека IT: пройдено уроков (от PASS_SCORE) из всех */
+export function trackProgress(state: AppState, track: ItTrackOutline): { done: number; total: number; next: LessonOutline | null } {
+  const lessons = track.units.flatMap(u => u.lessons);
+  const passed = (l: LessonOutline) => (state.lessons[l.id]?.score ?? -1) >= PASS_SCORE;
+  return { done: lessons.filter(passed).length, total: lessons.length, next: lessons.find(l => !passed(l)) ?? null };
 }
 
 /** Первый непройденный урок уровня (или первый урок уровня, если всё пройдено). */

@@ -234,6 +234,28 @@ export interface LevelOutline extends LevelMeta {
   units: UnitOutline[];
 }
 
+/* ---------- Английский для IT: треки (content/it/<track>/meta.ts + юниты it-<track>-uNN.ts) ---------- */
+
+export const itTrackMetaSchema = z.object({
+  /** Слаг трека, совпадает с папкой: content/it/<id>/ */
+  id: z.string().regex(/^[a-z]+$/),
+  title: z.string(),
+  /** Рекомендуемый уровень, с которого трек комфортно проходить */
+  level: levelSchema,
+  /** Подпись уровня для карточки трека, например «A2–B1» */
+  levelLabel: z.string(),
+  description: z.string(),
+});
+export type ItTrackMeta = z.infer<typeof itTrackMetaSchema>;
+
+export const itTrackSchema = itTrackMetaSchema.extend({ units: z.array(unitSchema).min(1) });
+export type ItTrack = z.infer<typeof itTrackSchema>;
+
+/** Оглавление трека; совместимо с LevelOutline (level, title, description, units) */
+export interface ItTrackOutline extends ItTrackMeta {
+  units: UnitOutline[];
+}
+
 /* ---------- Справочник грамматики ---------- */
 
 export const grammarArticleSchema = z.object({

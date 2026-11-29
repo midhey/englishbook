@@ -25,7 +25,7 @@ type Step = { name: 'theory' } | { name: 'exercise'; index: number } | { name: '
 export function LessonPage() {
   const { id = '' } = useParams();
   const ref = findLesson(id);
-  usePageTitle(ref ? `${ref.lesson.title} — урок ${ref.course.level}` : 'Урок не найден');
+  usePageTitle(ref ? `${ref.lesson.title} — ${ref.track ? 'английский для IT' : `урок ${ref.course.level}`}` : 'Урок не найден');
   if (!ref) return <NotFound />;
   return <LessonLoader key={id} lessonRef={ref} />;
 }
@@ -57,8 +57,8 @@ function LessonLoader({ lessonRef }: { lessonRef: LessonRef }) {
         <h1>Урок не загрузился</h1>
         <p className="muted">Похоже, пропало соединение. Проверь интернет и обнови страницу.</p>
         <p>
-          <Link className="btn btn--ghost" to="/course">
-            К курсу
+          <Link className="btn btn--ghost" to={lessonRef.track ? '/it' : '/course'}>
+            {lessonRef.track ? 'К разделу IT' : 'К курсу'}
           </Link>
         </p>
       </div>
@@ -67,7 +67,7 @@ function LessonLoader({ lessonRef }: { lessonRef: LessonRef }) {
 }
 
 function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Lesson }) {
-  const { unit, course, next } = lessonRef;
+  const { unit, course, track: itTrack, next } = lessonRef;
   const [step, setStep] = useState<Step>({ name: 'theory' });
   const [checked, setChecked] = useState(false);
   const [lastCorrect, setLastCorrect] = useState(false);
@@ -118,7 +118,15 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
 
   const crumbs = (
     <nav className="crumbs small" aria-label="Навигация">
-      <Link to="/course">Курс</Link> › <Link to={`/course#${course.level.toLowerCase()}`}>{course.level}</Link> › <span>{unit.title}</span>
+      {itTrack ? (
+        <>
+          <Link to="/it">Английский для IT</Link> › <Link to={`/it#${itTrack.id}`}>{itTrack.title}</Link> › <span>{unit.title}</span>
+        </>
+      ) : (
+        <>
+          <Link to="/course">Курс</Link> › <Link to={`/course#${course.level.toLowerCase()}`}>{course.level}</Link> › <span>{unit.title}</span>
+        </>
+      )}
     </nav>
   );
 
@@ -149,7 +157,7 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
         </ul>
         {lesson.phrases && lesson.phrases.length > 0 && (
           <>
-            <h2>Фразы в духе фильма</h2>
+            <h2>{itTrack ? 'Готовые фразы для работы' : 'Фразы в духе фильма'}</h2>
             <ul className="examples">
               {lesson.phrases.map(([en, ru]) => (
                 <li key={en}>
@@ -306,7 +314,7 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
         </li>
       </ul>
       {percent < 60 && (
-        <p className="muted">Урок засчитывается в прогресс уровня от 60%. Перечитай объяснение и пройди упражнения ещё раз.</p>
+        <p className="muted">Урок засчитывается в прогресс {itTrack ? 'трека' : 'уровня'} от 60%. Перечитай объяснение и пройди упражнения ещё раз.</p>
       )}
       <section className="card">
         <h2 className="card__title">Что запомнить</h2>
@@ -348,8 +356,8 @@ function LessonRunner({ lessonRef, lesson }: { lessonRef: LessonRef; lesson: Les
             Следующий урок →
           </Link>
         ) : (
-          <Link className="btn btn--accent" to="/course">
-            К курсу
+          <Link className="btn btn--accent" to={itTrack ? '/it' : '/course'}>
+            {itTrack ? 'К разделу IT' : 'К курсу'}
           </Link>
         )}
         <Link className="btn btn--ghost" to="/vocab">

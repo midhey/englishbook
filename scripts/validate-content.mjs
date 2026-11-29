@@ -1,6 +1,6 @@
 // Проверка отдельных файлов контента без запуска всего набора тестов:
 //   node scripts/validate-content.mjs content/course/a1/a1-u04.ts content/grammar/have-got.ts
-// Юнит: zod-схема + однозначность упражнений + требования полного курса (номер берётся из имени файла).
+// Юнит курса или IT-трека: zod-схема + однозначность упражнений + требования к составу (номер берётся из имени файла).
 // Статья: zod-схема + уникальность вариантов в тренажёре.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { unitSchema, grammarArticleSchema } = await import(pathToFileURL(join(ROOT, 'content/schema.ts')).href);
-const { exerciseProblems, unitStructureProblems, grammarProblems } = await import(pathToFileURL(join(ROOT, 'content/checks.ts')).href);
+const { exerciseProblems, unitStructureProblems, itUnitProblems, grammarProblems } = await import(pathToFileURL(join(ROOT, 'content/checks.ts')).href);
 
 /** Слаги справочника: существующие статьи + запланированные в content/SYLLABUS.md */
 const SYLLABUS = join(ROOT, 'content/SYLLABUS.md');
@@ -25,12 +25,14 @@ for (const arg of process.argv.slice(2)) {
   try {
     const data = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)).default;
     const unitMatch = basename(file).match(/^([abc][12])-u(\d+)\.ts$/);
-    if (unitMatch) {
+    const itMatch = basename(file).match(/^it-([a-z]+)-u(\d+)\.ts$/);
+    if (unitMatch || itMatch) {
       const parsed = unitSchema.safeParse(data);
       problems = zodIssues(parsed);
       if (parsed.success) {
         problems.push(...exerciseProblems(parsed.data));
-        problems.push(...unitStructureProblems(parsed.data, unitMatch[1].toUpperCase(), Number(unitMatch[2])));
+        if (unitMatch) problems.push(...unitStructureProblems(parsed.data, `${unitMatch[1]}-u${Number(unitMatch[2])}`));
+        else problems.push(...itUnitProblems(parsed.data, itMatch[1], Number(itMatch[2])));
         for (const l of parsed.data.lessons) if (l.grammarRef && !planned.has(l.grammarRef)) problems.push(`${l.id}: unknown grammarRef "${l.grammarRef}"`);
       }
     } else if (file.includes(`${'grammar'}`)) {
@@ -42,7 +44,7 @@ for (const arg of process.argv.slice(2)) {
         for (const r of parsed.data.related) if (!planned.has(r)) problems.push(`related "${r}" is not an existing or planned article`);
       }
     } else {
-      problems = ['not a unit (content/course/<lvl>/<lvl>-uNN.ts) or grammar article file'];
+      problems = ['not a unit (content/course/<lvl>/<lvl>-uNN.ts, content/it/<track>/it-<track>-uNN.ts) or grammar article file'];
     }
   } catch (e) {
     problems = [`cannot load: ${e.message}`];
