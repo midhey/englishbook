@@ -1,7 +1,8 @@
-import { fullCourses } from '../content/fullCourse';
+import { itTracks } from '../content';
+import { fullCourses, fullItTracks } from '../content/fullCourse';
 import { offerConfig } from '../src/config/offers';
-import { completeLesson, findLesson, nextLessonFor, registerAttempt } from '../src/lib/course';
-import { isLevelComplete } from '../src/lib/progress';
+import { completeLesson, findLesson, nextLessonFor, registerAttempt, trackProgress } from '../src/lib/course';
+import { isLevelComplete, levelProgress } from '../src/lib/progress';
 import { initialState } from '../src/lib/store';
 
 const today = '2026-11-28';
@@ -61,5 +62,32 @@ describe('course flow', () => {
     ({ state, struggling } = registerAttempt(state, 'Past Simple', true));
     expect(struggling).toBe(false);
     expect(state.topicErrors['Past Simple']).toBe(0);
+  });
+});
+
+describe('IT tracks', () => {
+  const team = fullItTracks.find(t => t.id === 'team')!;
+  const itLesson = team.units[0]!.lessons[0]!;
+
+  it('finds IT lessons with their track and keeps chains separate', () => {
+    const ref = findLesson(itLesson.id)!;
+    expect(ref.track?.id).toBe('team');
+    expect(ref.prev).toBeNull();
+    expect(ref.next?.id).toBe(team.units[0]!.lessons[1]!.id);
+    const lastC2 = fullCourses.at(-1)!.units.at(-1)!.lessons.at(-1)!;
+    expect(findLesson(lastC2.id)!.next).toBeNull();
+    expect(findLesson(lastC2.id)!.track).toBeNull();
+  });
+
+  it('IT lessons give xp and words but do not count towards CEFR levels', () => {
+    const { state, newWords } = completeLesson(initialState(), itLesson, itLesson.exercises.length, itLesson.exercises.length, today);
+    expect(newWords).toBeGreaterThan(0);
+    expect(state.xp).toBeGreaterThan(0);
+    for (const level of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const) expect(levelProgress(state, level).done).toBe(0);
+    const outline = itTracks.find(t => t.id === 'team')!;
+    const progress = trackProgress(state, outline);
+    expect(progress.done).toBe(1);
+    expect(progress.total).toBe(12);
+    expect(progress.next?.id).toBe(team.units[0]!.lessons[1]!.id);
   });
 });

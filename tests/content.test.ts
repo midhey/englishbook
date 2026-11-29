@@ -2,7 +2,7 @@ import { courses, itTracks } from '../content';
 import { fullCourses, fullItTracks, unitFiles } from '../content/fullCourse';
 import { grammarArticles } from '../content/grammarArticles';
 import { placementQuestions } from '../content/placementBank';
-import { courseStructureProblems, exerciseProblems, filmUnitProblems, grammarProblems, IT_TRACKS, itUnitProblems } from '../content/checks';
+import { courseStructureProblems, exerciseProblems, filmUnitProblems, grammarProblems, IT_TRACKS, IT_UNITS_PER_TRACK, itUnitProblems } from '../content/checks';
 import { grammarArticleSchema, itTrackMetaSchema, levelCourseSchema, placementQuestionSchema, unitSchema } from '../content/schema';
 
 function issues(result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }) {
@@ -120,6 +120,11 @@ describe('IT tracks', () => {
 
   it('has the planned tracks in order', () => {
     expect(fullItTracks.map(t => t.id)).toEqual([...IT_TRACKS]);
+  });
+
+  it('has 4 units of 3 lessons in every track — 48 lessons', () => {
+    for (const t of fullItTracks) expect(t.units.length, t.id).toBe(IT_UNITS_PER_TRACK);
+    expect(fullItTracks.flatMap(t => t.units.flatMap(u => u.lessons))).toHaveLength(48);
   });
 
   it('itOutline.generated.ts is up to date (run `npm run outline` after editing content)', () => {

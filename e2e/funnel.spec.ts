@@ -123,3 +123,16 @@ test('film lesson shows film phrases, dialogue and the Wikipedia source', async 
   await page.getByRole('button', { name: /К практике/ }).click();
   await expect(page.locator('section.exercise')).toBeVisible();
 });
+
+test('IT English: track page → lesson with work phrases → exercises', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Английский для IT' }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Английский для IT' })).toBeVisible();
+  await expect(page.locator('section.level-block')).toHaveCount(4);
+  await page.locator('#team').getByRole('link', { name: /Начать/ }).click();
+  await expect(page).toHaveURL(/\/lesson\/it-team-u1-l1$/);
+  await expect(page.getByRole('navigation', { name: 'Навигация' }).getByRole('link', { name: 'Английский для IT' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Готовые фразы для работы' })).toBeVisible();
+  await page.getByRole('button', { name: /К практике/ }).click();
+  await expect(page.locator('section.exercise')).toBeVisible();
+});
