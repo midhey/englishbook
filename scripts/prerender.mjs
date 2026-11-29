@@ -11,7 +11,7 @@ const SITE = 'https://english.midhey.ru';
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const LEVEL_NAMES = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper-Intermediate', C1: 'Advanced', C2: 'Proficiency' };
 
-export const APP_ROUTES = ['/', '/test', '/course', '/vocab', '/tutor', '/about', '/privacy'];
+export const APP_ROUTES = ['/', '/test', '/course', '/it', '/vocab', '/tutor', '/about', '/privacy'];
 
 const load = async rel => (await import(pathToFileURL(join(ROOT, rel)).href));
 const { tutor } = await load('content/tutor.ts');
@@ -81,6 +81,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
     <nav class="site-nav" id="site-nav" aria-label="Основное меню">
       <a class="site-nav__link" href="/test">Тест уровня</a>
       <a class="site-nav__link" href="/course">Курс</a>
+      <a class="site-nav__link" href="/it">IT English</a>
       <a class="site-nav__link" href="/vocab">Словарь</a>
       <a class="site-nav__link" href="/progress">Прогресс</a>
       <a class="site-nav__link active" href="/grammar/" aria-current="page">Грамматика</a>
@@ -238,11 +239,11 @@ write(
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 /* ---------- Service worker: офлайн для оболочки и открытых страниц/уроков ---------- */
-// Юниты курса (чанки a1-u01-*.js …) в предзагрузку не входят — их сотни килобайт; открытый урок кэшируется при первой загрузке.
+// Юниты курса и IT (чанки a1-u01-*.js, it-team-u01-*.js …) в предзагрузку не входят — их сотни килобайт; открытый урок кэшируется при первой загрузке.
 const assets = readdirSync(join(DIST, 'assets'))
   .filter(f => /\.(js|css)$/.test(f) || /(latin|cyrillic)-(400|500|600|700)-normal-[^.]+\.woff2$/.test(f))
   .filter(f => !/-ext-/.test(f))
-  .filter(f => !/^[abc][12]-u\d+-/.test(f))
+  .filter(f => !/^([abc][12]|it-[a-z]+)-u\d+-/.test(f))
   .map(f => `/assets/${f}`);
 const precache = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icon-192.png', '/grammar/', ...assets];
 const version = createHash('sha1').update(precache.join('|')).digest('hex').slice(0, 10);

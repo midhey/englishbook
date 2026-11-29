@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { courses } from '../../content';
+import { courses, itTracks } from '../../content';
 import { useAppState } from '../lib/store';
 import { GoalRing } from '../components/GoalRing';
 import { Icon } from '../components/Icon';
@@ -12,6 +12,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 
 const lessonTotal = courses.reduce((n, c) => n + c.units.reduce((m, u) => m + u.lessons.length, 0), 0);
 const unitTotal = courses.reduce((n, c) => n + c.units.length, 0);
+const itLessonTotal = itTracks.reduce((n, t) => n + t.units.reduce((m, u) => m + u.lessons.length, 0), 0);
 
 /** Главная устроена как оглавление учебника: разделы по порядку, у каждого — что внутри и сколько. */
 const CONTENTS = [
@@ -26,6 +27,12 @@ const CONTENTS = [
     to: '/course',
     meta: `${lessonTotal} уроков`,
     text: `${unitTotal} юнитов. В уроке правило по-русски, диалог с озвучкой, 8–14 слов с транскрипцией и 10–16 упражнений: на слух, письмо, порядок слов, произношение.`,
+  },
+  {
+    title: 'Английский для IT',
+    to: '/it',
+    meta: `${itLessonTotal} уроков`,
+    text: `${itTracks.length} трека: IT-словарь и код вслух, дейли и созвоны, баг-репорты и код-ревью, документация, собеседования и карьера. Рабочие ситуации, готовые фразы и те же упражнения, что в курсе.`,
   },
   {
     title: 'Словарь',
